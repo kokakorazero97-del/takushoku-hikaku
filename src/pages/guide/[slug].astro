@@ -7,6 +7,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import ReaderConcerns from "../../components/ReaderConcerns.astro";
+import SelectionCriteria from "../../components/SelectionCriteria.astro";
+import CostScenarios from "../../components/CostScenarios.astro";
+import PreContractChecklist from "../../components/PreContractChecklist.astro";
 import QuickPickCards from "../../components/QuickPickCards.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
@@ -96,12 +100,16 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       </p>
     </header>
 
+    <ReaderConcerns concerns={g.concerns} heading="こんな悩みはありませんか？" />
+
     <section class="rounded-xl border-l-4 border-brand-700 bg-white p-5 shadow-sm">
       <h2 class="mb-2 text-lg font-bold text-slate-900">結論・全体像</h2>
       <p class="leading-relaxed text-slate-700">{g.introText}</p>
     </section>
 
     <QuickPickCards services={services} />
+
+    <SelectionCriteria heading="選び方の3つの基準" summary={g.conclusionSummary} criteria={g.criteria} />
 
     <FoodNotice />
 
@@ -182,6 +190,10 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
         }
       </div>
     </section>
+
+    <CostScenarios services={services} note={g.scenarioNote} />
+
+    <PreContractChecklist services={services} precautions={g.precautions} heading="注文・定期の申し込み前に確認したいポイント" />
 
     <FaqSection faqs={g.faqs} services={services} kind="guide" />
 

@@ -1,0 +1,39 @@
+---
+/**
+ * 記事の 2 段目「結論と選び方の基準」。summary（結論）と、比較表・料金グラフ・診断カードの判断軸になる基準。3 サイト共通の部品。
+ */
+interface Props {
+  heading: string;
+  summary?: string;
+  criteria?: { title: string; description: string }[];
+}
+const { heading, summary } = Astro.props;
+const criteria = (Astro.props.criteria ?? []).filter((c) => c.title.trim() && c.description.trim());
+---
+
+{
+  (criteria.length > 0 || summary) && (
+    <section aria-labelledby="criteria">
+      <h2 id="criteria" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{heading}</h2>
+      {summary && (
+        <p class="mb-4 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm leading-relaxed text-slate-800">
+          <span class="mr-1 font-bold text-brand-700">結論：</span>
+          {summary}
+        </p>
+      )}
+      {criteria.length > 0 && (
+        <ol class="space-y-3">
+          {criteria.map((p, i) => (
+            <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <h3 class="flex gap-2 font-bold text-slate-900">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs text-white">{i + 1}</span>
+                {p.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700">{p.description}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}

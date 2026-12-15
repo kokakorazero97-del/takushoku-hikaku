@@ -7,6 +7,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import ReaderConcerns from "../../components/ReaderConcerns.astro";
+import SelectionCriteria from "../../components/SelectionCriteria.astro";
+import CostScenarios from "../../components/CostScenarios.astro";
+import PreContractChecklist from "../../components/PreContractChecklist.astro";
 import QuickPickCards from "../../components/QuickPickCards.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
@@ -101,6 +105,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       <p class="mt-4 leading-relaxed text-slate-700">{v.introText}</p>
     </header>
 
+    <ReaderConcerns concerns={v.concerns} heading="この2社で迷いやすいポイント" />
+
     <QuickPickCards services={services} />
 
     <FoodNotice />
@@ -120,12 +126,16 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       </div>
     </section>
 
+    <SelectionCriteria heading="選び方の3つの基準" summary={v.conclusionSummary} criteria={v.criteria} />
+
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
       <SpecTable services={services} highlightFirst={false} />
       <p class="mt-2 text-xs text-slate-500">※ 料金は各社の公式サイトの表記に基づく目安です。送料・初回割引・定期の条件は各社で異なります。</p>
       <CostComparisonChart services={services} />
     </section>
+
+    <CostScenarios services={services} note={v.scenarioNote} />
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">項目別の違い</h2>
@@ -171,6 +181,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
         }
       </div>
     </section>
+
+    <PreContractChecklist services={services} precautions={v.precautions} heading="注文・定期の申し込み前に確認したいポイント" />
 
     {consult && <ConsultBanner service={consult} heading="2社で決めきれないときは、ほかの宅食サービスもまとめて無料で比較" />}
     <RelatedServices services={relatedServices} />

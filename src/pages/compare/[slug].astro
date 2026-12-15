@@ -2,6 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import ReaderConcerns from "../../components/ReaderConcerns.astro";
+import SelectionCriteria from "../../components/SelectionCriteria.astro";
+import CostScenarios from "../../components/CostScenarios.astro";
+import PreContractChecklist from "../../components/PreContractChecklist.astro";
 import QuickPickCards from "../../components/QuickPickCards.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
@@ -79,30 +83,19 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       <p class="mt-4 leading-relaxed text-slate-700">{c.introText}</p>
     </header>
 
+    <ReaderConcerns concerns={c.concerns} heading={`${c.targetIndustry}で宅食サービス選びに起きやすい悩み`} />
+
     <QuickPickCards services={services} />
 
     <FoodNotice />
 
     <ConsultBanner service={consult} heading={`${c.targetIndustry}の宅食選びに迷ったら、まずは無料で相談`} />
 
-    <section>
-      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">
-        {c.targetIndustry}向け 宅食サービスの選び方
-      </h2>
-      <ol class="space-y-3">
-        {
-          c.customComparisonPoints.map((p, i) => (
-            <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <h3 class="flex gap-2 font-bold text-slate-900">
-                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs text-white">{i + 1}</span>
-                {p.title}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-700">{p.description}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+    <SelectionCriteria
+      heading={c.conclusionSummary ? `結論と${c.targetIndustry}向け 宅食サービスの選び方` : `${c.targetIndustry}向け 宅食サービスの選び方`}
+      summary={c.conclusionSummary}
+      criteria={c.customComparisonPoints}
+    />
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
@@ -111,6 +104,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       <CostComparisonChart services={services} />
       <p class="mt-1 text-xs text-slate-500">※ 掲載順は、公式サイトへの広告リンク（PR）の有無も含めて当サイトが決めています。順番はサービスの優劣を示すものではなく、料金・機能は各社の公式情報にもとづいて同じ基準で掲載しています。</p>
     </section>
+
+    <CostScenarios services={services} note={c.scenarioNote} />
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">
@@ -151,6 +146,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     </section>
 
     <RelatedServices services={relatedServices} />
+
+    <PreContractChecklist services={services} precautions={c.precautions} heading="注文・定期の申し込み前に確認したいポイント" />
 
     <FaqSection faqs={c.faqs} services={services} kind="comparison" />
 

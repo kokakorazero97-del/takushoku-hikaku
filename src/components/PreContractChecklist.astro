@@ -1,0 +1,66 @@
+---
+/**
+ * 記事の 4 段目「導入・契約前に確認すべき注意点」。マスターデータ（契約期間・解約・無料プラン・サポート・連携 など。
+ * 項目はサイト別に article-parts.ts の checkpoints で決める）と、サイト共通の確認事項（GENERAL_CHECKS）、
+ * 記事ごとの注意点（自動生成記事の precautions）を並べる。マスターに無い項目は「公式サイトで要確認」。3 サイト共通の部品。
+ */
+import { GENERAL_CHECKS, checkpoints } from "../lib/article-parts";
+import type { Service } from "../lib/data";
+
+interface Props {
+  services: Service[];
+  precautions?: { title: string; description: string }[];
+  heading?: string;
+  /** サービス詳細ページなど、サイト共通の確認事項を出さないとき false */
+  showGeneral?: boolean;
+}
+const { services, heading = "導入・契約前に確認したいポイント", showGeneral = true } = Astro.props;
+const precautions = (Astro.props.precautions ?? []).filter((p) => p.title.trim() && p.description.trim());
+const cards = services.map((s) => ({ s, items: checkpoints(s) })).filter((c) => c.items.length > 0);
+---
+
+{
+  (cards.length > 0 || precautions.length > 0) && (
+    <section aria-labelledby="checklist">
+      <h2 id="checklist" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{heading}</h2>
+      {precautions.length > 0 && (
+        <ul class="mb-4 space-y-2">
+          {precautions.map((p) => (
+            <li class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <p class="font-bold text-slate-900"><span aria-hidden="true">✓ </span>{p.title}</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-700">{p.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="space-y-3">
+        {cards.map(({ s, items }) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            {services.length > 1 && (
+              <h3 class="mb-2 font-bold text-slate-900">
+                <a href={`/service/${s.id}/`} class="hover:text-brand-700 hover:underline">{s.name}</a>
+              </h3>
+            )}
+            <dl class="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[9rem_1fr]">
+              {items.map((it) => (
+                <>
+                  <dt class="font-semibold text-slate-600">{it.label}</dt>
+                  <dd class={`leading-relaxed ${it.unknown ? "text-slate-500" : "text-slate-800"}`}>{it.value}</dd>
+                </>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      {showGeneral && GENERAL_CHECKS.length > 0 && (
+        <div class="mt-4 rounded-xl bg-slate-100 p-4 text-sm">
+          <p class="mb-2 font-bold text-slate-700">どのサービスでも申し込み前に確かめたいこと</p>
+          <ul class="list-disc space-y-1 pl-5 text-slate-700">
+            {GENERAL_CHECKS.map((g) => <li>{g}</li>)}
+          </ul>
+        </div>
+      )}
+      <p class="mt-2 text-xs text-slate-500">※ 公式サイトで確認できた内容です（確認日はサービス詳細ページに記載）。条件は変わることがあるため、申し込み前に各社の公式サイトで最新情報を確認してください。</p>
+    </section>
+  )
+}

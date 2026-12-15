@@ -93,3 +93,53 @@ export function fallbackFaqs(_kind: ArticleKind, services: Service[]): Faq[] {
     },
   ];
 }
+
+// ---------- 利用シーン別の料金シミュレーション（CostScenarios.astro） ----------
+
+export const SCENARIO_TEXT = {
+  title: "利用シーン別の料金シミュレーション（1か月の目安）",
+  formula:
+    "公式サイトに記載の料金（マスターデータの1食あたりの価格・送料）から、「1食あたりの価格×1か月の食数＋送料×配送回数」で計算した目安です。1か月を4週とし、配送は12食ごとに1回（12食前後のセットを必要な数だけ注文した場合）の単純計算です。",
+  footnote:
+    "※ 税込の価格で計算しています。セットの食数・地域・初回割引・定期の割引で変わるため、注文前に必ず各社公式サイトで最新情報をご確認ください。",
+};
+
+export const SCENARIOS = [
+  { id: "week-3", label: "週3回（月12食）", note: "平日の夕食を週3回置き換え", meals: 12 },
+  { id: "week-5", label: "週5回（月20食）", note: "平日の夕食をすべて置き換え", meals: 20 },
+] as const;
+
+export function scenarioCost(s: Service, id: string): { amount: number; partial?: string } | undefined {
+  const sc = SCENARIOS.find((x) => x.id === id);
+  const c = s.costInputs;
+  if (!sc || !c || c.unitYen === undefined) return undefined;
+  const deliveries = Math.ceil(sc.meals / 12);
+  return {
+    amount: c.unitYen * sc.meals + (c.shippingYen ?? 0) * deliveries,
+    partial: c.shippingYen === undefined ? "送料（地域により異なる）" : undefined,
+  };
+}
+
+// ---------- 注文前に確認したいポイント（PreContractChecklist.astro） ----------
+
+const TO_CHECK = "公式サイトで要確認";
+const point = (label: string, value: string | undefined) => ({ label, value: value?.trim() || TO_CHECK, unknown: !value?.trim() });
+
+/** サービスごとの確認ポイント（マスターデータの事実。無い項目は「公式サイトで要確認」） */
+export function checkpoints(s: Service) {
+  return [
+    point("初回・お試し", s.trial),
+    point("定期・スキップ・解約", s.subscription),
+    point("送料", s.shippingFee),
+    point("セットの食数", s.setSizes),
+  ];
+}
+
+/** どのサービスでも注文前に確かめたいこと（事実の断定ではなく、確認する項目） */
+export const GENERAL_CHECKS = [
+  "冷凍庫の空き容量（届く箱・容器のサイズと、一度に届く食数）",
+  "定期便のスキップ・停止・解約の締切日と、初回分の変更・キャンセルの可否",
+  "配送できない地域や受け取り方法（宅配ボックスの可否・時間指定）",
+  "アレルギーや食事の制限がある場合は、原材料・栄養成分を商品ページで確認し、必要に応じてサービスや医師・管理栄養士に相談する",
+  "送料無料の条件と、地域ごとの送料",
+];

@@ -74,6 +74,20 @@ const services = defineCollection({
 });
 
 /** 読者タイプ別・悩み別の比較記事（targetIndustry は読者タイプ: 一人暮らし・共働き など） */
+const textItem = z.object({ title: z.string(), description: z.string() });
+
+/** 記事の 5 段構成（読者の悩み → 結論と選び方の3基準 → 利用シーン別の料金試算 → 注文前の注意点 → FAQ）の任意項目。古い記事には無い */
+const fivePart = {
+  /** 1. 読者の悩み・利用背景（どんな暮らし方で課題が起きやすいか） */
+  concerns: z.array(textItem).default([]),
+  /** 2. 結論（1〜2 文） */
+  conclusionSummary: z.string().optional(),
+  /** 3. 料金シミュレーションの補足（数字は書かない。数字はマスターデータから計算して表示） */
+  scenarioNote: z.string().optional(),
+  /** 4. 注文・定期の申し込み前に確認すべき注意点 */
+  precautions: z.array(textItem).default([]),
+};
+
 const comparisons = defineCollection({
   loader: glob({
     pattern: "**/*.json",
@@ -103,10 +117,10 @@ const comparisons = defineCollection({
     conclusionText: z.string(),
     /** 任意: 生成元キーワード（自動生成記事） */
     keyword: z.string().optional(),
+    ...fivePart,
   }),
 });
 
-const textItem = z.object({ title: z.string(), description: z.string() });
 const faqItem = z.object({ question: z.string(), answer: z.string() });
 
 /** 2 社比較記事（/vs/[slug]/）。料金・スペックはマスターデータから表示し、記事側には書かない */
@@ -126,6 +140,8 @@ const versus = defineCollection({
     introText: z.string(),
     /** 結論サマリー: 「{focus}なら {serviceId}」を 2 社ぶん */
     verdicts: z.array(z.object({ serviceId: z.string(), focus: z.string(), reason: z.string() })),
+    /** 2. 選び方の3基準（任意。古い記事には無い） */
+    criteria: z.array(textItem).default([]),
     /** 項目別の違い */
     differences: z.array(textItem),
     /** それぞれに向いている人 */
@@ -133,6 +149,7 @@ const versus = defineCollection({
     faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
+    ...fivePart,
   }),
 });
 
@@ -154,6 +171,8 @@ const guides = defineCollection({
     healthTopic: z.boolean().optional().default(false),
     /** 結論・全体像 */
     introText: z.string(),
+    /** 2. 選び方の3基準（任意。古い記事には無い） */
+    criteria: z.array(textItem).default([]),
     /** 進め方のステップ・チェックリスト */
     steps: z.array(textItem),
     /** よくある失敗と注意点 */
@@ -167,6 +186,7 @@ const guides = defineCollection({
     faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
+    ...fivePart,
   }),
 });
 
