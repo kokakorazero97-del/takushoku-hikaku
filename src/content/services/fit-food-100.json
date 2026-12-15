@@ -1,0 +1,46 @@
+{
+  "id": "fit-food-100",
+  "name": "FIT FOOD 100ミール",
+  "company": "株式会社AIVICK",
+  "category": "冷凍の組み合わせ食（1品100kcalのスチームベジ・スープ・ソース・主菜・ごはん）",
+  "summary": "1品100kcalのスチームベジ・スープ・主菜・ごはんなどを組み合わせて1食にする冷凍食（株式会社AIVICK）。カロリーを100kcal単位で組み立てられます。",
+  "pricePerMeal": "各5個セットで、スチームベジタブル 税込3,990円・主菜 税込2,390円・ごはん 税込1,390円 など（1品100kcalのパーツ単位。送料別）",
+  "setSizes": "各パーツ5個セット（定期プラン）",
+  "shippingFee": "税込880円（北海道は550円・沖縄は1,100円を加算）。1回の会計が税込10,000円以上なら無料",
+  "nutrition": "全品1品100kcal。5パーツ（500kcal）で1食分の献立になる設計",
+  "menu": "5カテゴリ（スチームベジ・スープ・ソース・主菜・ごはん）から組み合わせを選ぶ",
+  "trial": "初回価格あり（内容は公式サイトで確認）",
+  "subscription": "定期購入（毎週・2週に1回・3週に1回）。2回目以降はマイページでいつでもスキップ・解約できる（お届け日の4日前まで）",
+  "targetUsers": [
+    "カロリーを100kcal単位で組み立てたい人",
+    "野菜のメニューを足したい人",
+    "弁当ではなく、組み合わせて使いたい人"
+  ],
+  "features": [
+    "全品1品100kcal",
+    "野菜は国産（公式サイトの記載）",
+    "パーツを組み合わせて1食にする形式",
+    "支払いはクレジットカードのみ"
+  ],
+  "pros": [
+    "カロリーの計算がしやすい",
+    "スチームベジ・スープなど野菜のメニューがある",
+    "2回目以降はいつでもスキップ・解約できる"
+  ],
+  "cons": [
+    "1品は1食分ではなく、複数を組み合わせる必要がある",
+    "弁当型のサービスと価格を単純に比べにくい",
+    "支払い方法がクレジットカードのみ"
+  ],
+  "badgeText": "1品100kcalで組み合わせ",
+  "priority": 13,
+  "officialUrl": "https://meal.100kcal.shop/",
+  "sourceUrls": [
+    "https://meal.100kcal.shop/",
+    "https://meal.100kcal.shop/commercial-law?layout=full",
+    "https://meal.100kcal.shop/guide?layout=full"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1O4TNE+57YO+HVNAP",
+  "trackingPixelUrl": "https://www18.a8.net/0.gif?a8mat=4BIQID+1O4TNE+57YO+HVNAP",
+  "priceCheckedAt": "2026-12-15"
+}

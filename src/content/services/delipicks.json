@@ -1,0 +1,47 @@
+{
+  "id": "delipicks",
+  "name": "DELIPICKS（デリピックス）",
+  "company": "株式会社DELIPICKS",
+  "category": "冷凍弁当（シェフ監修の定期便）",
+  "summary": "フレンチシェフが監修した冷凍弁当の定期便。食数を自由に決められ、週替わりの提案から入れ替えや苦手な食材の登録ができます。",
+  "pricePerMeal": "弁当1食 税込994円。カート金額に応じて10〜20%引きで、20%引きのとき税込795円（送料別）",
+  "priceMinPerMeal": 795,
+  "setSizes": "食数は自由に設定（お試しは5食）",
+  "shippingFee": "都道府県により異なる（公式サイトで確認）。沖縄・離島は配送不可",
+  "nutrition": "全冷凍弁当の平均で糖質30g以下・たんぱく質15g以上",
+  "menu": "週替わりの提案から入れ替えできる。好みや苦手な食材を登録できる",
+  "trial": "5食のお試しセットあり（自動で定期にはならない）",
+  "subscription": "定期（頻度・食数を選べる）。スキップ・キャンセル・変更は注文確定日まで。最低継続回数の記載なし。定期の初回はキャンセル不可",
+  "targetUsers": [
+    "シェフが監修した冷凍弁当を選びたい人",
+    "食数を自由に決めたい人",
+    "苦手な食材を避けて届けてほしい人"
+  ],
+  "features": [
+    "フレンチシェフの監修",
+    "電子レンジ（500W）で平均5分",
+    "コンパクトなパッケージ（縦17.4×横14.4×高さ2.5cm）",
+    "宅配ボックスでは受け取れない"
+  ],
+  "pros": [
+    "食数を自由に決められる",
+    "苦手な食材を登録できる",
+    "お試しセットは自動で定期にならない"
+  ],
+  "cons": [
+    "宅配ボックスで受け取れない",
+    "沖縄・離島には配送できない",
+    "割引はカート金額に応じて変わる"
+  ],
+  "badgeText": "シェフ監修の冷凍弁当",
+  "priority": 14,
+  "officialUrl": "https://deli-picks.com/",
+  "sourceUrls": [
+    "https://deli-picks.com/",
+    "https://deli-picks.com/asct/",
+    "https://delipicks.zendesk.com/hc/ja/articles/11591155706649"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1NJE1M+4WD6+61RI9",
+  "trackingPixelUrl": "https://www18.a8.net/0.gif?a8mat=4BIQID+1NJE1M+4WD6+61RI9",
+  "priceCheckedAt": "2026-12-15"
+}

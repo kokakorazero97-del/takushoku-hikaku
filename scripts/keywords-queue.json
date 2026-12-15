@@ -60,6 +60,296 @@
     "completedAt": "2026-12-15T01:49:22.015Z"
   },
   {
+    "id": "090",
+    "articleType": "versus",
+    "keyword": "DELIPICKS nosh 比較",
+    "serviceIds": [
+      "delipicks",
+      "nosh"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "091",
+    "articleType": "versus",
+    "keyword": "FIT FOOD HOME シェフの無添つくりおき 比較",
+    "serviceIds": [
+      "fit-food-home",
+      "tsukurioki"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "092",
+    "articleType": "versus",
+    "keyword": "メディミール ウェルネスダイニング 比較",
+    "serviceIds": [
+      "medimeal",
+      "wellness-dining"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "093",
+    "articleType": "versus",
+    "keyword": "健康直球便 まごころケア食 比較",
+    "serviceIds": [
+      "kenko-chokkyubin",
+      "magokoro-care"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "094",
+    "articleType": "versus",
+    "keyword": "DELIPICKS 三ツ星ファーム 比較",
+    "serviceIds": [
+      "delipicks",
+      "mitsuboshi-farm"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "095",
+    "articleType": "versus",
+    "keyword": "メディミール 健康直球便 比較",
+    "serviceIds": [
+      "medimeal",
+      "kenko-chokkyubin"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "096",
+    "articleType": "versus",
+    "keyword": "FIT FOOD 100ミール GREEN SPOON 比較",
+    "serviceIds": [
+      "fit-food-100",
+      "green-spoon"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "097",
+    "articleType": "versus",
+    "keyword": "FIT FOOD HOME nosh 比較",
+    "serviceIds": [
+      "fit-food-home",
+      "nosh"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "098",
+    "articleType": "versus",
+    "keyword": "モグモ シェフの無添つくりおき 比較",
+    "serviceIds": [
+      "mogumo",
+      "tsukurioki"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "099",
+    "articleType": "versus",
+    "keyword": "メディミール 食宅便 比較",
+    "serviceIds": [
+      "medimeal",
+      "shokutakubin"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "100",
+    "keyword": "幼児食 宅配 冷凍 比較",
+    "industry": "1歳半〜6歳ごろの子どもがいる家庭",
+    "condition": "幼児食の準備の手間を減らしたい",
+    "status": "pending"
+  },
+  {
+    "id": "101",
+    "keyword": "離乳食 宅配 冷凍 比較",
+    "industry": "離乳食期の赤ちゃんがいる家庭",
+    "condition": "離乳食の準備の手間を減らしたい",
+    "status": "pending"
+  },
+  {
+    "id": "102",
+    "keyword": "シェフ 監修 冷凍弁当 比較",
+    "industry": "食事の時間を楽しみたい人",
+    "condition": "シェフが監修した冷凍弁当を選びたい",
+    "status": "pending"
+  },
+  {
+    "id": "103",
+    "keyword": "無添加 方針 冷凍 おかず 宅配",
+    "industry": "食材・調味料の方針で選びたい家庭",
+    "condition": "添加物の方針が示されたおかずを選びたい",
+    "status": "pending"
+  },
+  {
+    "id": "104",
+    "articleType": "guide",
+    "keyword": "離乳食 幼児食 宅配 選び方 アレルギー 確認",
+    "topic": "子ども向け",
+    "healthTopic": true,
+    "status": "pending"
+  },
+  {
+    "id": "105",
+    "articleType": "guide",
+    "keyword": "冷凍弁当 都度購入 定期 どっち 選び方",
+    "topic": "お試し・解約",
+    "status": "pending"
+  },
+  {
+    "id": "009",
+    "keyword": "高齢の親 宅配弁当 冷凍",
+    "industry": "離れて暮らす高齢の親がいる人",
+    "condition": "親の食事を届けたい",
+    "status": "pending"
+  },
+  {
+    "id": "011",
+    "articleType": "guide",
+    "keyword": "冷凍弁当 糖質 塩分 基準 見方",
+    "topic": "栄養の基準",
+    "healthTopic": true,
+    "status": "pending"
+  },
+  {
+    "id": "015",
+    "keyword": "塩分 控えめ 宅配弁当 冷凍",
+    "industry": "塩分の量を気にしている人",
+    "condition": "塩分の基準が示されたメニューを選びたい",
+    "status": "pending"
+  },
+  {
+    "id": "018",
+    "keyword": "たんぱく質 冷凍弁当 宅配",
+    "industry": "運動の習慣がある人",
+    "condition": "たんぱく質の量が示されたメニューを選びたい",
+    "status": "pending"
+  },
+  {
+    "id": "033",
+    "keyword": "子育て 宅食 作り置き 冷蔵",
+    "industry": "小さな子どもがいる家庭",
+    "condition": "家族分のおかずをまとめて用意したい",
+    "status": "pending"
+  },
+  {
+    "id": "035",
+    "articleType": "guide",
+    "keyword": "宅食 アレルギー 確認 方法",
+    "topic": "アレルギー",
+    "healthTopic": true,
+    "status": "pending"
+  },
+  {
+    "id": "038",
+    "articleType": "guide",
+    "keyword": "宅食 塩分 制限 選び方 相談",
+    "topic": "栄養の基準",
+    "healthTopic": true,
+    "status": "pending"
+  },
+  {
+    "id": "041",
+    "articleType": "guide",
+    "keyword": "宅食 たんぱく質 調整 コース 選び方",
+    "topic": "栄養の基準",
+    "healthTopic": true,
+    "status": "pending"
+  },
+  {
+    "id": "047",
+    "articleType": "guide",
+    "keyword": "高齢者 宅配弁当 選び方 家族",
+    "topic": "家族に届ける",
+    "status": "pending"
+  },
+  {
+    "id": "050",
+    "articleType": "guide",
+    "keyword": "宅食 冷蔵 冷凍 どっち",
+    "topic": "選び方",
+    "status": "pending"
+  },
+  {
+    "id": "058",
+    "articleType": "versus",
+    "keyword": "シェフの無添つくりおき Oisix 比較",
+    "serviceIds": [
+      "tsukurioki",
+      "oisix"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "060",
+    "keyword": "やわらかい 宅配食 冷凍",
+    "industry": "かむ力が気になる家族がいる人",
+    "condition": "やわらかい食事のコースを探したい",
+    "status": "pending"
+  },
+  {
+    "id": "064",
+    "articleType": "versus",
+    "keyword": "nosh シェフの無添つくりおき 比較",
+    "serviceIds": [
+      "nosh",
+      "tsukurioki"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "066",
+    "keyword": "冷凍弁当 まとめ買い 大容量",
+    "industry": "食数をまとめて注文したい人",
+    "condition": "大きいセットで注文したい",
+    "status": "pending"
+  },
+  {
+    "id": "072",
+    "keyword": "持病 食事制限 宅配食 選び方",
+    "industry": "持病で食事の指導を受けている家族がいる人",
+    "condition": "栄養素を調整したコースを探したい",
+    "status": "pending"
+  },
+  {
+    "id": "076",
+    "articleType": "versus",
+    "keyword": "シェフの無添つくりおき ワタミの宅食ダイレクト 比較",
+    "serviceIds": [
+      "tsukurioki",
+      "watami-direct"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "078",
+    "keyword": "冷凍弁当 都度購入 定期なし",
+    "industry": "定期購入をしたくない人",
+    "condition": "1回ずつ注文したい",
+    "status": "pending"
+  },
+  {
+    "id": "083",
+    "articleType": "guide",
+    "keyword": "持病 宅配食 医師 相談 ポイント",
+    "topic": "栄養の基準",
+    "healthTopic": true,
+    "status": "pending"
+  },
+  {
+    "id": "087",
+    "keyword": "宅食 冷蔵 冷凍 違い",
+    "industry": "冷凍と冷蔵で迷っている人",
+    "condition": "保存方法の違いで選びたい",
+    "status": "pending"
+  },
+  {
     "id": "006",
     "keyword": "共働き 宅食 冷凍 比較",
     "industry": "共働きの家庭",
@@ -84,13 +374,6 @@
     "status": "pending"
   },
   {
-    "id": "009",
-    "keyword": "高齢の親 宅配弁当 冷凍",
-    "industry": "離れて暮らす高齢の親がいる人",
-    "condition": "親の食事を届けたい",
-    "status": "pending"
-  },
-  {
     "id": "010",
     "articleType": "versus",
     "keyword": "nosh マッスルデリ 比較",
@@ -98,14 +381,6 @@
       "nosh",
       "muscle-deli"
     ],
-    "status": "pending"
-  },
-  {
-    "id": "011",
-    "articleType": "guide",
-    "keyword": "冷凍弁当 糖質 塩分 基準 見方",
-    "topic": "栄養の基準",
-    "healthTopic": true,
     "status": "pending"
   },
   {
@@ -133,13 +408,6 @@
     "status": "pending"
   },
   {
-    "id": "015",
-    "keyword": "塩分 控えめ 宅配弁当 冷凍",
-    "industry": "塩分の量を気にしている人",
-    "condition": "塩分の基準が示されたメニューを選びたい",
-    "status": "pending"
-  },
-  {
     "id": "016",
     "articleType": "versus",
     "keyword": "nosh まごころケア食 比較",
@@ -154,13 +422,6 @@
     "articleType": "guide",
     "keyword": "宅食 定期便 スキップ やり方",
     "topic": "お試し・解約",
-    "status": "pending"
-  },
-  {
-    "id": "018",
-    "keyword": "たんぱく質 冷凍弁当 宅配",
-    "industry": "運動の習慣がある人",
-    "condition": "たんぱく質の量が示されたメニューを選びたい",
     "status": "pending"
   },
   {
@@ -277,13 +538,6 @@
     "status": "pending"
   },
   {
-    "id": "033",
-    "keyword": "子育て 宅食 作り置き 冷蔵",
-    "industry": "小さな子どもがいる家庭",
-    "condition": "家族分のおかずをまとめて用意したい",
-    "status": "pending"
-  },
-  {
     "id": "034",
     "articleType": "versus",
     "keyword": "ワタミの宅食ダイレクト 食宅便 比較",
@@ -291,14 +545,6 @@
       "watami-direct",
       "shokutakubin"
     ],
-    "status": "pending"
-  },
-  {
-    "id": "035",
-    "articleType": "guide",
-    "keyword": "宅食 アレルギー 確認 方法",
-    "topic": "アレルギー",
-    "healthTopic": true,
     "status": "pending"
   },
   {
@@ -319,14 +565,6 @@
     "status": "pending"
   },
   {
-    "id": "038",
-    "articleType": "guide",
-    "keyword": "宅食 塩分 制限 選び方 相談",
-    "topic": "栄養の基準",
-    "healthTopic": true,
-    "status": "pending"
-  },
-  {
     "id": "039",
     "keyword": "宅食 スキップ 解約 簡単",
     "industry": "予定が変わりやすい人",
@@ -341,14 +579,6 @@
       "watami-direct",
       "wellness-dining"
     ],
-    "status": "pending"
-  },
-  {
-    "id": "041",
-    "articleType": "guide",
-    "keyword": "宅食 たんぱく質 調整 コース 選び方",
-    "topic": "栄養の基準",
-    "healthTopic": true,
     "status": "pending"
   },
   {
@@ -394,13 +624,6 @@
     "status": "pending"
   },
   {
-    "id": "047",
-    "articleType": "guide",
-    "keyword": "高齢者 宅配弁当 選び方 家族",
-    "topic": "家族に届ける",
-    "status": "pending"
-  },
-  {
     "id": "048",
     "keyword": "夜勤 シフト勤務 冷凍弁当",
     "industry": "夜勤・シフト勤務の人",
@@ -415,13 +638,6 @@
       "magokoro-care",
       "shokutakubin"
     ],
-    "status": "pending"
-  },
-  {
-    "id": "050",
-    "articleType": "guide",
-    "keyword": "宅食 冷蔵 冷凍 どっち",
-    "topic": "選び方",
     "status": "pending"
   },
   {
@@ -480,27 +696,10 @@
     "status": "pending"
   },
   {
-    "id": "058",
-    "articleType": "versus",
-    "keyword": "シェフの無添つくりおき Oisix 比較",
-    "serviceIds": [
-      "tsukurioki",
-      "oisix"
-    ],
-    "status": "pending"
-  },
-  {
     "id": "059",
     "articleType": "guide",
     "keyword": "宅食 食費 比較 自炊 外食",
     "topic": "価格の比べ方",
-    "status": "pending"
-  },
-  {
-    "id": "060",
-    "keyword": "やわらかい 宅配食 冷凍",
-    "industry": "かむ力が気になる家族がいる人",
-    "condition": "やわらかい食事のコースを探したい",
     "status": "pending"
   },
   {
@@ -528,27 +727,10 @@
     "status": "pending"
   },
   {
-    "id": "064",
-    "articleType": "versus",
-    "keyword": "nosh シェフの無添つくりおき 比較",
-    "serviceIds": [
-      "nosh",
-      "tsukurioki"
-    ],
-    "status": "pending"
-  },
-  {
     "id": "065",
     "articleType": "guide",
     "keyword": "宅食 メニュー おまかせ 選べる 違い",
     "topic": "選び方",
-    "status": "pending"
-  },
-  {
-    "id": "066",
-    "keyword": "冷凍弁当 まとめ買い 大容量",
-    "industry": "食数をまとめて注文したい人",
-    "condition": "大きいセットで注文したい",
     "status": "pending"
   },
   {
@@ -593,13 +775,6 @@
     "status": "pending"
   },
   {
-    "id": "072",
-    "keyword": "持病 食事制限 宅配食 選び方",
-    "industry": "持病で食事の指導を受けている家族がいる人",
-    "condition": "栄養素を調整したコースを探したい",
-    "status": "pending"
-  },
-  {
     "id": "073",
     "articleType": "versus",
     "keyword": "GREEN SPOON ワタミの宅食ダイレクト 比較",
@@ -624,27 +799,10 @@
     "status": "pending"
   },
   {
-    "id": "076",
-    "articleType": "versus",
-    "keyword": "シェフの無添つくりおき ワタミの宅食ダイレクト 比較",
-    "serviceIds": [
-      "tsukurioki",
-      "watami-direct"
-    ],
-    "status": "pending"
-  },
-  {
     "id": "077",
     "articleType": "guide",
     "keyword": "宅食 初回割引 注意 定期",
     "topic": "お試し・解約",
-    "status": "pending"
-  },
-  {
-    "id": "078",
-    "keyword": "冷凍弁当 都度購入 定期なし",
-    "industry": "定期購入をしたくない人",
-    "condition": "1回ずつ注文したい",
     "status": "pending"
   },
   {
@@ -683,14 +841,6 @@
     "status": "pending"
   },
   {
-    "id": "083",
-    "articleType": "guide",
-    "keyword": "持病 宅配食 医師 相談 ポイント",
-    "topic": "栄養の基準",
-    "healthTopic": true,
-    "status": "pending"
-  },
-  {
     "id": "084",
     "keyword": "冷凍弁当 レンジ 短時間",
     "industry": "調理時間を短くしたい人",
@@ -712,13 +862,6 @@
     "articleType": "guide",
     "keyword": "宅食 届け先 実家 別住所",
     "topic": "家族に届ける",
-    "status": "pending"
-  },
-  {
-    "id": "087",
-    "keyword": "宅食 冷蔵 冷凍 違い",
-    "industry": "冷凍と冷蔵で迷っている人",
-    "condition": "保存方法の違いで選びたい",
     "status": "pending"
   },
   {

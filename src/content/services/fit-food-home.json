@@ -1,0 +1,46 @@
+{
+  "id": "fit-food-home",
+  "name": "FIT FOOD HOME（フィットフードホーム）",
+  "company": "株式会社AIVICK",
+  "category": "冷凍惣菜（おかず中心の冷凍宅配食）",
+  "summary": "シェフの無添つくりおきと同じ株式会社AIVICKの冷凍おかず。無添加の方針を掲げ、肉・魚・パンなどを1品ずつ選べます。定期購入は送料無料です。",
+  "pricePerMeal": "1品 税込1,188円が中心（品により異なる）。個数による割引と、定期購入は都度購入から5%引き",
+  "setSizes": "5個・7個・10個・14個・20個",
+  "shippingFee": "都度購入は税込990円、定期購入は無料（北海道は550円・沖縄は1,100円を加算）",
+  "nutrition": "共通の栄養基準の記載なし（各商品の栄養成分は商品ページで確認）",
+  "menu": "肉・魚・パンなどから都度購入は自由に選べる。定期は購入履歴などをもとに自動で割り当て、期限内なら変更可",
+  "trial": "お試しセットあり（1人1回まで。内容は公式サイトで確認）",
+  "subscription": "定期（毎週・隔週）と都度購入。初回はスキップ・キャンセル不可。2回目以降はスキップ可、解約・休止に違約金なし",
+  "targetUsers": [
+    "食材・調味料にこだわったおかずを選びたい家庭",
+    "定期購入で送料を抑えたい人",
+    "1品ずつ自分で選びたい人"
+  ],
+  "features": [
+    "無添加の方針を掲げた冷凍おかず（公式サイトの記載）",
+    "クール便（冷凍）で届く",
+    "定期購入は送料無料",
+    "アレルギー対応は行っていない（公式サイトの記載）"
+  ],
+  "pros": [
+    "都度購入なら1品ずつ自由に選べる",
+    "定期購入は送料無料",
+    "解約・休止に違約金がない"
+  ],
+  "cons": [
+    "1品あたりの価格は高め",
+    "アレルギー対応はしていない",
+    "定期の初回はスキップ・キャンセルできない"
+  ],
+  "badgeText": "無添加の方針のおかず",
+  "priority": 12,
+  "officialUrl": "https://store.tavenal.com/",
+  "sourceUrls": [
+    "https://store.tavenal.com/",
+    "https://store.tavenal.com/special-commercial",
+    "https://store.tavenal.com/question-answer"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+22F862+57YO+BXYE9",
+  "trackingPixelUrl": "https://www15.a8.net/0.gif?a8mat=4BIQID+22F862+57YO+BXYE9",
+  "priceCheckedAt": "2026-12-15"
+}

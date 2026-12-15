@@ -8,7 +8,8 @@
  * 1. 全ページ: href="#"（死んだリンク）が 0 件
  * 2. 全ページ: 同じ計測ピクセル（1x1 画像）が 1 ページに 2 回以上出ていない
  * 3. 公開記事（/compare/・/vs/・/guide/ の各記事）: 実アフィリエイトリンク（マスターデータの affiliateUrl）が 1 件以上あり、［PR］表記がある
- *    （宅食サイト: 実リンクを持つサービスが 1 社も無い間はこの検査を警告に下げ、代わりに rel="sponsored"・［PR］が無いことを確かめる）
+ *    （宅食サイト: 実リンクを持つサービスが一部だけなので、実リンク 0 本の記事は警告にとどめる。代わりに全ページで
+ *     「実リンクがあるページには［PR］表記と（記事なら）広告を含む旨の注記があり、実リンク 0 件のページには［PR］表記が無い」ことを確かめる）
  * 4. 404.html がある（無いと Cloudflare Pages が存在しない URL にトップページを HTTP 200 で返す＝ソフト404）。
  *    noindex で、アフィリエイトリンク・計測ピクセルを含まない
  * 5. 宅食サイト（scripts/compliance-rules.json がある場合）: 全ページの本文に絶対禁止の表現（効能・体験談の捏造・根拠のない順位）が無く、
@@ -55,6 +56,7 @@ function htmlFiles(dir) {
 }
 
 const errors = [];
+const warnings = [];
 const pages = htmlFiles(DIST);
 const articles = [];
 for (const file of pages) {
@@ -74,14 +76,30 @@ for (const file of pages) {
     for (const { label, re } of banned)
       for (const m of new Set(text.match(re) ?? [])) errors.push(`${rel}: 使えない表現（${label}）「${m}」`);
   }
-  if (noAffiliate && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
+  const pageLinks = hrefs.filter((h) => affiliateUrls.includes(h)).length;
+  if (rules) {
+    // 宅食サイト: ［PR］表記はページ単位で実リンクの有無と一致させる
+    if (pageLinks > 0 && !html.includes("［PR］")) errors.push(`${rel}: 実リンクがあるのに［PR］表記がありません`);
+    if (pageLinks === 0 && html.includes("［PR］")) errors.push(`${rel}: 実リンクが無いのに［PR］表記があります`);
+    if (pageLinks === 0 && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
+    for (const m of html.matchAll(/<a\b[^>]*>/g)) {
+      const tag = m[0];
+      const href = decode(tag.match(/href="([^"]*)"/)?.[1] ?? "");
+      if (affiliateUrls.includes(href) && !/rel="[^"]*\bsponsored\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="sponsored" がありません`);
+      if (affiliateUrls.includes(href) && !/rel="[^"]*\bnoopener\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="noopener" がありません`);
+    }
+  } else if (noAffiliate && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
 
   // 記事ページ: compare/<slug>/index.html など（一覧ページ compare/index.html などは除く）
   const parts = rel.split("/");
   if (parts.length === 3 && ARTICLE_DIRS.includes(parts[0]) && parts[2] === "index.html") {
     const links = new Set(hrefs.filter((h) => affiliateUrls.includes(h)));
     articles.push({ rel, links: links.size });
-    if (noAffiliate) {
+    if (rules) {
+      if (links.size > 0 && !html.includes("本記事にはアフィリエイト広告が含まれます"))
+        errors.push(`${rel}: 実リンクがあるのに「［PR］本記事にはアフィリエイト広告が含まれます」がありません`);
+      if (links.size === 0) warnings.push(`${rel}: 実リンク 0 件（公式サイトへの通常リンクのみ）`);
+    } else if (noAffiliate) {
       if (html.includes("［PR］")) errors.push(`${rel}: 実リンクが無いのに［PR］表記があります`);
     } else {
       if (links.size === 0) errors.push(`${rel}: 実アフィリエイトリンクが 0 件（収益導線ゼロの記事）`);
@@ -119,8 +137,12 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
+if (warnings.length) {
+  console.warn(`⚠ ${warnings.length} 件の注意（エラーではありません）:`);
+  for (const w of warnings) console.warn(`  - ${w}`);
+}
 if (noAffiliate) console.warn("⚠ 実アフィリエイトリンク（affiliateUrl）を持つサービスがまだありません。記事は公式サイトへの通常リンクのみで、［PR］・計測は出していません");
 console.log(
-  `✓ href="#" 0 件・計測ピクセルの重複 0 件・${noAffiliate ? "［PR］・sponsored なし" : "収益導線ゼロの記事 0 本"}・404 ページあり` +
+  `✓ href="#" 0 件・計測ピクセルの重複 0 件・${rules ? "［PR］表記と実リンクの有無が全ページで一致" : noAffiliate ? "［PR］・sponsored なし" : "収益導線ゼロの記事 0 本"}・404 ページあり` +
     (banned.length ? "・禁止表現 0 件・注文前の注記あり" : ""),
 );

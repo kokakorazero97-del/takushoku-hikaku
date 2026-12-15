@@ -1,0 +1,49 @@
+{
+  "id": "mogumo",
+  "name": "モグモ（mogumo）",
+  "company": "株式会社Oxxx",
+  "category": "冷凍の幼児食の宅配（1歳半〜6歳ごろ向け）",
+  "summary": "1歳半〜6歳ごろ向けの冷凍幼児食の宅配。商品を自由に選べ、対象年齢・アレルゲン・栄養成分は商品ごとに表示されています。定期便に継続回数の制限はありません。",
+  "pricePerMeal": "定期24食 税込12,410円（1食あたり約517円の計算）・8食 税込5,110円 など。送料別",
+  "priceMinPerMeal": 517,
+  "setSizes": "定期 8食・12食・18食・24食（2・3・4週ごと）、単品 6食・8食",
+  "shippingFee": "地域と箱のサイズで異なる（8・12食は関東1,100円・北海道1,500円・沖縄1,750円 など）",
+  "nutrition": "共通の栄養基準の記載なし（各商品の栄養成分・アレルゲンは商品ページで確認）",
+  "menu": "商品を自由に選べ、次回のお届け分はマイページで変更できる。アレルゲンで絞り込める",
+  "trial": "定期の初回割引あり（内容は公式サイトで確認）",
+  "subscription": "定期と単品購入。継続回数の制限・解約金なし。解約・スキップ・お届け日の変更は次回お届け予定日の7日前まで",
+  "targetUsers": [
+    "幼児食の準備の手間を減らしたい家庭（1歳半〜6歳ごろ）",
+    "メニューを自分で選びたい家庭",
+    "アレルゲンを確認して選びたい家庭"
+  ],
+  "features": [
+    "管理栄養士が監修（公式サイトの記載）",
+    "電子レンジで約3分",
+    "商品ごとに対象年齢・原材料・アレルゲン・栄養成分を表示",
+    "アレルギー設定で商品を絞り込める"
+  ],
+  "pros": [
+    "メニューを自由に選べる",
+    "継続回数の制限・解約金がない",
+    "商品ごとにアレルゲンと製造工場の注意が示されている"
+  ],
+  "cons": [
+    "送料が地域と箱のサイズで変わる",
+    "アレルギーの絞り込みは選ぶたびに設定し直しが必要",
+    "1食あたりの価格は食数で変わる"
+  ],
+  "badgeText": "メニューを選べる幼児食",
+  "priority": 17,
+  "officialUrl": "https://mogumo.jp/",
+  "sourceUrls": [
+    "https://mogumo.jp/",
+    "https://mogumo.jp/shop/sets",
+    "https://mogumo.jp/shop/law_info",
+    "https://mogumo.jp/shop/pages/guide-pricing",
+    "https://mogumo.jp/shop/pages/guide-skip-pause"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1I6HLM+5CLW+5YZ75",
+  "trackingPixelUrl": "https://www19.a8.net/0.gif?a8mat=4BIQID+1I6HLM+5CLW+5YZ75",
+  "priceCheckedAt": "2026-12-15"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "medimeal",
+  "name": "メディミール",
+  "company": "ベストリハ株式会社",
+  "category": "冷凍弁当（栄養素を調整した食事・バランス健康食・ムースやわらか食）",
+  "summary": "カロリー・たんぱく質・塩分・糖質などを調整したコースと、バランス健康食・ムースやわらか食がある冷凍弁当。定期便は送料無料で、最低回数はありません。",
+  "pricePerMeal": "7食 税込5,270円・14食 税込9,698円・21食 税込14,018円（1食あたり約668円の計算。カロリー・たんぱく質のコースで確認）",
+  "priceMinPerMeal": 668,
+  "setSizes": "7食・14食・21食",
+  "shippingFee": "初回のお試しと定期便は無料。2回目以降の都度購入は税込880円（沖縄・離島は1,100円）",
+  "nutrition": "1食あたり カロリー制限食：250kcal以下・炭水化物20g以下・塩分2.5g以下／たんぱく質＆塩分制限食：たんぱく質10g以下・塩分2g以下・カリウム500mg以下／糖質制限食：300kcal以下・糖質15g以下・塩分2.5g以下 など",
+  "menu": "全150種以上。献立はコースごとのセットで、1品ずつは選べない（会員は魚・肉などの除外を相談できる）",
+  "trial": "お試しセットあり（初回送料無料）",
+  "subscription": "2回目から定期か都度を選べる。最低回数なし。スキップ・休止・解約は次回発送の7日前まで（解約手数料なし）",
+  "targetUsers": [
+    "カロリー・たんぱく質・塩分・糖質を調整したコースを探している人（持病がある場合は医師・管理栄養士の指示に従う）",
+    "定期便で送料を抑えたい人",
+    "やわらかい食事を探している家族"
+  ],
+  "features": [
+    "管理栄養士チームが献立を開発（公式サイトの記載）",
+    "保存料・合成着色料・合成甘味料を使わずに製造（公式サイトの記載）",
+    "1食ずつ個別に冷凍（賞味期限は製造から6か月）",
+    "会員はアレルギーや禁食の個別対応を相談できる"
+  ],
+  "pros": [
+    "栄養素ごとに調整したコースが多い",
+    "定期便は送料無料",
+    "最低回数・解約手数料がない"
+  ],
+  "cons": [
+    "メニューを1品ずつは選べない",
+    "都度購入は2回目以降送料がかかる",
+    "スキップ・休止はメールか電話での連絡が必要"
+  ],
+  "badgeText": "調整食のコースが豊富",
+  "priority": 16,
+  "officialUrl": "https://medimeal.net/",
+  "sourceUrls": [
+    "https://medimeal.net/",
+    "https://medimeal.net/hpgen/HPB/shop/business.html",
+    "https://medimeal.net/first/",
+    "https://medimeal.net/QA/",
+    "https://medimeal.net/restricted/calorie/",
+    "https://medimeal.net/restricted/protein/"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1IRX7E+4ICQ+5ZMCH",
+  "trackingPixelUrl": "https://www14.a8.net/0.gif?a8mat=4BIQID+1IRX7E+4ICQ+5ZMCH",
+  "priceCheckedAt": "2026-12-15"
+}

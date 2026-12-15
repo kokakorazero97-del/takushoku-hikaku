@@ -15,7 +15,7 @@ import {
   getServiceMap,
   resolveServices,
   type Comparison,
-  siteHasAffiliate,
+  pageHasAffiliate,
 } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -59,7 +59,7 @@ const breadcrumbLd = {
     { "@type": "ListItem", position: 2, name: c.title, item: new URL(Astro.url.pathname, Astro.site).toString() },
   ],
 };
-const showPr = await siteHasAffiliate();
+const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serviceMap);
 ---
 
 <BaseLayout title={c.title} description={c.metaDescription} ogType="article">

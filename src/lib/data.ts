@@ -80,6 +80,14 @@ export async function siteHasAffiliate(): Promise<boolean> {
   return (await getServices()).some(hasAffiliateLink);
 }
 
+/**
+ * そのページに出すサービスの中に、実リンク（またはそこへ誘導する一括相談の仮枠）があるか。
+ * ある場合だけ記事冒頭に「［PR］本記事にはアフィリエイト広告が含まれます」を出す（実リンク 0 件のページには出さない）
+ */
+export function pageHasAffiliate(services: (Service | undefined)[], map: Map<string, Service>): boolean {
+  return services.some((s) => s && (hasAffiliateLink(s) || consultFallbackFor(s, map) !== undefined));
+}
+
 export function consultFallbackFor(s: Service, map: Map<string, Service>): Service | undefined {
   if (hasAffiliateLink(s)) return undefined;
   for (const id of [s.fallbackServiceId, CONSULT_SERVICE_ID]) {

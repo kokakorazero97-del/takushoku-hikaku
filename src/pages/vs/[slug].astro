@@ -26,7 +26,7 @@ import {
   rankByServices,
   resolveServices,
   type Versus,
-  siteHasAffiliate,
+  pageHasAffiliate,
 } from "../../lib/data";
 import { breadcrumbLd, faqLd, toJsonLd } from "../../lib/jsonld";
 
@@ -65,7 +65,7 @@ const relatedGuides = (await getGuides())
   .map((g) => ({ href: ARTICLE_TYPES.guide.path(g.slug), title: g.title, label: g.topic }));
 
 const site = (p: string) => new URL(p, Astro.site).toString();
-const showPr = await siteHasAffiliate();
+const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serviceMap);
 ---
 
 <BaseLayout title={v.title} description={v.metaDescription} ogType="article">
