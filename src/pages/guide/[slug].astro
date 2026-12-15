@@ -5,6 +5,7 @@
  * 紹介するサービスは実リンクのある案件を先に並べ、ボタンは CtaButton の共通ルールを使う。
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EyeCatch from "../../components/EyeCatch.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import ReaderConcerns from "../../components/ReaderConcerns.astro";
@@ -15,6 +16,7 @@ import QuickPickCards from "../../components/QuickPickCards.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
+import SceneIllustration from "../../components/SceneIllustration.astro";
 import FoodNotice from "../../components/FoodNotice.astro";
 import { CARD_ROWS } from "../../lib/specs";
 import RelatedServices from "../../components/RelatedServices.astro";
@@ -98,6 +100,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
         <time datetime={g.updatedAt}>更新日 {formatDate(g.updatedAt)}</time>
         {showPr && <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>}
       </p>
+      <EyeCatch title={g.title} />
     </header>
 
     <ReaderConcerns concerns={g.concerns} heading="こんな悩みはありませんか？" />
@@ -139,6 +142,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
           ))
         }
       </ol>
+      <SceneIllustration slot="body" text={[g.title, ...g.steps.map((p) => `${p.title} ${p.description}`)].join(" ")} />
     </section>
 
     <section>
@@ -148,7 +152,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
           g.pitfalls.map((p) => (
             <li class="rounded-xl border border-rose-100 bg-white p-4 shadow-sm">
               <h3 class="flex gap-2 font-bold text-slate-900">
-                <span class="text-rose-600" aria-hidden="true">!</span>
+                <span class="mt-0.5 text-rose-600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4M12 17h.01" /></svg></span>
                 {p.title}
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-slate-700">{p.description}</p>

@@ -1,6 +1,7 @@
 ---
 /** 記事カードの一覧（トップ・カテゴリ一覧で共通） */
 import { formatDate } from "../lib/data";
+import { OG_SIZE, ogImagePath } from "../lib/og-path";
 
 interface Props {
   items: { href: string; title: string; label: string; description: string; updatedAt: string }[];
@@ -18,14 +19,27 @@ const { items, empty = "記事は準備中です。" } = Astro.props;
         <li>
           <a
             href={c.href}
-            class="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-600 hover:shadow-md"
+            class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-brand-600 hover:shadow-md"
           >
+            {ogImagePath(c.href) && (
+              <img
+                src={ogImagePath(c.href)}
+                alt=""
+                width={OG_SIZE.width}
+                height={OG_SIZE.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full border-b border-slate-100 bg-brand-50"
+              />
+            )}
+            <span class="flex flex-1 flex-col p-4">
             <span class="mb-1 self-start rounded bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{c.label}</span>
             <span class="font-bold leading-snug text-slate-900">{c.title}</span>
             <span class="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">{c.description}</span>
             <time datetime={c.updatedAt} class="mt-auto pt-2 text-[11px] text-slate-400">
               更新日 {formatDate(c.updatedAt)}
             </time>
+            </span>
           </a>
         </li>
       ))}

@@ -175,6 +175,53 @@ for (const file of pages) {
   }
 }
 
+// ---- アイキャッチ・OGP 画像・記事のイラストの検査。3 サイト共通 ----
+// 記事・サービス詳細ページ: og:image と twitter:image があり、指す PNG が dist に実在して 1200×630・0 バイトでない。
+// 全ページ: サイト内の画像（<img src="/…">）のリンク切れが無い。広告主のバナー（bannerHtml）を出すページは、発行されたコードのまま。
+// 404・運用画面には og:image を出さない。
+const pngInfo = (file) => {
+  const b = readFileSync(file);
+  if (b.length < 24 || b.toString("latin1", 1, 4) !== "PNG") return null;
+  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20), bytes: b.length };
+};
+const bannerServices = services.filter((s) => typeof s.bannerHtml === "string" && s.bannerHtml.trim());
+const bannerImg = (s) => s.bannerHtml.match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
+let ogPages = 0;
+let localImages = 0;
+let bannerPages = 0;
+for (const file of pages) {
+  const rel = path.relative(DIST, file).replace(/\\/g, "/");
+  const html = readFileSync(file, "utf8");
+  const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  const tw = html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1];
+  if (/^(compare|vs|guide|service)\/[^/]+\/index\.html$/.test(rel)) {
+    ogPages++;
+    if (!og) errors.push(`${rel}: og:image がありません`);
+    else {
+      if (tw !== og) errors.push(`${rel}: twitter:image が og:image と一致しません`);
+      const png = path.join(DIST, decodeURIComponent(new URL(decode(og)).pathname));
+      if (!existsSync(png)) errors.push(`${rel}: og:image の画像がビルド出力にありません（${og}）`);
+      else {
+        const info = pngInfo(png);
+        if (!info || info.bytes === 0) errors.push(`${rel}: og:image が PNG ではないか 0 バイトです（${og}）`);
+        else if (info.width !== 1200 || info.height !== 630) errors.push(`${rel}: og:image が ${info.width}×${info.height}（1200×630 にすること）`);
+      }
+    }
+  } else if (og && (rel === "404.html" || rel.startsWith("ops-dashboard-7k9x/"))) errors.push(`${rel}: og:image を出さないこと`);
+  for (const m of html.matchAll(/<img\b[^>]*?\ssrc="(\/[^"]*)"/g)) {
+    localImages++;
+    const p = path.join(DIST, decodeURIComponent(decode(m[1]).split(/[?#]/)[0]));
+    if (!existsSync(p) || statSync(p).size === 0) errors.push(`${rel}: 画像のリンク切れ（${m[1]}）`);
+  }
+  for (const s of bannerServices) {
+    const img = bannerImg(s);
+    if (!img || !(html.includes(img) || html.includes(img.replace(/&/g, "&amp;")))) continue;
+    bannerPages++;
+    if (!html.includes(s.bannerHtml)) errors.push(`${rel}: ${s.id} のバナーが発行されたコードのままではありません`);
+  }
+}
+console.log(`図解の検査: og:image ${ogPages} ページ・サイト内の画像 ${localImages} 件・バナーを出すページ ${bannerPages} 件`);
+
 // 404 ページ
 const notFound = path.join(DIST, "404.html");
 let notFoundHtml = "";
@@ -210,5 +257,5 @@ if (noAffiliate) console.warn("⚠ 実アフィリエイトリンク（affiliate
 console.log(
   `✓ href="#" 0 件・計測ピクセルの重複 0 件・${rules ? "［PR］表記と実リンクの有無が全ページで一致" : noAffiliate ? "［PR］・sponsored なし" : "収益導線ゼロの記事 0 本"}・404 ページあり` +
     (banned.length ? "・禁止表現 0 件・注文前の注記あり" : "") +
-    `・FAQPage 有効（${faqPages} ページ）`,
+    `・FAQPage 有効（${faqPages} ページ）・og:image と画像のリンク切れ 0 件`,
 );

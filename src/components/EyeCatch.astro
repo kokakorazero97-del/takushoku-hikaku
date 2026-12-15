@@ -1,0 +1,22 @@
+---
+/** 記事・サービス詳細ページのタイトル直下に出すアイキャッチ（OGP と同じ 1200×630 の PNG）。対象外のページでは何も出さない。3 サイト共通 */
+import { OG_SIZE, ogImagePath } from "../lib/og-path";
+
+interface Props {
+  title: string;
+}
+const src = ogImagePath(Astro.url.pathname);
+---
+
+{
+  src && (
+    <img
+      src={src}
+      alt={`「${Astro.props.title}」のアイキャッチ画像`}
+      width={OG_SIZE.width}
+      height={OG_SIZE.height}
+      decoding="async"
+      class="mt-4 h-auto w-full max-w-2xl rounded-xl border border-slate-200 bg-brand-50 shadow-sm"
+    />
+  )
+}

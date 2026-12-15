@@ -6,6 +6,7 @@
  */
 import { FLOW, GENERAL_CHECKS, checkpoints } from "../lib/article-parts";
 import type { Service } from "../lib/data";
+import SceneIllustration from "./SceneIllustration.astro";
 
 interface Props {
   services: Service[];
@@ -47,8 +48,8 @@ const cards = services.map((s) => ({ s, items: checkpoints(s) })).filter((c) => 
         <ul class="mb-4 space-y-2">
           {precautions.map((p) => (
             <li class="rounded-xl border border-amber-200 bg-amber-50 p-4">
-              <p class="font-bold text-slate-900"><span aria-hidden="true">✓ </span>{p.title}</p>
-              <p class="mt-1 text-sm leading-relaxed text-slate-700">{p.description}</p>
+              <p class="flex items-start gap-2 font-bold text-slate-900"><span class="mt-0.5 text-amber-600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4M12 17h.01" /></svg></span><span><span class="sr-only">注意点：</span>{p.title}</span></p>
+              <p class="mt-1 pl-7 text-sm leading-relaxed text-slate-700">{p.description}</p>
             </li>
           ))}
         </ul>
@@ -73,13 +74,16 @@ const cards = services.map((s) => ({ s, items: checkpoints(s) })).filter((c) => 
         ))}
       </div>
       {showGeneral && GENERAL_CHECKS.length > 0 && (
-        <div class="mt-4 rounded-xl bg-slate-100 p-4 text-sm">
-          <p class="mb-2 font-bold text-slate-700">どのサービスでも申し込み前に確かめたいこと</p>
-          <ul class="list-disc space-y-1 pl-5 text-slate-700">
-            {GENERAL_CHECKS.map((g) => <li>{g}</li>)}
+        <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm">
+          <p class="mb-2 font-bold text-slate-800">どのサービスでも申し込み前に確かめたいこと</p>
+          <ul class="space-y-1.5 text-slate-700">
+            {GENERAL_CHECKS.map((g) => (
+              <li class="flex gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>{g}</span></li>
+            ))}
           </ul>
         </div>
       )}
+      {showGeneral && <SceneIllustration slot="checklist" text={precautions.map((p) => `${p.title} ${p.description}`).join(" ")} />}
       <p class="mt-2 text-xs text-slate-500">※ 公式サイトで確認できた内容です（確認日はサービス詳細ページに記載）。条件は変わることがあるため、申し込み前に各社の公式サイトで最新情報を確認してください。</p>
     </section>
   )

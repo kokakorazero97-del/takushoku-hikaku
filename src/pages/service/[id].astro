@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EyeCatch from "../../components/EyeCatch.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import FoodNotice from "../../components/FoodNotice.astro";
 import { SPEC_ROWS } from "../../lib/specs";
@@ -63,7 +64,8 @@ const specs: [string, string][] = [
         <p class="mb-2 inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-cta-600">{s.badgeText}</p>
       )}
       <h1 class="text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">{title}</h1>
-      {pageHasAffiliate([s, ...relatedServices, isConsult ? undefined : consult], new Map(services.map((x) => [x.id, x]))) && <p class="mt-2 text-xs text-slate-500">［PR］本記事にはアフィリエイト広告が含まれます</p>}
+      {pageHasAffiliate([s, ...relatedServices, isConsult ? undefined : consult], new Map(services.map((x) => [x.id, x]))) && <p class="mt-2 text-xs text-slate-500">［PR］本記事にはアフィリエイト広告が含まれます</p>
+      <EyeCatch title={title} />}
       {s.summary && <p class="mt-4 leading-relaxed text-slate-700">{s.summary}</p>}
       <div class="mt-5">
         <CtaButton service={s} label={isConsult ? `${s.name}で無料相談する` : undefined} size="lg" />

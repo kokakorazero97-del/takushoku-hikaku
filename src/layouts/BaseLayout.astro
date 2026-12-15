@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { OG_SIZE, ogImagePath } from "../lib/og-path";
 import { SITE_NAME, SITE_SHORT_NAME, siteHasAffiliate } from "../lib/data";
 const showPrBanner = await siteHasAffiliate();
 
@@ -16,6 +17,9 @@ const { title, description, ogType = "website", noindex = false } = Astro.props;
 const fullTitle = title === SITE_NAME ? title : `${title}｜${SITE_SHORT_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const year = new Date().getFullYear();
+// 記事・サービス詳細ページは、ビルド時に作るアイキャッチ（/og/…png）を OGP 画像にする
+const ogPath = noindex ? undefined : ogImagePath(Astro.url.pathname);
+const ogImage = ogPath ? new URL(ogPath, Astro.site).toString() : undefined;
 ---
 
 <!doctype html>
@@ -35,7 +39,12 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="ja_JP" />
-    <meta name="twitter:card" content="summary" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content={String(OG_SIZE.width)} />}
+    {ogImage && <meta property="og:image:height" content={String(OG_SIZE.height)} />}
+    {ogImage && <meta property="og:image:alt" content={title} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
     <!-- Google Search Console の所有権確認 -->
     <meta name="google-site-verification" content="ySfaEqKTq6YYPnO2jtSIOJ8dElx7rcrwjqLNYY4Y7mM" />
     <slot name="head" />

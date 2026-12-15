@@ -1,0 +1,38 @@
+---
+/**
+ * 文章が続くセクションの下に差し込むフラットイラスト＋1 行のキャプション。絵は article-parts.ts の ILLUSTRATIONS から、
+ * 差し込む場所（slot）と周りの文章（text）のキーワードで選ぶ。1 ページで同じ絵は 1 回まで（Astro.locals.usedIllustrations）。
+ * 画像は public/images/illustrations/（文字・リンクを含まない SVG）。3 サイト共通。
+ */
+import { ILLUSTRATIONS } from "../lib/article-parts";
+
+interface Props {
+  slot: "criteria" | "checklist" | "body";
+  text?: string;
+}
+const { slot, text = "" } = Astro.props;
+const used = (Astro.locals.usedIllustrations ??= new Set<string>());
+const score = (it: (typeof ILLUSTRATIONS)[number]) =>
+  (text.match(new RegExp(it.keywords.source, "g"))?.length ?? 0) * 2 + (it.slots.includes(slot) ? 3 : 0);
+const pick = ILLUSTRATIONS.filter((it) => !used.has(it.file) && it.slots.includes(slot))
+  .map((it, i) => ({ it, s: score(it), i }))
+  .sort((a, b) => b.s - a.s || a.i - b.i)[0]?.it;
+if (pick) used.add(pick.file);
+---
+
+{
+  pick && (
+    <figure class="mx-auto mt-6 max-w-md">
+      <img
+        src={`/images/illustrations/${pick.file}.svg`}
+        alt={pick.alt}
+        width="640"
+        height="360"
+        loading="lazy"
+        decoding="async"
+        class="h-auto w-full"
+      />
+      <figcaption class="mt-1.5 text-center text-xs leading-snug text-slate-500">{pick.caption}</figcaption>
+    </figure>
+  )
+}

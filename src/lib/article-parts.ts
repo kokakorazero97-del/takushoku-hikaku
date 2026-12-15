@@ -158,3 +158,23 @@ export const FLOW = {
     { title: "続ける・止める", detail: "合わなければ締切日までにスキップや解約の手続きをする" },
   ],
 };
+
+// ---------- 図解・アイキャッチ（og-image.ts・SceneIllustration.astro） ----------
+
+/** サイトのアクセント色（OGP 画像の装飾。イラストの色は site-ops/tools/gen-illustrations.mjs と同じ） */
+export const VISUAL = { accent: "#16a34a", accentLight: "#dcfce7" };
+
+/**
+ * 記事に差し込むイラスト（public/images/illustrations/<file>.svg）。SceneIllustration が、差し込む場所（slot）と
+ * 周りの文章のキーワードで選ぶ（1 ページで同じ絵は 1 回まで）。料理の写真風の絵は使わず、キャプション・alt は
+ * 客観的な説明だけにする（効果・健康・味の評価に当たる言葉を書かない）。
+ */
+export const ILLUSTRATIONS: { file: string; alt: string; caption: string; keywords: RegExp; slots: string[] }[] = [
+  { file: "taku-freezer", alt: "冷凍庫に容器が並び、横に定規があるイラスト", caption: "冷凍庫に入る量と容器のサイズを確認するイメージ", keywords: /冷凍庫|保存|容量|収納|サイズ|スペース|まとめ買い/g, slots: ["criteria", "body"] },
+  { file: "taku-microwave", alt: "電子レンジとタイマーのイラスト", caption: "電子レンジで温めて食べる冷凍弁当のイメージ", keywords: /電子レンジ|温め|レンジ|時短|調理|手間|忙しい/g, slots: ["criteria", "body"] },
+  { file: "taku-nutrition", alt: "項目ごとに横棒が並んだ表示ラベルと虫眼鏡のイラスト", caption: "栄養成分表示（エネルギー・食塩相当量など）を確認するイメージ", keywords: /栄養成分|カロリー|エネルギー|塩分|食塩|糖質|たんぱく質|表示|管理栄養士/g, slots: ["criteria", "body"] },
+  { file: "taku-delivery", alt: "配送用の段ボール箱と、日付に印を付けたカレンダーのイラスト", caption: "定期便のお届け日とスキップの締切を確認するイメージ", keywords: /定期|配送|お届け|スキップ|頻度|送料|受け取り/g, slots: ["criteria", "body"] },
+  { file: "taku-table", alt: "テーブルを囲む3人と食器のイラスト", caption: "一人暮らしや家族の食卓で宅食を利用するイメージ", keywords: /一人暮らし|単身|家族|ファミリー|子ども|高齢|親|夫婦|世帯/g, slots: ["criteria", "body"] },
+  { file: "taku-menu", alt: "1週間の予定表に食事の予定を書き込んだイラスト", caption: "1週間の食事の予定を立てるイメージ", keywords: /献立|メニュー|種類|飽き|選べ|おまかせ|食数|週/g, slots: ["criteria", "body"] },
+  { file: "taku-checklist", alt: "チェック欄のあるクリップボードとペンのイラスト", caption: "定期便の条件・解約方法・送料を注文前に確認するイメージ", keywords: /契約|解約|確認|注意|チェック|条件|締切/g, slots: ["checklist"] },
+];

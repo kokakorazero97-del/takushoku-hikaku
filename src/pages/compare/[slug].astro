@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EyeCatch from "../../components/EyeCatch.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import ReaderConcerns from "../../components/ReaderConcerns.astro";
@@ -80,6 +81,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
         <time datetime={c.updatedAt}>更新日 {formatDate(c.updatedAt)}</time>
         {showPr && <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>}
       </p>
+      <EyeCatch title={c.title} />
       <p class="mt-4 leading-relaxed text-slate-700">{c.introText}</p>
     </header>
 

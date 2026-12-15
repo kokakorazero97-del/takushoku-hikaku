@@ -1,6 +1,7 @@
 ---
 /**
- * 記事の 1 段目「読者の悩み・導入背景」。自動生成記事の concerns（無い記事は出さない）。3 サイト共通の部品。
+ * 記事の 1 段目「読者の悩み・導入背景」。自動生成記事の concerns（無い記事は出さない）。
+ * 人物アイコン＋吹き出しで並べる（CSS とインライン SVG のみ。人物は特定の誰かではない記号）。3 サイト共通の部品。
  */
 interface Props {
   concerns?: { title: string; description: string }[];
@@ -14,11 +15,23 @@ const concerns = (Astro.props.concerns ?? []).filter((c) => c.title.trim() && c.
   concerns.length > 0 && (
     <section aria-labelledby="concerns">
       <h2 id="concerns" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{heading}</h2>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {concerns.map((c) => (
-          <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p class="font-bold text-slate-900">{c.title}</p>
-            <p class="mt-1 text-sm leading-relaxed text-slate-700">{c.description}</p>
+      <ul class="space-y-4">
+        {concerns.map((c, i) => (
+          <li class={`flex items-start gap-3 ${i % 2 ? "sm:flex-row-reverse" : ""}`}>
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="size-7">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20.5c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z" />
+              </svg>
+            </span>
+            <div class="relative min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:max-w-[85%]">
+              <span
+                class={`absolute top-4 size-3 rotate-45 border-slate-200 bg-white ${i % 2 ? "-left-1.5 border-b border-l sm:left-auto sm:-right-1.5 sm:border-b-0 sm:border-l-0 sm:border-r sm:border-t" : "-left-1.5 border-b border-l"}`}
+                aria-hidden="true"
+              />
+              <p class="font-bold leading-snug text-slate-900">「{c.title}」</p>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-700">{c.description}</p>
+            </div>
           </li>
         ))}
       </ul>

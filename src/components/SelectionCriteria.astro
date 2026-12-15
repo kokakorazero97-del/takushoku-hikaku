@@ -1,8 +1,11 @@
 ---
 /**
  * 記事の 2 段目「結論と選び方の基準」。summary（結論）と、比較表・料金グラフ・診断カードの判断軸になる基準。
- * 基準は番号とアイコン付きのカード（タイトルの語からアイコンを選ぶ。装飾のみ）。3 サイト共通の部品。
+ * 基準は 01〜03 の番号とアイコン付きのカード（タイトルの語からアイコンを選ぶ。装飾のみ）。結論はライトカラー＋左のアクセント線の枠。
+ * 最後に、基準の内容に合うイラスト（SceneIllustration）を 1 枚出す。3 サイト共通の部品。
  */
+import SceneIllustration from "./SceneIllustration.astro";
+
 interface Props {
   heading: string;
   summary?: string;
@@ -31,17 +34,17 @@ const iconFor = (title: string) => ICONS.find(([re]) => re.test(title))?.[1] ?? 
     <section aria-labelledby="criteria">
       <h2 id="criteria" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{heading}</h2>
       {summary && (
-        <p class="mb-4 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm leading-relaxed text-slate-800">
-          <span class="mr-1 font-bold text-brand-700">結論：</span>
-          {summary}
-        </p>
+        <div class="mb-5 rounded-r-xl border-l-4 border-brand-700 bg-brand-50 p-4 sm:p-5">
+          <p class="mb-1 text-xs font-bold tracking-wider text-brand-700">結論</p>
+          <p class="leading-relaxed text-slate-800">{summary}</p>
+        </div>
       )}
       {criteria.length > 0 && (
         <ol class={`grid gap-3 ${criteria.length >= 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
           {criteria.map((p, i) => (
             <li class="relative flex flex-col rounded-xl border border-slate-200 bg-white p-4 pt-5 shadow-sm">
-              <span class="absolute -top-2.5 left-4 rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                基準{i + 1}
+              <span class="absolute -top-3 left-4 rounded-md bg-brand-700 px-2 py-0.5 font-mono text-sm font-bold tracking-wider text-white">
+                {String(i + 1).padStart(2, "0")}
               </span>
               <div class="flex items-center gap-3">
                 <span class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700" aria-hidden="true">
@@ -56,6 +59,7 @@ const iconFor = (title: string) => ICONS.find(([re]) => re.test(title))?.[1] ?? 
           ))}
         </ol>
       )}
+      <SceneIllustration slot="criteria" text={[heading, summary ?? "", ...criteria.map((c) => `${c.title} ${c.description}`)].join(" ")} />
     </section>
   )
 }

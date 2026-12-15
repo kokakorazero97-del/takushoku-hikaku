@@ -5,6 +5,7 @@
  * ボタンは CtaButton の共通ルール（仮枠のサービスは一括比較・相談サービスへ誘導、計測ピクセルは 1 ページ 1 回）。
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EyeCatch from "../../components/EyeCatch.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import ReaderConcerns from "../../components/ReaderConcerns.astro";
@@ -15,6 +16,7 @@ import QuickPickCards from "../../components/QuickPickCards.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
+import SceneIllustration from "../../components/SceneIllustration.astro";
 import FoodNotice from "../../components/FoodNotice.astro";
 import SpecTable from "../../components/SpecTable.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
@@ -102,6 +104,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
         <time datetime={v.updatedAt}>更新日 {formatDate(v.updatedAt)}</time>
         {showPr && <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>}
       </p>
+      <EyeCatch title={v.title} />
       <p class="mt-4 leading-relaxed text-slate-700">{v.introText}</p>
     </header>
 
@@ -152,6 +155,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
           ))
         }
       </ol>
+      <SceneIllustration slot="body" text={[v.title, ...v.differences.map((p) => `${p.title} ${p.description}`)].join(" ")} />
     </section>
 
     <section>
