@@ -1,0 +1,54 @@
+---
+/**
+ * 比較対象ではない関連サービス（ミールキット・食材宅配など）の枠。
+ * 比較表とは分けて「関連サービス」と明示し、広告であることを［PR］で示す。
+ * ボタンは CtaButton の共通ルール（計測ピクセルはページ全体で 1 回、href="#" は出さない）。
+ */
+import type { Service } from "../lib/data";
+import CtaButton from "./CtaButton.astro";
+
+interface Props {
+  services: Service[];
+  heading?: string;
+  lead?: string;
+}
+
+const { services, heading = "あわせて検討したい関連サービス", lead } = Astro.props;
+---
+
+{
+  services.length > 0 && (
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+      <h2 class="flex flex-wrap items-center gap-2 text-lg font-bold text-slate-900 sm:text-xl">
+        {heading}
+        <span class="rounded bg-slate-200 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">PR</span>
+      </h2>
+      <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+        {lead ?? "この記事の比較対象ではない、別の種類のサービスです。"}
+      </p>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+        {services.map((s) => (
+          <li class="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
+            {s.badgeText && (
+              <span class="mb-2 self-start rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                {s.badgeText}
+              </span>
+            )}
+            <h3 class="font-bold text-slate-900">
+              <a href={`/service/${s.id}/`} class="hover:text-brand-700 hover:underline">{s.name}</a>
+            </h3>
+            <p class="text-xs text-slate-500">{s.category}</p>
+            {s.summary && <p class="mt-2 text-sm leading-relaxed text-slate-700">{s.summary}</p>}
+            <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs sm:text-sm">
+              <dt class="text-slate-500">1食あたり</dt>
+              <dd>{s.pricePerMeal}</dd>
+            </dl>
+            <div class="mt-auto pt-4 text-center">
+              <CtaButton service={s} size="sm" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

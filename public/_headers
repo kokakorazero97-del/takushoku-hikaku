@@ -1,0 +1,11 @@
+# Cloudflare Pages のレスポンスヘッダー（https://developers.cloudflare.com/pages/configuration/headers/）
+# 運用ステータスのデータ: 1 サイト目の管理画面からクロスドメインで取得できるようにし、検索エンジンには載せない
+/ops-stats-7k9x.json
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+# 運用ステータス画面（meta の noindex に加えてヘッダーでも検索除外）
+/ops-dashboard-7k9x/
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache

@@ -1,0 +1,24 @@
+---
+/**
+ * 存在しない URL のページ。Cloudflare Pages は dist/404.html があると、存在しない URL に HTTP 404 でこれを返す
+ * （無いとトップページを HTTP 200 で返してしまい、検索エンジンから見て「ソフト404」になる）。
+ * 検索結果に載せないので noindex（サイトマップにも入らない）。アフィリエイトリンク・計測ピクセルは置かない。
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="ページが見つかりません" description="お探しのページは見つかりませんでした。" noindex>
+  <section class="mx-auto max-w-xl py-10 text-center">
+    <p class="text-sm font-bold text-brand-700">404 Not Found</p>
+    <h1 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">ページが見つかりません</h1>
+    <p class="mt-4 text-sm leading-relaxed text-slate-600">
+      お探しのページは、移動または削除されたか、URL が間違っている可能性があります。下のリンクから目的のページをお探しください。
+    </p>
+    <ul class="mt-6 flex flex-wrap justify-center gap-3 text-sm">
+      <li><a href="/" class="inline-block rounded-full bg-brand-700 px-5 py-2 font-bold text-white hover:bg-brand-900">トップページへ</a></li>
+      <li><a href="/vs/" class="inline-block rounded-full border border-slate-300 px-5 py-2 text-slate-700 hover:border-brand-700 hover:text-brand-700">2社比較の一覧</a></li>
+      <li><a href="/guide/" class="inline-block rounded-full border border-slate-300 px-5 py-2 text-slate-700 hover:border-brand-700 hover:text-brand-700">ガイドの一覧</a></li>
+      <li><a href="/#services" class="inline-block rounded-full border border-slate-300 px-5 py-2 text-slate-700 hover:border-brand-700 hover:text-brand-700">サービス一覧</a></li>
+    </ul>
+  </section>
+</BaseLayout>

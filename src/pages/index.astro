@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ConsultBanner from "../components/ConsultBanner.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ArticleCards from "../components/ArticleCards.astro";
+import RelatedServices from "../components/RelatedServices.astro";
+import {
+  ARTICLE_TYPES,
+  CONSULT_SERVICE_ID,
+  SITE_NAME,
+  getComparisons,
+  getGuides,
+  getRelatedServices,
+  getSystemServices,
+  getVersus,
+} from "../lib/data";
+
+const services = await getSystemServices();
+const related = await getRelatedServices();
+const comparisons = await getComparisons();
+const consult = services.find((s) => s.id === CONSULT_SERVICE_ID);
+const serviceName = new Map(services.map((s) => [s.id, s.name]));
+
+// 3 つの記事カテゴリ（タイプ別比較 / 2社比較 / ガイド）の新着
+const categories = [
+  {
+    id: "comparisons",
+    heading: "タイプ別比較",
+    lead: "暮らし方と悩みから、自分に合う宅食サービスを比較",
+    more: undefined as string | undefined,
+    items: comparisons.slice(0, 4).map((c) => ({
+      href: ARTICLE_TYPES.comparison.path(c.slug),
+      title: c.title,
+      label: c.targetIndustry,
+      description: c.metaDescription,
+      updatedAt: c.updatedAt,
+    })),
+  },
+  {
+    id: "versus",
+    heading: "2社徹底比較（VS）",
+    lead: "候補を2つに絞ったら、違いを見比べて決める",
+    more: "/vs/",
+    items: (await getVersus()).slice(0, 4).map((v) => ({
+      href: ARTICLE_TYPES.versus.path(v.slug),
+      title: v.title,
+      label: v.serviceIds.map((id) => serviceName.get(id) ?? id).join(" vs "),
+      description: v.metaDescription,
+      updatedAt: v.updatedAt,
+    })),
+  },
+  {
+    id: "guides",
+    heading: "選び方ガイド",
+    lead: "定期便のルール・冷凍庫の容量・栄養の基準の見方など",
+    more: "/guide/",
+    items: (await getGuides()).slice(0, 4).map((g) => ({
+      href: ARTICLE_TYPES.guide.path(g.slug),
+      title: g.title,
+      label: g.topic,
+      description: g.metaDescription,
+      updatedAt: g.updatedAt,
+    })),
+  },
+];
+
+// 読者タイプごとにまとめた記事一覧
+const byIndustry = new Map<string, typeof comparisons>();
+for (const c of comparisons) {
+  const list = byIndustry.get(c.targetIndustry) ?? [];
+  list.push(c);
+  byIndustry.set(c.targetIndustry, list);
+}
+const industries = [...byIndustry.entries()].sort((a, b) => b[1].length - a[1].length);
+---
+
+<BaseLayout
+  title={SITE_NAME}
+  description="nosh・三ツ星ファーム・ワタミの宅食ダイレクトなど主な宅食・冷凍弁当サービスを、1食あたりの価格・送料・セットの食数・栄養の基準・定期便のルールで比較。各社の公式情報をもとに、一人暮らし・共働きなど暮らし方別に選び方を解説します。"
+>
+  <section class="mb-8 rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 px-5 py-8 text-white sm:px-10 sm:py-12">
+    <p class="text-xs font-semibold tracking-wider text-brand-100 sm:text-sm">宅食・冷凍弁当サービスの比較メディア</p>
+    <h1 class="mt-2 text-2xl font-bold leading-snug sm:text-4xl">
+      自分に合う宅食・冷凍弁当が、<br class="hidden sm:inline" />価格と送料・プランで比べて分かる
+    </h1>
+    <p class="mt-3 text-sm leading-relaxed text-brand-100 sm:text-base">
+      1食あたりの価格・送料・セットの食数・栄養の基準・定期便のスキップ可否まで、主なサービスを各社の公式情報をもとに比較しています。
+    </p>
+    <div class="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm">
+      <a href="#comparisons" class="rounded-full bg-white px-4 py-2 font-semibold text-brand-700">タイプ別の比較を見る</a>
+      <a href="/vs/" class="rounded-full border border-white/60 px-4 py-2 font-semibold">2社比較</a>
+      <a href="/guide/" class="rounded-full border border-white/60 px-4 py-2 font-semibold">選び方ガイド</a>
+      <a href="#services" class="rounded-full border border-white/60 px-4 py-2 font-semibold">サービス一覧</a>
+    </div>
+  </section>
+
+  <ConsultBanner service={consult} />
+
+  <nav class="mt-8 grid gap-2 sm:grid-cols-3" aria-label="記事のカテゴリ">
+    {
+      categories.map((c) => (
+        <a href={`#${c.id}`} class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-600">
+          <span class="block font-bold text-brand-700">{c.heading}</span>
+          <span class="mt-1 block text-xs text-slate-500">{c.lead}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    categories.map((c) => (
+      <section id={c.id} class="mt-10 scroll-mt-20">
+        <div class="mb-4 flex items-baseline justify-between gap-2">
+          <h2 class="border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{c.heading}</h2>
+          {c.more && (
+            <a href={c.more} class="shrink-0 text-sm text-brand-700 hover:underline">
+              すべて見る ›
+            </a>
+          )}
+        </div>
+        <ArticleCards items={c.items} />
+      </section>
+    ))
+  }
+
+  <section class="mt-10">
+    <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">暮らし方・悩み別に探す</h2>
+    <div class="space-y-4">
+      {
+        industries.map(([industry, list]) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 class="mb-2 font-bold text-slate-900">
+              {industry}
+              <span class="ml-1 text-xs font-normal text-slate-500">（{list.length}件）</span>
+            </h3>
+            <ul class="space-y-1 text-sm">
+              {list.map((c) => (
+                <li>
+                  <a href={`/compare/${c.slug}/`} class="text-brand-700 hover:underline">
+                    {c.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="services" class="mt-10 scroll-mt-20">
+    <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">掲載中の宅食・冷凍弁当サービス</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map((s) => (
+          <li>
+            <ServiceCard service={s} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <RelatedServices
+    services={related}
+    heading="あわせて検討したい関連サービス"
+    lead="宅食の比較対象ではない、別の種類のサービスです。"
+  />
+</BaseLayout>

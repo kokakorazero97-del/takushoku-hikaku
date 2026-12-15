@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCards from "../../components/ArticleCards.astro";
+import ConsultBanner from "../../components/ConsultBanner.astro";
+import { ARTICLE_TYPES, CONSULT_SERVICE_ID, getServiceMap, getVersus } from "../../lib/data";
+
+const list = await getVersus();
+const serviceMap = await getServiceMap();
+const items = list.map((v) => ({
+  href: ARTICLE_TYPES.versus.path(v.slug),
+  title: v.title,
+  label: v.serviceIds.map((id) => serviceMap.get(id)?.name ?? id).join(" vs "),
+  description: v.metaDescription,
+  updatedAt: v.updatedAt,
+}));
+---
+
+<BaseLayout
+  title={`宅食・冷凍弁当の${ARTICLE_TYPES.versus.label}一覧`}
+  description="主な宅食・冷凍弁当サービスを2社ずつ取り上げ、1食あたりの価格・送料・栄養の基準・定期便のルール・向いている人の違いを比較した記事の一覧です。"
+>
+  <nav class="mb-4 text-xs text-slate-500" aria-label="パンくずリスト">
+    <a href="/" class="hover:underline">トップ</a> › <span>{ARTICLE_TYPES.versus.label}</span>
+  </nav>
+  <h1 class="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl">宅食・冷凍弁当 2社徹底比較（VS）</h1>
+  <p class="mb-6 text-sm leading-relaxed text-slate-600">候補を2つに絞ったら、価格・送料・プランのルール・向いている人の違いを見比べて決めましょう。</p>
+  <ArticleCards items={items} />
+  <div class="mt-10"><ConsultBanner service={serviceMap.get(CONSULT_SERVICE_ID)} /></div>
+</BaseLayout>

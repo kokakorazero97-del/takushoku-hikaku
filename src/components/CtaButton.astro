@@ -1,0 +1,128 @@
+---
+/**
+ * サービスのボタン。優先順:
+ * 1. アフィリエイトリンクがあるサービス: そのリンク（A8 計測ピクセル付き）
+ * 2. 仮枠（リンク未設定・"#"）で、実リンクのある一括比較・相談案件（fallbackServiceId / CONSULT_SERVICE_ID）があるとき:
+ *    その案件への誘導ボタン。遷移先がそのサービスの公式サイトだと誤認されないよう、文言と注記で明示する
+ * 3. それも無く公式サイトの URL（officialUrl）があるとき: 公式サイトの案内（広告ではないので PR 表記・ピクセルなし）。
+ *    事実確認用のリンクなので、枠線のみ・グレー系の控えめなデザインにする（実リンクのボタンと見た目で区別する）
+ * 4. どれも無いとき: 自サイトのレビューページへのリンク
+ * 実リンクのボタンは塗りつぶし・大きめ・矢印付きのプライマリデザインで、直上に「{ctaNote}［PR］」の説明を出す。
+ * どの場合も href="#" は出さない。計測ピクセルは URL ごとにページ全体で 1 回だけ出す（Astro.locals で出力済みを記録）。
+ */
+import type { Service } from "../lib/data";
+import { consultFallbackFor, getServiceMap, hasAffiliateLink } from "../lib/data";
+
+interface Props {
+  service: Service;
+  /** アフィリエイトリンクがあるサービスのボタン文言（仮枠の誘導ボタン・公式サイト案内には使わない） */
+  label?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+const { service, label, size = "md" } = Astro.props;
+const isAffiliate = hasAffiliateLink(service);
+const fallback = isAffiliate ? undefined : consultFallbackFor(service, await getServiceMap());
+const target = isAffiliate ? service : fallback;
+const official = !target && service.officialUrl ? service.officialUrl : "";
+
+const text = isAffiliate
+  ? (label ?? service.ctaLabel ?? `${service.name}の公式サイトを見る`)
+  : fallback
+    ? size === "sm"
+      ? `${service.name}も含めて一括比較（無料）`
+      : `${service.name}を含む複数社をまとめて比較・相談（無料）`
+    : official
+      ? `${service.name}の公式サイトを見る`
+      : `${service.name}の詳細を見る`;
+
+const sizeClass = {
+  sm: "px-3 py-2 text-xs sm:text-sm",
+  md: "px-5 py-3 text-sm sm:text-base",
+  lg: "px-6 py-4 text-base sm:text-lg",
+}[size];
+// 実リンクのボタンは一回り大きく（プライマリ）
+const primarySizeClass = {
+  sm: "px-4 py-2.5 text-xs sm:text-sm",
+  md: "px-6 py-3.5 text-base sm:text-lg",
+  lg: "px-8 py-4 text-lg sm:text-xl",
+}[size];
+// 公式サイト案内は控えめに（セカンダリ）
+const secondarySizeClass = {
+  sm: "px-2.5 py-1.5 text-[11px] sm:text-xs",
+  md: "px-4 py-2 text-xs sm:text-sm",
+  lg: "px-5 py-2.5 text-sm sm:text-base",
+}[size];
+const note = isAffiliate ? (service.ctaNote ?? "公式サイトで料金・詳細を確認する") : "";
+
+// 計測ピクセル: 同じ URL はページ全体で 1 回だけ（Astro.locals はページごとに作り直される）
+const renderedPixels = (Astro.locals.renderedTrackingPixels ??= new Set<string>());
+const pixelUrl =
+  target?.trackingPixelUrl && !renderedPixels.has(target.trackingPixelUrl) ? target.trackingPixelUrl : "";
+if (pixelUrl) renderedPixels.add(pixelUrl);
+---
+
+{
+  target ? (
+    <span class="relative inline-flex flex-col items-center">
+      {note && (
+        <span class={`mb-1 font-semibold leading-snug text-cta-600 ${size === "sm" ? "text-[10px] sm:text-[11px]" : "text-xs sm:text-sm"}`}>
+          {note}<span class="ml-0.5 font-normal text-slate-500">［PR］</span>
+        </span>
+      )}
+      <a
+        href={target.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class={`inline-flex items-center justify-center gap-2 rounded-full font-bold text-white transition ${
+          isAffiliate
+            ? `bg-cta-500 shadow-lg shadow-orange-200 ring-2 ring-orange-200 hover:-translate-y-0.5 hover:bg-cta-600 ${primarySizeClass}`
+            : `bg-brand-700 shadow-md shadow-blue-200 hover:bg-brand-900 ${sizeClass}`
+        }`}
+      >
+        {text}
+        {isAffiliate ? (
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="size-[1.1em] shrink-0">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638l-3.96-3.96a.75.75 0 1 1 1.061-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.96-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+          </svg>
+        ) : (
+          <span aria-hidden="true">›</span>
+        )}
+      </a>
+      {!isAffiliate && (
+        <span class="mt-1 text-[10px] leading-snug text-slate-500 sm:text-[11px]">
+          ［PR］{target.name}（一括比較・相談サービス）へ移動します
+        </span>
+      )}
+      {pixelUrl && (
+        <img
+          src={pixelUrl}
+          width="1"
+          height="1"
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="pointer-events-none absolute left-0 top-0 size-px border-0"
+        />
+      )}
+    </span>
+  ) : official ? (
+    <a
+      href={official}
+      target="_blank"
+      rel="nofollow noopener"
+      class={`inline-flex items-center justify-center gap-1 rounded-full border border-slate-300 bg-white font-medium text-slate-500 transition hover:border-slate-400 hover:text-slate-700 ${secondarySizeClass}`}
+    >
+      {text}
+      <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <a
+      href={`/service/${service.id}/`}
+      class={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-700 bg-white font-bold text-brand-700 transition hover:bg-brand-50 ${sizeClass}`}
+    >
+      {text}
+      <span aria-hidden="true">›</span>
+    </a>
+  )
+}

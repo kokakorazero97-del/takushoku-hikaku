@@ -1,0 +1,48 @@
+{
+  "id": "watami-direct",
+  "name": "ワタミの宅食ダイレクト",
+  "company": "ワタミ株式会社",
+  "category": "冷凍おかず（冷凍惣菜セット・ごはんなし）",
+  "summary": "ワタミの冷凍おかずセット（ごはんなし）。三菜・五菜から選べ、いつでも三菜は平均250kcal・食塩相当量2.0g以下の基準です。冷蔵で日替わりに届く「ワタミの宅食」とは別のサービスです。",
+  "pricePerMeal": "公式表記「1食あたり約385〜700円程度」（税込・送料別）。三菜おまかせ定期 465円〜546円、五菜 564円〜656円",
+  "priceMinPerMeal": 385,
+  "setSizes": "三菜・五菜：7食・10食・14食・20食（購入方法により異なる）",
+  "shippingFee": "1回の注文ごとに税込990円（北海道1,320円・沖縄2,420円）",
+  "nutrition": "いつでも三菜：1セット平均250kcal基準（±50kcal）・食塩相当量2.0g以下・1食10品目以上（選べるセットは対象外）",
+  "menu": "おまかせセットと、自分で選べる「選べるセット」（WEB限定）",
+  "trial": "1回限りのお試しセットあり（内容は時期により変わるため公式サイトで確認）",
+  "subscription": "定期（7・14・28日ごと）と都度購入。定期にはお届け回数の条件がある場合があるため公式サイトで確認。スキップ可",
+  "targetUsers": [
+    "ごはんは自分で用意し、おかずだけを用意したい人",
+    "おかずの品数（三菜・五菜）で選びたい人",
+    "お試しセットから始めたい人"
+  ],
+  "features": [
+    "電子レンジで約5分",
+    "管理栄養士が設計",
+    "冷凍宅配便でまとめてお届け",
+    "三菜の容器は約17.6×13.6×2.6cm"
+  ],
+  "pros": [
+    "1食あたりの価格の目安が比較的低い",
+    "三菜・五菜から品数を選べる",
+    "1回限りのお試しセットがある"
+  ],
+  "cons": [
+    "ごはんは付かない",
+    "選べるセットは三菜の栄養基準の対象外",
+    "定期の回数の条件は公式サイトで確認が必要"
+  ],
+  "badgeText": "おかずの品数で選べる",
+  "priority": 3,
+  "officialUrl": "https://www.watami-takushoku-direct.jp/",
+  "sourceUrls": [
+    "https://www.watami-takushoku-direct.jp/",
+    "https://www.watami-takushoku-direct.jp/shop/pages/prices",
+    "https://www.watami-takushoku-direct.jp/shop/faq",
+    "https://www.watami-takushoku-direct.jp/shop/law_info"
+  ],
+  "affiliateUrl": "#",
+  "trackingPixelUrl": "",
+  "priceCheckedAt": "2026-12-15"
+}

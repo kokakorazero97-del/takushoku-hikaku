@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCards from "../../components/ArticleCards.astro";
+import ConsultBanner from "../../components/ConsultBanner.astro";
+import { ARTICLE_TYPES, CONSULT_SERVICE_ID, getGuides, getServiceMap } from "../../lib/data";
+
+const list = await getGuides();
+const serviceMap = await getServiceMap();
+const items = list.map((g) => ({
+  href: ARTICLE_TYPES.guide.path(g.slug),
+  title: g.title,
+  label: g.topic,
+  description: g.metaDescription,
+  updatedAt: g.updatedAt,
+}));
+---
+
+<BaseLayout
+  title={`宅食・冷凍弁当の${ARTICLE_TYPES.guide.label}一覧`}
+  description="一人暮らし・共働き・冷凍庫のスペース・定期便のルール・栄養の基準の見方など、宅食・冷凍弁当を選ぶ前の悩みを解決するガイド記事の一覧です。"
+>
+  <nav class="mb-4 text-xs text-slate-500" aria-label="パンくずリスト">
+    <a href="/" class="hover:underline">トップ</a> › <span>{ARTICLE_TYPES.guide.label}</span>
+  </nav>
+  <h1 class="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl">宅食・冷凍弁当の選び方ガイド</h1>
+  <p class="mb-6 text-sm leading-relaxed text-slate-600">サービスの選び方、定期便のスキップ・解約のルール、冷凍庫に入る量、栄養の基準の見方など、宅食・冷凍弁当を注文する前に知っておきたいことを公式情報をもとにまとめています。</p>
+  <ArticleCards items={items} />
+  <div class="mt-10"><ConsultBanner service={serviceMap.get(CONSULT_SERVICE_ID)} /></div>
+</BaseLayout>

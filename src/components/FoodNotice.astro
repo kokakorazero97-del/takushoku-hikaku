@@ -1,0 +1,15 @@
+---
+/**
+ * 価格・送料・メニュー・栄養成分・アレルギー情報の注記。全記事ページとサービスページに出す
+ * （verify-dist.mjs が記事ページに FOOD_NOTICE の文言があることを検査する）。
+ */
+import { FOOD_NOTICE } from "../lib/specs";
+---
+
+<aside class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900" role="note">
+  <p class="font-bold">ご注文前のご確認</p>
+  <p class="mt-1">{FOOD_NOTICE}</p>
+  <p class="mt-1">
+    当サイトは各社の公式サイトに掲載された料金・プラン・栄養の基準をもとに比較しており、商品を試食した感想や、特定の健康上の結果をお伝えするものではありません。食物アレルギーのある方、持病や食事制限のある方は、医師・管理栄養士の指示に従ってください。
+  </p>
+</aside>

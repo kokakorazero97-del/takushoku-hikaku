@@ -1,0 +1,78 @@
+---
+import "../styles/global.css";
+import { SITE_NAME, SITE_SHORT_NAME } from "../lib/data";
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: "website" | "article";
+  /** true なら検索エンジンに載せない（運用画面など） */
+  noindex?: boolean;
+}
+
+const { title, description, ogType = "website", noindex = false } = Astro.props;
+// タブ・検索結果では長いサイト名を避け、記事タイトルの後ろには短い名前を付ける
+const fullTitle = title === SITE_NAME ? title : `${title}｜${SITE_SHORT_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary" />
+    <!-- Google Search Console の所有権確認 -->
+    <meta name="google-site-verification" content="ySfaEqKTq6YYPnO2jtSIOJ8dElx7rcrwjqLNYY4Y7mM" />
+    <slot name="head" />
+  </head>
+  <body class="bg-slate-50 font-sans text-slate-800 antialiased">
+    <div class="bg-slate-100 py-1 text-center text-[11px] text-slate-500">
+      本サイトはアフィリエイト広告（PR）を利用しています
+    </div>
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+        <a href="/" class="flex items-center gap-2 font-bold text-brand-700">
+          <span class="grid size-8 place-items-center rounded-lg bg-brand-700 text-xs text-white">宅食</span>
+          <span class="whitespace-nowrap text-sm sm:text-lg">{SITE_SHORT_NAME}</span>
+        </a>
+        <nav class="flex gap-3 whitespace-nowrap text-xs text-slate-600 sm:gap-4 sm:text-sm">
+          <a href="/#comparisons" class="hover:text-brand-700">タイプ別<span class="hidden sm:inline">比較</span></a>
+          <a href="/vs/" class="hover:text-brand-700">2社比較</a>
+          <a href="/guide/" class="hover:text-brand-700"><span class="hidden sm:inline">導入</span>ガイド</a>
+          <a href="/#services" class="hidden hover:text-brand-700 sm:inline">サービス一覧</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-6 sm:py-10">
+      <slot />
+    </main>
+
+    <footer class="mt-12 border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-5xl space-y-2 px-4 py-8 text-xs leading-relaxed text-slate-500">
+        <p>
+          当サイトはアフィリエイトプログラムを利用しており、掲載サービスへのリンクから申し込みがあった場合に報酬を受け取ることがあります。掲載順位や評価は編集方針に基づいて決定しています。
+        </p>
+        <p>
+          料金・機能は各サービスの公開情報をもとに掲載していますが、変更されている場合があります。最新の情報は各公式サイトでご確認ください。
+        </p>
+        <p class="pt-2"><a href="/privacy/" class="hover:text-brand-700 hover:underline">プライバシーポリシー</a></p>
+        <p>© {year} {SITE_NAME}</p>
+      </div>
+    </footer>
+  </body>
+</html>

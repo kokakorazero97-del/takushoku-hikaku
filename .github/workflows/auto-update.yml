@@ -1,0 +1,109 @@
+name: 記事の自動生成とデプロイ
+
+on:
+  schedule:
+    # 毎日 日本時間 7:30（UTC 22:30）に記事を生成して公開する。
+    # pos-regi-hikaku（7:00）・kintai-roumu-hikaku（7:15）と Gemini API の呼び出しが重ならないよう 15 分ずつずらしている
+    - cron: "30 22 * * *"
+  # 人が main に push したとき（手で記事やデータを直したとき）は、生成せずにデプロイだけ行う
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "生成する件数（0 ならデプロイだけ）"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+env:
+  # Cloudflare のアカウント ID（秘密情報ではない）。API トークンは Secrets の CLOUDFLARE_API_TOKEN
+  CLOUDFLARE_ACCOUNT_ID: bbda09b8f4a94288673d5707b671cd6f
+  CLOUDFLARE_PROJECT_NAME: takushoku-hikaku
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 依存関係のインストール
+        run: npm ci
+
+      # 業種別比較・2社比較・ガイドを、pending が残っているタイプから 1 件ずつ順番に生成する
+      - name: 記事を生成
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.count != '0')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GENERATION_REPORT: ${{ runner.temp }}/generation-report.json
+        run: node scripts/generate-content.mjs --count=${{ github.event.inputs.count || '3' }}
+
+      # 公開済みの全記事を、料金・制度の数値・創作表現のチェックにかける（手で直した記事も含む）
+      - name: 記事のチェック（lint）
+        run: node scripts/generate-content.mjs --lint
+
+      # 生成した記事でビルドが壊れないこと（verify-dist.mjs の検証を含む）を確認してから push・デプロイする
+      - name: ビルド
+        run: npm run build
+
+      - name: 変更をコミットして push
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/comparisons src/content/versus src/content/guides scripts/keywords-queue.json
+          if git diff --cached --quiet; then
+            echo "変更はありません"
+            exit 0
+          fi
+          git commit -m "chore: 記事を自動生成 ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+          # 実行中に手元から push されていても失敗しないよう、最新を取り込んでから push する
+          # （このジョブが触るのは記事と keywords-queue.json だけなので、通常は競合しない）
+          git pull --rebase --autostash origin main
+          git push
+
+      # GITHUB_TOKEN での push は別のワークフローを起動しないため、同じジョブ内でデプロイする
+      - name: Cloudflare Pages にデプロイ
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: >
+          npx wrangler pages deploy dist
+          --project-name="$CLOUDFLARE_PROJECT_NAME"
+          --branch=main
+          --commit-hash="$(git rev-parse HEAD)"
+          --commit-message="$(git log -1 --pretty=%s)"
+
+      # ここから日次レポート。途中のステップが失敗しても実行結果を残すため always() で動かす。
+      # push（手での更新）のときは記事を生成しないので出さない
+      - name: 日次レポートを実行サマリーに出力
+        if: always() && github.event_name != 'push'
+        env:
+          GENERATION_REPORT: ${{ runner.temp }}/generation-report.json
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/daily-report.mjs
+
+      # 日次レポートの要約を LINE に 1 通送る。Secrets の LINE_CHANNEL_ACCESS_TOKEN が無ければスキップ、
+      # LINE_USER_ID があれば Push、無ければ Broadcast。送信に失敗してもワークフローは失敗させない
+      - name: 日次レポートを LINE に送信
+        if: always() && github.event_name != 'push'
+        continue-on-error: true
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          GENERATION_REPORT: ${{ runner.temp }}/generation-report.json
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/daily-report.mjs --line

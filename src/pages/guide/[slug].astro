@@ -1,0 +1,192 @@
+---
+/**
+ * 選び方・悩み解決ガイド記事（/guide/[slug]/）
+ * 栄養の基準を扱う記事（healthTopic: true）には、持病・食事制限・アレルギーは医師・管理栄養士に相談するよう注記を出す。
+ * 紹介するサービスは実リンクのある案件を先に並べ、ボタンは CtaButton の共通ルールを使う。
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleLinks from "../../components/ArticleLinks.astro";
+import ConsultBanner from "../../components/ConsultBanner.astro";
+import CtaButton from "../../components/CtaButton.astro";
+import FoodNotice from "../../components/FoodNotice.astro";
+import { CARD_ROWS } from "../../lib/specs";
+import FaqList from "../../components/FaqList.astro";
+import RelatedServices from "../../components/RelatedServices.astro";
+import { relatedForGuide } from "../../lib/monetization";
+import {
+  getRelatedServices,
+  ARTICLE_TYPES,
+  CONSULT_SERVICE_ID,
+  formatDate,
+  getComparisons,
+  getGuides,
+  getServiceMap,
+  getVersus,
+  monetizedFirst,
+  rankByServices,
+  resolveServices,
+  type Guide,
+} from "../../lib/data";
+import { breadcrumbLd, faqLd, toJsonLd } from "../../lib/jsonld";
+
+export async function getStaticPaths() {
+  const list = await getGuides();
+  return list.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+interface Props {
+  article: Guide;
+}
+
+const { article: g } = Astro.props;
+const serviceMap = await getServiceMap();
+const services = monetizedFirst(resolveServices(g.recommendedServiceIds, serviceMap));
+const consult = serviceMap.get(CONSULT_SERVICE_ID);
+const relatedServices = relatedForGuide(g, await getRelatedServices());
+const reasonOf = (id: string) => g.serviceReasons.find((r) => r.serviceId === id)?.reason;
+
+const relatedCompare = rankByServices(await getComparisons(), (c) => c.recommendedServiceIds, g.recommendedServiceIds, 4).map(
+  (c) => ({ href: ARTICLE_TYPES.comparison.path(c.slug), title: c.title, label: c.targetIndustry }),
+);
+const relatedVs = rankByServices(await getVersus(), (x) => x.serviceIds, g.recommendedServiceIds, 4).map((x) => ({
+  href: ARTICLE_TYPES.versus.path(x.slug),
+  title: x.title,
+  label: ARTICLE_TYPES.versus.label,
+}));
+const relatedGuides = (await getGuides())
+  .filter((x) => x.slug !== g.slug)
+  .sort((a, b) => Number(b.topic === g.topic) - Number(a.topic === g.topic))
+  .slice(0, 4)
+  .map((x) => ({ href: ARTICLE_TYPES.guide.path(x.slug), title: x.title, label: x.topic }));
+
+const site = (p: string) => new URL(p, Astro.site).toString();
+---
+
+<BaseLayout title={g.title} description={g.metaDescription} ogType="article">
+  <Fragment slot="head">
+    {g.faqs.length > 0 && <script type="application/ld+json" set:html={toJsonLd(faqLd(g.faqs))} />}
+    <script
+      type="application/ld+json"
+      set:html={toJsonLd(
+        breadcrumbLd([
+          { name: "トップ", url: site("/") },
+          { name: ARTICLE_TYPES.guide.label, url: site("/guide/") },
+          { name: g.title, url: site(Astro.url.pathname) },
+        ]),
+      )}
+    />
+  </Fragment>
+
+  <nav class="mb-4 text-xs text-slate-500" aria-label="パンくずリスト">
+    <a href="/" class="hover:underline">トップ</a> ›
+    <a href="/guide/" class="hover:underline">{ARTICLE_TYPES.guide.label}</a> ›
+    <span>{g.topic}</span>
+  </nav>
+
+  <article class="space-y-10">
+    <header>
+      <p class="mb-2 inline-block rounded bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">{g.topic}</p>
+      <h1 class="text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">{g.title}</h1>
+      <p class="mt-2 text-xs text-slate-500">
+        <time datetime={g.updatedAt}>更新日 {formatDate(g.updatedAt)}</time>
+        <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>
+      </p>
+    </header>
+
+    <section class="rounded-xl border-l-4 border-brand-700 bg-white p-5 shadow-sm">
+      <h2 class="mb-2 text-lg font-bold text-slate-900">結論・全体像</h2>
+      <p class="leading-relaxed text-slate-700">{g.introText}</p>
+    </section>
+
+    <FoodNotice />
+
+    {
+      g.healthTopic && (
+        <aside class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900" role="note">
+          <p class="font-bold">栄養の基準について</p>
+          <p class="mt-1">
+            本記事で触れる糖質・塩分・たんぱく質・カロリーなどの基準は、各社が公式サイトで示しているメニューの作り方の目安です。食事による体の変化や、病気の予防・改善をお伝えするものではありません。持病や食事制限がある方、食物アレルギーのある方は、注文前に医師・管理栄養士にご相談ください。
+          </p>
+        </aside>
+      )
+    }
+
+    <section>
+      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">進め方・チェックリスト</h2>
+      <ol class="space-y-3">
+        {
+          g.steps.map((p, i) => (
+            <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <h3 class="flex gap-2 font-bold text-slate-900">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs text-white">{i + 1}</span>
+                {p.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700">{p.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">よくある失敗と注意点</h2>
+      <ul class="space-y-3">
+        {
+          g.pitfalls.map((p) => (
+            <li class="rounded-xl border border-rose-100 bg-white p-4 shadow-sm">
+              <h3 class="flex gap-2 font-bold text-slate-900">
+                <span class="text-rose-600" aria-hidden="true">!</span>
+                {p.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700">{p.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <ConsultBanner service={consult} heading="自分に合う宅食サービスを、無料で相談してみませんか？" />
+    <RelatedServices services={relatedServices} />
+
+    <section>
+      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">このテーマと相性の良い宅食サービス</h2>
+      <div class="space-y-4">
+        {
+          services.map((s) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <h3 class="text-lg font-bold text-slate-900">
+                  <a href={`/service/${s.id}/`} class="hover:underline">{s.name}</a>
+                </h3>
+                <span class="text-xs text-slate-500">{s.category}</span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700">{reasonOf(s.id) ?? s.summary}</p>
+              <dl class="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+                {CARD_ROWS.map((r) => (
+                  <div class="rounded-lg bg-slate-50 p-2">
+                    <dt class="text-xs text-slate-500">{r.label}</dt>
+                    <dd class="font-semibold text-slate-900">{r.value(s)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div class="mt-4 text-center">
+                <CtaButton service={s} label={s.id === CONSULT_SERVICE_ID ? `${s.name}で無料相談する` : undefined} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <FaqList faqs={g.faqs} />
+
+    <section class="rounded-xl bg-white p-5 shadow-sm">
+      <h2 class="mb-3 text-xl font-bold text-slate-900">まとめ</h2>
+      <p class="leading-relaxed text-slate-700">{g.conclusionText}</p>
+    </section>
+
+    <ArticleLinks heading="関連するタイプ別の比較記事" items={relatedCompare} />
+    <ArticleLinks heading="関連する2社比較" items={relatedVs} />
+    <ArticleLinks heading="ほかのガイド" items={relatedGuides} />
+  </article>
+</BaseLayout>

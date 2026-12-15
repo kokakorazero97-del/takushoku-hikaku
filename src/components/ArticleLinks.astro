@@ -1,0 +1,26 @@
+---
+/** 関連記事への内部リンク（タイプの違う記事にも回遊できるように） */
+interface Props {
+  heading: string;
+  items: { href: string; title: string; label?: string }[];
+}
+const { heading, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section>
+      <h2 class="mb-3 text-lg font-bold text-slate-900">{heading}</h2>
+      <ul class="grid gap-2 sm:grid-cols-2">
+        {items.map((r) => (
+          <li>
+            <a href={r.href} class="block h-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-brand-700 hover:border-brand-600">
+              {r.label && <span class="mb-1 block text-[11px] font-semibold text-slate-500">{r.label}</span>}
+              {r.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
