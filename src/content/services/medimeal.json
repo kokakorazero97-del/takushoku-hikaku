@@ -7,10 +7,10 @@
   "pricePerMeal": "7食 税込5,270円・14食 税込9,698円・21食 税込14,018円（1食あたり約668円の計算。カロリー・たんぱく質のコースで確認）",
   "priceMinPerMeal": 668,
   "setSizes": "7食・14食・21食",
-  "shippingFee": "初回のお試しと定期便は無料。2回目以降の都度購入は税込880円（沖縄・離島は1,100円）",
-  "nutrition": "1食あたり カロリー制限食：250kcal以下・炭水化物20g以下・塩分2.5g以下／たんぱく質＆塩分制限食：たんぱく質10g以下・塩分2g以下・カリウム500mg以下／糖質制限食：300kcal以下・糖質15g以下・塩分2.5g以下 など",
+  "shippingFee": "初回と定期便は無料。2回目以降の都度購入は税込880円（沖縄・離島は1,100円）、税込10,800円（税抜10,000円）以上で無料",
+  "nutrition": "1食あたり カロリー制限食：250kcal以下・炭水化物20g以下・塩分2.5g以下／たんぱく質＆塩分制限食：たんぱく質10g以下・塩分2g以下・カリウム500mg以下／糖質制限食：300kcal以下・糖質15g以下・塩分2.5g以下／塩分制限食：300kcal以下・塩分2g以下／バランス健康食：300kcal以下・塩分2.5g以下",
   "menu": "全150種以上。献立はコースごとのセットで、1品ずつは選べない（会員は魚・肉などの除外を相談できる）",
-  "trial": "お試しセットあり（初回送料無料）",
+  "trial": "お試し（初回）は定期と同価格（7食税込5,270円〜）で送料無料。初回の値引きの記載なし",
   "subscription": "2回目から定期か都度を選べる。最低回数なし。スキップ・休止・解約は次回発送の7日前まで（解約手数料なし）",
   "targetUsers": [
     "カロリー・たんぱく質・塩分・糖質を調整したコースを探している人（持病がある場合は医師・管理栄養士の指示に従う）",
@@ -44,13 +44,15 @@
     "https://medimeal.net/restricted/calorie/",
     "https://medimeal.net/restricted/protein/"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1IRX7E+4ICQ+5ZMCH",
-  "trackingPixelUrl": "https://www14.a8.net/0.gif?a8mat=4BIQID+1IRX7E+4ICQ+5ZMCH",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1IRYQY+4ICQ+5ZMCH",
+  "trackingPixelUrl": "https://www13.a8.net/0.gif?a8mat=4BIQID+1IRYQY+4ICQ+5ZMCH",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "unitYen": 693,
     "shippingYen": 0,
     "menuCount": 150,
     "basis": "14食9,698円の1食約693円×12（定期便は送料無料）"
-  }
+  },
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+1IRYQY+4ICQ+5ZMCH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www28.a8.net/svt/bgt?aid=261214645092&wid=004&eno=01&mid=s00000021041001006000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIQID+1IRYQY+4ICQ+5ZMCH\" alt=\"\">",
+  "bannerSize": "300x250"
 }

@@ -30,6 +30,9 @@ const services = readdirSync(SERVICES_DIR)
   .filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(path.join(SERVICES_DIR, f), "utf8")));
 const affiliateUrls = services.map((s) => s.affiliateUrl).filter((u) => /^https?:\/\//.test(u ?? ""));
+const banners = services
+  .filter((s) => s.bannerHtml && /^https?:\/\//.test(s.affiliateUrl ?? ""))
+  .map((s) => ({ id: s.id, href: s.affiliateUrl, html: s.bannerHtml }));
 const pixelUrls = services.map((s) => s.trackingPixelUrl).filter((u) => /^https?:\/\//.test(u ?? ""));
 const decode = (s) => s.replace(/&amp;/g, "&");
 const noAffiliate = affiliateUrls.length === 0;
@@ -131,8 +134,24 @@ for (const file of pages) {
     for (const m of html.matchAll(/<a\b[^>]*>/g)) {
       const tag = m[0];
       const href = decode(tag.match(/href="([^"]*)"/)?.[1] ?? "");
-      if (affiliateUrls.includes(href) && !/rel="[^"]*\bsponsored\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="sponsored" がありません`);
-      if (affiliateUrls.includes(href) && !/rel="[^"]*\bnoopener\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="noopener" がありません`);
+      if (!affiliateUrls.includes(href)) continue;
+      // ASP のバナー（改変禁止）は発行どおりの rel="nofollow" のまま。自作のリンクは rel="nofollow sponsored noopener"
+      const isBanner = banners.some((b) => b.href === href);
+      if (isBanner) {
+        if (!/rel="[^"]*\b(?:nofollow|sponsored)\b[^"]*"/.test(tag)) errors.push(`${rel}: バナー広告に rel="nofollow" がありません`);
+        if (/target="_blank"/.test(tag) && !/\bnoopener\b/.test(tag)) errors.push(`${rel}: バナー広告が別タブで開くのに noopener がありません`);
+        continue;
+      }
+      if (!/rel="[^"]*\bsponsored\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="sponsored" がありません`);
+      if (!/rel="[^"]*\bnoopener\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="noopener" がありません`);
+    }
+    // バナー広告: 発行された HTML がそのまま（1 文字も変えずに）1 回だけ出ている。URL だけを使ったリンクは不可
+    for (const b of banners) {
+      const n = hrefs.filter((h) => h === b.href).length;
+      if (!n) continue;
+      const copies = html.split(b.html).length - 1;
+      if (copies !== 1) errors.push(`${rel}: ${b.id} のバナー広告の HTML が発行どおりに 1 回出ていません（${copies} 回）`);
+      if (n !== 1) errors.push(`${rel}: ${b.id} の広告 URL が ${n} 回使われています（バナー 1 回だけにする）`);
     }
   } else if (noAffiliate && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
 

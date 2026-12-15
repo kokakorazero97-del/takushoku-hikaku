@@ -4,13 +4,13 @@
   "company": "株式会社AIVICK",
   "category": "冷凍の組み合わせ食（1品100kcalのスチームベジ・スープ・ソース・主菜・ごはん）",
   "summary": "1品100kcalのスチームベジ・スープ・主菜・ごはんなどを組み合わせて1食にする冷凍食（株式会社AIVICK）。カロリーを100kcal単位で組み立てられます。",
-  "pricePerMeal": "各5個セットで、スチームベジタブル 税込3,990円・主菜 税込2,390円・ごはん 税込1,390円 など（1品100kcalのパーツ単位。送料別）",
+  "pricePerMeal": "定期プランの各5個セット（税込）：スチームベジタブル3,990円・スープ1,990円・ソース1,990円・主菜2,390円・ごはん1,390円（1品100kcalのパーツ単位。送料別）",
   "setSizes": "各パーツ5個セット（定期プラン）",
   "shippingFee": "税込880円（北海道は550円・沖縄は1,100円を加算）。1回の会計が税込10,000円以上なら無料",
   "nutrition": "全品1品100kcal。5パーツ（500kcal）で1食分の献立になる設計",
   "menu": "5カテゴリ（スチームベジ・スープ・ソース・主菜・ごはん）から組み合わせを選ぶ",
-  "trial": "初回価格あり（内容は公式サイトで確認）",
-  "subscription": "定期購入（毎週・2週に1回・3週に1回）。2回目以降はマイページでいつでもスキップ・解約できる（お届け日の4日前まで）",
+  "trial": "初めての購入は初回限定価格で最大25%OFF（税込・各5個）：スチームベジ2,980円・スープ1,590円・ソース1,590円・主菜1,890円・ごはん1,090円",
+  "subscription": "定期購入（毎週・2週に1回・3週に1回）。利用ガイドでは2回目以降はマイページでスキップ・解約でき、スキップはお届け日の4日前（一部地域は5日前）まで（トップページには「初回以降はスキップ、停止も自由」とあり表現が異なる）。税込5,000円以上のお届けごとに割引率が上がる会員ランクあり",
   "targetUsers": [
     "カロリーを100kcal単位で組み立てたい人",
     "野菜のメニューを足したい人",
@@ -40,10 +40,12 @@
     "https://meal.100kcal.shop/commercial-law?layout=full",
     "https://meal.100kcal.shop/guide?layout=full"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1O4TNE+57YO+HVNAP",
-  "trackingPixelUrl": "https://www18.a8.net/0.gif?a8mat=4BIQID+1O4TNE+57YO+HVNAP",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1O4V6Y+57YO+HVNAP",
+  "trackingPixelUrl": "https://www13.a8.net/0.gif?a8mat=4BIQID+1O4V6Y+57YO+HVNAP",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "basis": "1品100kcalのパーツ単位の販売のため比べられない"
-  }
+  },
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+1O4V6Y+57YO+HVNAP\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261214645101&wid=004&eno=01&mid=s00000024360003003000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIQID+1O4V6Y+57YO+HVNAP\" alt=\"\">",
+  "bannerSize": "300x250"
 }

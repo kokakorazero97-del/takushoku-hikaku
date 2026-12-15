@@ -4,12 +4,13 @@
   "company": "ウェルネスダイニング株式会社",
   "category": "冷凍弁当（栄養素を調整したコース。主菜1品＋副菜3品・ごはんなし）",
   "summary": "たんぱく質・塩分・糖質・脂質などを調整した6コースがある冷凍弁当（気配り宅配食）。献立は管理栄養士のおまかせで、定期は送料無料（7食を除く）です。",
-  "pricePerMeal": "7食 税込5,529円（栄養バランス）〜8,154円（厳選栄養バランス）。送料別（1食あたりの公式表記はなし）",
+  "pricePerMeal": "栄養バランス（税込）7食5,529円（約790円/食）・14食10,778円（約770円/食）・21食15,800円（約752円/食）。厳選栄養バランスは7食8,154円〜。送料別（1食あたりの公式表記はなし）",
+  "priceMinPerMeal": 752,
   "setSizes": "7食・14食・21食",
   "shippingFee": "都度 税込880円（北海道・沖縄1,870円）。定期は無料（7食のみ440円、北海道・沖縄935円）",
   "nutrition": "コース別（1食）：たんぱく質10g・塩分2.0g・カリウム500mg以下／糖質15g・240kcal±10%・塩分2.0g以下／塩分2.0g・300kcal以下／脂質10g以下 など6コース",
   "menu": "全100メニュー（一部コースは35）。献立は管理栄養士のおまかせで選べない",
-  "trial": "お試し注文は初回送料無料（内容は時期により変わるため公式サイトで確認）",
+  "trial": "お試し注文：7食・14食・21食どれでも初回送料無料",
   "subscription": "都度購入と定期（毎週・2週・毎月など）。契約期間の条件なし。休止・変更・解約は次回お届け予定日の1週間前まで",
   "targetUsers": [
     "たんぱく質・塩分・糖質・脂質などを調整したコースを選びたい人（持病がある場合は医師・管理栄養士に相談）",
@@ -40,15 +41,16 @@
     "https://www.wellness-dining.com/",
     "https://www.wellness-dining.com/kikubari/",
     "https://www.wellness-dining.com/faq/kikubari/",
-    "https://www.wellness-dining.com/shopguide/"
+    "https://www.wellness-dining.com/shopguide/",
+    "https://www.wellness-dining.com/kikubari/products/k140/"
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
-    "unitYen": 790,
-    "shippingYen": 440,
+    "unitYen": 770,
+    "shippingYen": 0,
     "menuCount": 100,
-    "basis": "7食5,529円（栄養バランス）の1食あたり約790円×12＋定期の送料（7食）440円"
+    "basis": "栄養バランス14食10,778円の1食あたり約770円×12（14食以上の定期は送料無料）"
   }
 }

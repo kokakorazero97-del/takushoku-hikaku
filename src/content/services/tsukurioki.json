@@ -4,13 +4,13 @@
   "company": "株式会社AIVICK",
   "category": "冷蔵惣菜（作り置きおかずの定期宅配）",
   "summary": "シェフが作った作り置きおかずを冷蔵で毎週届ける定期宅配。家族の数日分をまとめて受け取れ、保存料・化学調味料を使わないと公式サイトに記載があります。",
-  "pricePerMeal": "1食あたりの表示なし。税込で食卓サポートプラン5,173円・食卓おまかせプラン13,607円（送料別）",
-  "setSizes": "サポート：主菜2種＋副菜3種（約1kg）／おまかせ：主菜3種×2＋副菜6種（約3kg）",
-  "shippingFee": "税込990円",
+  "pricePerMeal": "1食あたりの表示なし。税込で食卓サポートプラン5,173円（3人前×2食分）・食卓おまかせプラン13,607円（4人前×3食分）。初回はそれぞれ3,799円・9,980円。送料別",
+  "setSizes": "サポート：主菜2種＋副菜3種の5パック（3人前×2食分）／おまかせ：主菜3種×各2パック＋副菜6種の12パック（4人前×3食分）",
+  "shippingFee": "税込990円（全国一律の表示）。初回は送料無料（期間限定の表記あり）",
   "nutrition": "数値の基準の記載なし（管理栄養士がメニューと栄養設計を監修）",
   "menu": "メニューはサービス側が決める（自分では選べない）",
-  "trial": "初回割引・初回送料無料の記載あり（内容は時期により変わるため公式サイトで確認）",
-  "subscription": "毎週の定期配送。2回目以降の変更締切はお届け6日前（一部地域は7日前）。初回はスキップ・キャンセル不可。2回目以降はいつでも解約でき違約金なし",
+  "trial": "初回限定26%OFF・初回送料無料（期間限定の表記あり。終了日の記載なし）。初回 サポート税込3,799円・おまかせ税込9,980円",
+  "subscription": "毎週の定期配送。2回目以降のスキップ締切はお届け6日前（九州・島根・青森は7日前）で、状態が「未確定」の間のみ。初回はスキップ・キャンセル不可。2回目以降はいつでも解約でき違約金なし",
   "targetUsers": [
     "家族の数日分のおかずをまとめて用意したい人",
     "冷凍ではなく冷蔵の惣菜を選びたい人",
@@ -39,10 +39,12 @@
     "https://lp.store.tavenal.com/tsukurioki/",
     "https://store.tavenal.com/tsukurioki/special-commercial"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1MXYFU+57YO+61C2P",
-  "trackingPixelUrl": "https://www13.a8.net/0.gif?a8mat=4BIQID+1MXYFU+57YO+61C2P",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1MXZZE+57YO+61C2P",
+  "trackingPixelUrl": "https://www16.a8.net/0.gif?a8mat=4BIQID+1MXZZE+57YO+61C2P",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "basis": "1食あたりの表示がないため比べられない"
-  }
+  },
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+1MXZZE+57YO+61C2P\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261214645099&wid=004&eno=01&mid=s00000024360001014000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIQID+1MXZZE+57YO+61C2P\" alt=\"\">",
+  "bannerSize": "300x250"
 }

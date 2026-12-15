@@ -4,13 +4,13 @@
   "company": "株式会社AIVICK",
   "category": "冷凍惣菜（おかず中心の冷凍宅配食）",
   "summary": "シェフの無添つくりおきと同じ株式会社AIVICKの冷凍おかず。無添加の方針を掲げ、肉・魚・パンなどを1品ずつ選べます。定期購入は送料無料です。",
-  "pricePerMeal": "1品 税込1,188円が中心（品により異なる）。個数による割引と、定期購入は都度購入から5%引き",
+  "pricePerMeal": "1品 税込1,188円・1,308円の品が中心（定期購入は5%引きで1,129円・1,243円）。セットの個数で割引（10個最大5%・14個最大8%・20個最大12%）",
   "setSizes": "5個・7個・10個・14個・20個",
   "shippingFee": "都度購入は税込990円、定期購入は無料（北海道は550円・沖縄は1,100円を加算）",
   "nutrition": "共通の栄養基準の記載なし（各商品の栄養成分は商品ページで確認）",
-  "menu": "肉・魚・パンなどから都度購入は自由に選べる。定期は購入履歴などをもとに自動で割り当て、期限内なら変更可",
-  "trial": "お試しセットあり（1人1回まで。内容は公式サイトで確認）",
-  "subscription": "定期（毎週・隔週）と都度購入。初回はスキップ・キャンセル不可。2回目以降はスキップ可、解約・休止に違約金なし",
+  "menu": "肉・魚・パンなどから都度購入は自由に選べる。定期は購入履歴などをもとに自動で割り当て、木曜のメニュー案内後の水曜14時まで変更可。品数の記載なし",
+  "trial": "公式FAQには「お試しセットの販売はございません」とある一方、お試しセットの案内ページもあるため、注文前に公式サイトで確認",
+  "subscription": "定期（毎週・隔週。都度購入から5%引き）と都度購入（5個から）。初回はスキップ・キャンセル不可。スキップは定期配送の注文確定メール受信後の水曜14時まで。休止は2回目から可。解約・休止に違約金なし",
   "targetUsers": [
     "食材・調味料にこだわったおかずを選びたい家庭",
     "定期購入で送料を抑えたい人",
@@ -40,12 +40,14 @@
     "https://store.tavenal.com/special-commercial",
     "https://store.tavenal.com/question-answer"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+22F862+57YO+BXYE9",
-  "trackingPixelUrl": "https://www15.a8.net/0.gif?a8mat=4BIQID+22F862+57YO+BXYE9",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+22F9PM+57YO+BXYE9",
+  "trackingPixelUrl": "https://www12.a8.net/0.gif?a8mat=4BIQID+22F9PM+57YO+BXYE9",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "unitYen": 1188,
     "shippingYen": 0,
     "basis": "1品1,188円×12品（定期購入は送料無料。定期の5%引きは含めず）"
-  }
+  },
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+22F9PM+57YO+BXYE9\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261214645125&wid=004&eno=01&mid=s00000024360002006000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIQID+22F9PM+57YO+BXYE9\" alt=\"\">",
+  "bannerSize": "300x250"
 }

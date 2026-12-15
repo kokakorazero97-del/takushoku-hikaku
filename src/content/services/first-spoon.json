@@ -4,13 +4,13 @@
   "company": "株式会社スマートデリカ（特定商取引法に基づく表記の販売業者）",
   "category": "冷凍の離乳食の宅配（生後5〜18か月ごろ向け）",
   "summary": "月齢別（5〜18か月ごろ）の冷凍離乳食の宅配。定期便は月齢に合わせて内容が進み、回数の縛りはありません。アレルギーは各商品の原材料表示で確認してください。",
-  "pricePerMeal": "1食あたりの表示なし。定期の「はじめての離乳食」コースは税込4,500円（2回目以降は10%引き）、単品セット税込4,500円、単品は850円〜。送料別",
-  "setSizes": "定期は月1回のお届け（初回は6袋×6キューブ、2回目以降は10袋）。単品セット・単品もあり",
+  "pricePerMeal": "1食あたりの表示なし。定期「はじめての離乳食」通常税込4,500円（初回50%OFFで2,250円、2回目以降10%OFFで4,050円）。単品は850円〜。送料別",
+  "setSizes": "定期は月1回（初期は6パック＝36キューブ/720g、中期以降は10パック）。単品セット・単品もあり",
   "shippingFee": "全国一律 税込880円（沖縄・離島も同じ）",
   "nutrition": "栄養成分の基準の記載なし（各商品の原材料は公式サイトで確認）",
   "menu": "月齢別（5〜6・7〜8・9〜11・12〜18か月）。単品は自由に選べ、定期は月齢に合わせて内容が自動で進む",
-  "trial": "定期の初回割引あり（内容は公式サイトで確認）",
-  "subscription": "定期（月1回）と単品購入。回数の縛りなし。スキップ・休止・解約は次回発送の10日前まで",
+  "trial": "定期便の初回50%OFF（通常 税込4,500円→2,250円）。期間の記載なし",
+  "subscription": "定期（月1回）と単品購入。解約縛り・違約金なし。解約は次回出荷予定日の10日前までにマイページで、スキップ・休止は10日前までにLINE・フォーム・メールで連絡",
   "targetUsers": [
     "離乳食の準備の手間を減らしたい家庭（生後5〜18か月ごろ）",
     "月齢に合わせて内容を進めたい家庭",
@@ -39,12 +39,15 @@
     "https://first-spoon.com/",
     "https://first-spoon.com/policy/",
     "https://first-spoon.com/faq/",
-    "https://first-spoon.com/guide/"
+    "https://first-spoon.com/guide/",
+    "https://first-spoon.com/subsc/ka2606/"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1QIK2I+4Z42+5ZU29",
-  "trackingPixelUrl": "https://www16.a8.net/0.gif?a8mat=4BIQID+1QIK2I+4Z42+5ZU29",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1QILM2+4Z42+5ZU29",
+  "trackingPixelUrl": "https://www14.a8.net/0.gif?a8mat=4BIQID+1QILM2+4Z42+5ZU29",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "basis": "離乳食のセット・キューブ単位の販売のため比べられない"
-  }
+  },
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+1QILM2+4Z42+5ZU29\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261214645105&wid=004&eno=01&mid=s00000023213001007000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIQID+1QILM2+4Z42+5ZU29\" alt=\"\">",
+  "bannerSize": "300x250"
 }

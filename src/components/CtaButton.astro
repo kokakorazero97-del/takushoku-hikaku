@@ -8,6 +8,9 @@
  *    事実確認用のリンクなので、枠線のみ・グレー系の控えめなデザインにする（実リンクのボタンと見た目で区別する）
  * 4. どれも無いとき: 自サイトのレビューページへのリンク
  * 実リンクのボタンは塗りつぶし・大きめ・矢印付きのプライマリデザインで、直上に「{ctaNote}［PR］」の説明を出す。
+ * 0. バナー広告（bannerHtml）があるサービス: ASP が発行した HTML を改変せずにそのまま中央に出す（中の計測ピクセルもそのまま）。
+ *    1 ページにつき 1 サービス 1 回だけで、2 回目以降・officialOnly（比較表など狭い枠）は公式サイトの通常リンク（広告ではない）にする。
+ *    バナーの URL を抜き出して自作のテキストボタンには使わない（ASP の素材改変の禁止）
  * どの場合も href="#" は出さない。計測ピクセルは URL ごとにページ全体で 1 回だけ出す（Astro.locals で出力済みを記録）。
  */
 import type { Service } from "../lib/data";
@@ -18,13 +21,24 @@ interface Props {
   /** アフィリエイトリンクがあるサービスのボタン文言（仮枠の誘導ボタン・公式サイト案内には使わない） */
   label?: string;
   size?: "sm" | "md" | "lg";
+  /** バナー広告を出さず、公式サイトの通常リンクにする（比較表など、300x250 が入らない枠） */
+  officialOnly?: boolean;
 }
 
-const { service, label, size = "md" } = Astro.props;
-const isAffiliate = hasAffiliateLink(service);
+const { service, label, size = "md", officialOnly = false } = Astro.props;
+// バナー広告: 1 ページ 1 サービス 1 回だけ（中に計測ピクセルがあるので、2 回出すとピクセルが重複する）
+const renderedBanners = (Astro.locals.renderedBanners ??= new Set<string>());
+const hasBanner = hasAffiliateLink(service) && Boolean(service.bannerHtml);
+const banner = hasBanner && !officialOnly && !renderedBanners.has(service.id) ? service.bannerHtml! : "";
+if (banner) {
+  renderedBanners.add(service.id);
+  if (service.trackingPixelUrl) (Astro.locals.renderedTrackingPixels ??= new Set<string>()).add(service.trackingPixelUrl);
+}
+// バナーのあるサービスは、バナーを出さない場所ではアフィリエイトの URL を使わない（公式サイトの通常リンクにする）
+const isAffiliate = hasAffiliateLink(service) && !hasBanner;
 const fallback = isAffiliate ? undefined : consultFallbackFor(service, await getServiceMap());
 const target = isAffiliate ? service : fallback;
-const official = !target && service.officialUrl ? service.officialUrl : "";
+const official = !banner && !target && service.officialUrl ? service.officialUrl : "";
 
 const text = isAffiliate
   ? (label ?? service.ctaLabel ?? `${service.name}の公式サイトを見る`)
@@ -63,7 +77,22 @@ if (pixelUrl) renderedPixels.add(pixelUrl);
 ---
 
 {
-  target ? (
+  banner ? (
+    <div class="mx-auto flex w-full max-w-[332px] flex-col items-center rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <p class="mb-1 self-start text-[11px] leading-snug text-slate-500">［PR］{service.name}の広告（公式サイトへ移動します）</p>
+      <div class="ad-banner relative flex w-full justify-center overflow-hidden leading-none" set:html={banner} />
+      {service.officialUrl && (
+        <a
+          href={service.officialUrl}
+          target="_blank"
+          rel="nofollow noopener"
+          class="mt-2 inline-flex items-center gap-1 text-[11px] text-slate-500 underline-offset-2 hover:underline sm:text-xs"
+        >
+          {service.name}の公式サイト（通常リンク）<span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  ) : target ? (
     <span class="relative inline-flex flex-col items-center">
       {note && (
         <span class={`mb-1 font-semibold leading-snug text-cta-600 ${size === "sm" ? "text-[10px] sm:text-[11px]" : "text-xs sm:text-sm"}`}>
@@ -126,3 +155,10 @@ if (pixelUrl) renderedPixels.add(pixelUrl);
     </a>
   )
 }
+
+<style is:global>
+  /* ASP のバナー（HTML は改変しない）。狭い画面では幅に合わせて縮める。計測ピクセル（1x1）は高さを取らない */
+  .ad-banner a { display: inline-block; max-width: 100%; }
+  .ad-banner a img { display: block; max-width: 100%; height: auto; }
+  .ad-banner > img[width="1"] { position: absolute; width: 1px; height: 1px; }
+</style>

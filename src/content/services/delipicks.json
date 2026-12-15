@@ -4,14 +4,14 @@
   "company": "株式会社DELIPICKS",
   "category": "冷凍弁当（シェフ監修の定期便）",
   "summary": "フレンチシェフが監修した冷凍弁当の定期便。食数を自由に決められ、週替わりの提案から入れ替えや苦手な食材の登録ができます。",
-  "pricePerMeal": "弁当1食 税込994円。カート金額に応じて10〜20%引きで、20%引きのとき税込795円（送料別）",
+  "pricePerMeal": "弁当1食 税込994円（税抜920円）。まとめ買い割引（税抜カート金額7,000円〜10%・10,000円〜15%・15,000円〜20%、最低注文5,000円）で20%引きのとき税込795円（送料別）",
   "priceMinPerMeal": 795,
   "setSizes": "食数は自由に設定（お試しは5食）",
-  "shippingFee": "都道府県により異なる（公式サイトで確認）。沖縄・離島は配送不可",
+  "shippingFee": "地域別（税込）：関東1,089円・信越/東海1,122円・関西1,177円・中国1,232円・四国1,309円・北海道/九州1,386円など。沖縄・離島は配送不可。宅配ボックス不可",
   "nutrition": "全冷凍弁当の平均で糖質30g以下・たんぱく質15g以上",
   "menu": "週替わりの提案から入れ替えできる。好みや苦手な食材を登録できる",
-  "trial": "5食のお試しセットあり（自動で定期にはならない）",
-  "subscription": "定期（頻度・食数を選べる）。スキップ・キャンセル・変更は注文確定日まで。最低継続回数の記載なし。定期の初回はキャンセル不可",
+  "trial": "お試し：シェフのおすすめ5食＋ご飯1食 税込3,218円（税抜2,980円）、送料無料（キャンペーン中）。1人1セットまで、自動で定期にならない、注文後キャンセル不可",
+  "subscription": "定期（頻度・食数を選べる）。変更・スキップ・キャンセルはお届け週の前週日曜23:59まで（マイページ）。定期の初回は申込時に確定しキャンセル不可。最低継続回数の記載なし",
   "targetUsers": [
     "シェフが監修した冷凍弁当を選びたい人",
     "食数を自由に決めたい人",
@@ -39,13 +39,18 @@
   "sourceUrls": [
     "https://deli-picks.com/",
     "https://deli-picks.com/asct/",
-    "https://delipicks.zendesk.com/hc/ja/articles/11591155706649"
+    "https://delipicks.zendesk.com/hc/ja/articles/11591155706649",
+    "https://deli-picks.com/trial/",
+    "https://delipicks.zendesk.com/hc/ja/articles/16364536029081"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1NJE1M+4WD6+61RI9",
-  "trackingPixelUrl": "https://www18.a8.net/0.gif?a8mat=4BIQID+1NJE1M+4WD6+61RI9",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1NJFL6+4WD6+61RI9",
+  "trackingPixelUrl": "https://www13.a8.net/0.gif?a8mat=4BIQID+1NJFL6+4WD6+61RI9",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "unitYen": 994,
-    "basis": "弁当1食994円×12（カート金額に応じた10〜20%引きは含めず）"
-  }
+    "basis": "弁当1食994円×12（カート金額に応じた10〜20%引きは含めず）＋送料（関東）1,089円",
+    "shippingYen": 1089
+  },
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+1NJFL6+4WD6+61RI9\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261214645100&wid=004&eno=01&mid=s00000022857001016000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIQID+1NJFL6+4WD6+61RI9\" alt=\"\">",
+  "bannerSize": "300x250"
 }

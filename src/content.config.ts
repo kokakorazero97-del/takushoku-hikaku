@@ -39,6 +39,9 @@ const services = defineCollection({
     cons: z.array(z.string()),
     affiliateUrl: z.string(),
     trackingPixelUrl: z.string().optional().default(""),
+    /** 任意: ASP が発行したバナー広告の HTML（改変せずにそのまま出す。計測ピクセルを含む）。affiliateUrl / trackingPixelUrl はこの中の値と同じにする */
+    bannerHtml: z.string().optional(),
+    bannerSize: z.string().optional(),
     badgeText: z.string().optional().default(""),
     /** 小さいほど上位に表示する */
     priority: z.number(),
