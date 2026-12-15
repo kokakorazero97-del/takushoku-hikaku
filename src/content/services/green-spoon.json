@@ -41,8 +41,10 @@
     "https://faq.green-spoon.jp/hc/ja/articles/14159856148631",
     "https://faq.green-spoon.jp/hc/ja/articles/14063103357847"
   ],
-  "affiliateUrl": "#",
-  "trackingPixelUrl": "",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIRAM+929MLM+4H72+6FWRL",
+  "trackingPixelUrl": "https://www16.a8.net/0.gif?a8mat=4BIRAM+929MLM+4H72+6FWRL",
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIRAM+929MLM+4H72+6FWRL\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www25.a8.net/svt/bgt?aid=261215662548&wid=004&eno=01&mid=s00000020891001082000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIRAM+929MLM+4H72+6FWRL\" alt=\"\">",
+  "bannerSize": "300x250",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "unitYen": 886,

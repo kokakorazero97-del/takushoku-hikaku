@@ -42,8 +42,10 @@
     "https://muscledeli.jp/shop/pages/faq",
     "https://muscledeli.jp/shop/pages/tradelaw"
   ],
-  "affiliateUrl": "#",
-  "trackingPixelUrl": "",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIRAM+941XEY+4CPY+62U35",
+  "trackingPixelUrl": "https://www16.a8.net/0.gif?a8mat=4BIRAM+941XEY+4CPY+62U35",
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIRAM+941XEY+4CPY+62U35\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261215662551&wid=004&eno=01&mid=s00000020311001021000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIRAM+941XEY+4CPY+62U35\" alt=\"\">",
+  "bannerSize": "300x250",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "unitYen": 1164,
