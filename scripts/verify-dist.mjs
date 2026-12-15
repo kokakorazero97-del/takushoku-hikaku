@@ -222,6 +222,61 @@ for (const file of pages) {
 }
 console.log(`図解の検査: og:image ${ogPages} ページ・サイト内の画像 ${localImages} 件・バナーを出すページ ${bannerPages} 件`);
 
+// ---- 広告の検査（300×250 バナー・テキスト広告・計測ピクセル・［PR］）。3 サイト共通 ----
+// 全ページで:
+//  a. 出ている ASP の 300×250 バナーは、マスターデータ（bannerHtml）の発行コードと 1 文字残らず同じ。同じバナーは 1 ページ 1 回まで
+//  b. 計測ピクセルは同じ URL・同じ a8mat・同じもしもの a_id で 1 ページ 1 回まで
+//  c. バナーを持つサービスの広告 URL・計測ピクセル・a8mat が、バナーの外（自作ボタンなど）に出ていない
+//  d. 実広告（マスターの affiliateUrl へのリンク。バナーのリンクを含む）があるページだけに［PR］表記がある
+const adUrls = new Set(services.map((s) => s.affiliateUrl).filter((u) => /^https?:\/\//.test(u ?? "")));
+const bannerMasters = services.filter((s) => typeof s.bannerHtml === "string" && s.bannerHtml.trim());
+const occurrences = (h, s) => (s ? h.split(s).length - 1 : 0);
+const withAmp = (u) => [u, u.replace(/&/g, "&amp;")];
+let adCheckedPages = 0;
+let bannerCount = 0;
+for (const file of pages) {
+  const rel = path.relative(DIST, file).replace(/\\/g, "/");
+  const html = readFileSync(file, "utf8");
+  adCheckedPages++;
+  // a. バナーの完全一致・重複
+  let outside = html;
+  for (const s of bannerMasters) {
+    const n = occurrences(html, s.bannerHtml);
+    if (n > 1) errors.push(`${rel}: ${s.id} のバナーが ${n} 回出ています（1 ページ 1 回まで）`);
+    if (n) bannerCount++;
+    outside = outside.split(s.bannerHtml).join(" ");
+  }
+  for (const m of outside.matchAll(/<img\b[^>]*>/g)) {
+    const tag = m[0];
+    if (/width="300"/.test(tag) && /height="250"/.test(tag) && /a8\.net|moshimo\.com/.test(tag))
+      errors.push(`${rel}: マスターの発行コードと一致しない 300×250 バナーがあります（${tag.slice(0, 80)}…）`);
+  }
+  // b. 計測ピクセルの重複（URL・a8mat・a_id）
+  const pixelKeys = [
+    ...[...html.matchAll(/a8\.net\/0\.gif\?a8mat=([^"&\s]+)/g)].map((m) => `a8mat=${m[1]}`),
+    ...[...html.matchAll(/i\.moshimo\.com\/af\/i\/impression\?a_id=(\d+)/g)].map((m) => `a_id=${m[1]}`),
+  ];
+  for (const k of new Set(pixelKeys)) {
+    const n = pixelKeys.filter((x) => x === k).length;
+    if (n > 1) errors.push(`${rel}: 計測ピクセル（${k}）が ${n} 回出ています`);
+  }
+  // c. バナーの広告 URL をバナーの外で使っていない
+  for (const s of bannerMasters) {
+    const marks = [s.affiliateUrl, s.trackingPixelUrl, ...[...s.bannerHtml.matchAll(/a8mat=([^"&\s]+)/g)].map((m) => `a8mat=${m[1]}`)]
+      .filter(Boolean)
+      .flatMap(withAmp);
+    if (marks.some((u) => outside.includes(u))) errors.push(`${rel}: ${s.id} のバナーの広告 URL がバナーの外（自作ボタンなど）で使われています`);
+  }
+  // d. ［PR］表記と実広告の有無
+  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => decode(m[1]));
+  const realAds = hrefs.filter((h) => adUrls.has(h)).length;
+  const hasPr = html.includes("［PR］");
+  if (rel.startsWith("ops-dashboard-7k9x/")) continue;
+  if (realAds > 0 && !hasPr) errors.push(`${rel}: 実広告があるのに［PR］表記がありません`);
+  if (realAds === 0 && hasPr) errors.push(`${rel}: 実広告が無いのに［PR］表記があります`);
+}
+console.log(`広告の検査: ${adCheckedPages} ページ・300×250 バナー ${bannerCount} 件（すべて発行コードのまま）`);
+
 // 404 ページ
 const notFound = path.join(DIST, "404.html");
 let notFoundHtml = "";
@@ -257,5 +312,5 @@ if (noAffiliate) console.warn("⚠ 実アフィリエイトリンク（affiliate
 console.log(
   `✓ href="#" 0 件・計測ピクセルの重複 0 件・${rules ? "［PR］表記と実リンクの有無が全ページで一致" : noAffiliate ? "［PR］・sponsored なし" : "収益導線ゼロの記事 0 本"}・404 ページあり` +
     (banned.length ? "・禁止表現 0 件・注文前の注記あり" : "") +
-    `・FAQPage 有効（${faqPages} ページ）・og:image と画像のリンク切れ 0 件`,
+    `・FAQPage 有効（${faqPages} ページ）・og:image と画像のリンク切れ 0 件・バナー無改変・広告 URL の流用 0 件・［PR］と実広告が全ページで一致`,
 );

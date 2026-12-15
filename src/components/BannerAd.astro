@@ -1,0 +1,39 @@
+---
+/**
+ * 300×250 バナー広告のカード（3 サイト共通）。ASP が発行した HTML（bannerHtml。リンク・画像・1×1 計測ピクセル、
+ * もしもなら referrerpolicy / attributionsrc も）を 1 文字も変えずに set:html でそのまま出す。
+ * 上に「［PR］〇〇の広告（公式サイトへ移動します）」、下に控えめな公式サイトの通常リンク（広告ではない）。
+ * 狭い画面（290〜375px）では CSS で幅に合わせて縮める（HTML の width/height 属性は変えない）。
+ * 出すかどうか（1 ページ 1 サービス 1 回）は CtaButton が決める。このカードを直接使わないこと。
+ */
+interface Props {
+  name: string;
+  bannerHtml: string;
+  officialUrl?: string;
+}
+const { name, bannerHtml, officialUrl } = Astro.props;
+---
+
+<div class="mx-auto flex w-full max-w-[332px] flex-col items-center rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+  <p class="mb-1 self-start text-[11px] leading-snug text-slate-500">［PR］{name}の広告（公式サイトへ移動します）</p>
+  <div class="ad-banner relative flex w-full justify-center overflow-hidden leading-none" set:html={bannerHtml} />
+  {
+    officialUrl && (
+      <a
+        href={officialUrl}
+        target="_blank"
+        rel="nofollow noopener"
+        class="mt-2 inline-flex items-center gap-1 text-[11px] text-slate-500 underline-offset-2 hover:underline sm:text-xs"
+      >
+        {name}の公式サイト（通常リンク）<span aria-hidden="true">↗</span>
+      </a>
+    )
+  }
+</div>
+
+<style is:global>
+  /* ASP のバナー（HTML は改変しない）。狭い画面では幅に合わせて縮める。計測ピクセル（1x1）は高さを取らない */
+  .ad-banner a { display: inline-block; max-width: 100%; }
+  .ad-banner a img { display: block; max-width: 100%; height: auto; }
+  .ad-banner > img[width="1"] { position: absolute; width: 1px; height: 1px; }
+</style>
