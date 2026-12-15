@@ -7,14 +7,16 @@
  * 出すかどうか（1 ページ 1 サービス 1 回）は CtaButton が決める。このカードを直接使わないこと。
  */
 interface Props {
+  /** ページ内リンク（2 回目以降のボタン）の飛び先 */
+  id?: string;
   name: string;
   bannerHtml: string;
   officialUrl?: string;
 }
-const { name, bannerHtml, officialUrl } = Astro.props;
+const { id, name, bannerHtml, officialUrl } = Astro.props;
 ---
 
-<div class="mx-auto flex w-full max-w-[332px] flex-col items-center rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+<div id={id} class="mx-auto flex w-full max-w-[332px] scroll-mt-4 flex-col items-center rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
   <p class="mb-1 self-start text-[11px] leading-snug text-slate-500">［PR］{name}の広告（公式サイトへ移動します）</p>
   <div class="ad-banner relative flex w-full justify-center overflow-hidden leading-none" set:html={bannerHtml} />
   {

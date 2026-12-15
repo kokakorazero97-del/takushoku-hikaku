@@ -109,7 +109,8 @@ const articles = [];
 for (const file of pages) {
   const rel = path.relative(DIST, file).replace(/\\/g, "/");
   const html = readFileSync(file, "utf8");
-  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => decode(m[1]));
+  // プロトコル省略のリンク（//af.moshimo.com/…。もしものバナーの発行コード）は https として数える
+  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => decode(m[1])).map((h) => (h.startsWith("//") ? `https:${h}` : h));
   if (hrefs.includes("#")) errors.push(`${rel}: href="#" が ${hrefs.filter((h) => h === "#").length} 件`);
 
   const srcs = [...html.matchAll(/src="([^"]*)"/g)].map((m) => decode(m[1]));
@@ -208,7 +209,8 @@ for (const file of pages) {
       }
     }
   } else if (og && (rel === "404.html" || rel.startsWith("ops-dashboard-7k9x/"))) errors.push(`${rel}: og:image を出さないこと`);
-  for (const m of html.matchAll(/<img\b[^>]*?\ssrc="(\/[^"]*)"/g)) {
+  // サイト内の画像だけ（//image.moshimo.com/… のようなプロトコル省略の外部 URL は除く）
+  for (const m of html.matchAll(/<img\b[^>]*?\ssrc="(\/(?!\/)[^"]*)"/g)) {
     localImages++;
     const p = path.join(DIST, decodeURIComponent(decode(m[1]).split(/[?#]/)[0]));
     if (!existsSync(p) || statSync(p).size === 0) errors.push(`${rel}: 画像のリンク切れ（${m[1]}）`);
@@ -231,7 +233,10 @@ console.log(`図解の検査: og:image ${ogPages} ページ・サイト内の画
 const adUrls = new Set(services.map((s) => s.affiliateUrl).filter((u) => /^https?:\/\//.test(u ?? "")));
 const bannerMasters = services.filter((s) => typeof s.bannerHtml === "string" && s.bannerHtml.trim());
 const occurrences = (h, s) => (s ? h.split(s).length - 1 : 0);
+// プロトコル省略（//af.moshimo.com/…。もしもの発行コード）も同じ URL として扱う
 const withAmp = (u) => [u, u.replace(/&/g, "&amp;")];
+const noScheme = (u) => u.replace(/^https?:/, "");
+const fullHref = (h) => (h.startsWith("//") ? `https:${h}` : h);
 let adCheckedPages = 0;
 let bannerCount = 0;
 for (const file of pages) {
@@ -264,14 +269,16 @@ for (const file of pages) {
   for (const s of bannerMasters) {
     const marks = [s.affiliateUrl, s.trackingPixelUrl, ...[...s.bannerHtml.matchAll(/a8mat=([^"&\s]+)/g)].map((m) => `a8mat=${m[1]}`)]
       .filter(Boolean)
+      .map(noScheme)
       .flatMap(withAmp);
     if (marks.some((u) => outside.includes(u))) errors.push(`${rel}: ${s.id} のバナーの広告 URL がバナーの外（自作ボタンなど）で使われています`);
   }
   // d. ［PR］表記と実広告の有無
-  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => decode(m[1]));
+  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => fullHref(decode(m[1])));
   const realAds = hrefs.filter((h) => adUrls.has(h)).length;
   const hasPr = html.includes("［PR］");
-  if (rel.startsWith("ops-dashboard-7k9x/")) continue;
+  // 運用画面と、［PR］表記の説明文があるだけのプライバシーポリシーは対象外
+  if (rel.startsWith("ops-dashboard-7k9x/") || rel.startsWith("privacy/")) continue;
   if (realAds > 0 && !hasPr) errors.push(`${rel}: 実広告があるのに［PR］表記がありません`);
   if (realAds === 0 && hasPr) errors.push(`${rel}: 実広告が無いのに［PR］表記があります`);
 }

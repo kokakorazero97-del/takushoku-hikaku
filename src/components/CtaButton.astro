@@ -84,7 +84,7 @@ const moshimoAttrs: Record<string, string> = moshimo
 
 {
   banner ? (
-    <BannerAd name={service.name} bannerHtml={banner} officialUrl={service.officialUrl} />
+    <BannerAd id={`ad-${service.id}`} name={service.name} bannerHtml={banner} officialUrl={service.officialUrl} />
   ) : target ? (
     <span class="relative inline-flex flex-col items-center">
       {note && (
