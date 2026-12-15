@@ -74,6 +74,11 @@ const renderedPixels = (Astro.locals.renderedTrackingPixels ??= new Set<string>(
 const pixelUrl =
   target?.trackingPixelUrl && !renderedPixels.has(target.trackingPixelUrl) ? target.trackingPixelUrl : "";
 if (pixelUrl) renderedPixels.add(pixelUrl);
+// もしもアフィリエイトのリンクは、広告コードどおり参照元を送り（referrerpolicy）、attributionsrc を付ける（成果の計測用）
+const moshimo = Boolean(target && /^https:\/\/af\.moshimo\.com\//.test(target.affiliateUrl));
+const moshimoAttrs: Record<string, string> = moshimo
+  ? { referrerpolicy: "no-referrer-when-downgrade", attributionsrc: "" }
+  : {};
 ---
 
 {
@@ -103,6 +108,7 @@ if (pixelUrl) renderedPixels.add(pixelUrl);
         href={target.affiliateUrl}
         target="_blank"
         rel="nofollow sponsored noopener"
+        {...moshimoAttrs}
         class={`inline-flex items-center justify-center gap-2 rounded-full font-bold text-white transition ${
           isAffiliate
             ? `bg-cta-500 shadow-lg shadow-orange-200 ring-2 ring-orange-200 hover:-translate-y-0.5 hover:bg-cta-600 ${primarySizeClass}`
