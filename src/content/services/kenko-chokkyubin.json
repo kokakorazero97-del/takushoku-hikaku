@@ -43,5 +43,10 @@
   ],
   "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+23M3DM+5E7E+60WN5",
   "trackingPixelUrl": "https://www16.a8.net/0.gif?a8mat=4BIQID+23M3DM+5E7E+60WN5",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 598,
+    "shippingYen": 0,
+    "basis": "10食5,980円の1食598円×12（沖縄を除き送料無料）"
+  }
 }

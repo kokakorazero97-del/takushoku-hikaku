@@ -1,0 +1,38 @@
+---
+/**
+ * タイプ別の診断カード（最大 3 枚）。記事に出てくるサービスから、マスターデータの客観スペックだけで選ぶ。
+ * 選び方は src/lib/article-parts.ts の quickPicks。リンクはページ内の #service-<id> だけ（広告リンク・計測ピクセルは置かない）。
+ */
+import { quickPicks } from "../lib/article-parts";
+import type { Service } from "../lib/data";
+
+interface Props {
+  services: Service[];
+}
+const picks = quickPicks(Astro.props.services);
+---
+
+{
+  picks.length >= 2 && (
+    <section aria-labelledby="quick-pick">
+      <h2 id="quick-pick" class="mb-3 text-lg font-bold text-slate-900">重視するポイント別の候補</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        {picks.map((p) => (
+          <div class="flex flex-col rounded-xl border border-brand-100 bg-brand-50 p-4">
+            <p class="text-xs font-bold text-brand-700">{p.heading}</p>
+            <p class="mt-1 text-base font-bold text-slate-900">{p.service.name}</p>
+            <ul class="mt-2 flex-1 space-y-1 text-xs leading-relaxed text-slate-700">
+              {p.facts.map((f) => (
+                <li>・{f}</li>
+              ))}
+            </ul>
+            <a href={`#service-${p.service.id}`} class="mt-3 text-sm font-semibold text-brand-700 hover:underline">
+              {p.service.name}の詳細へ ↓
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="mt-2 text-[11px] text-slate-500">※ この記事で紹介しているサービスの中から、掲載している料金・条件だけで機械的に選んでいます。</p>
+    </section>
+  )
+}

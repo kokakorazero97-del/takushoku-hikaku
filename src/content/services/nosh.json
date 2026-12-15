@@ -44,5 +44,11 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 612,
+    "shippingYen": 1166,
+    "menuCount": 100,
+    "basis": "12食プランの1食612円×12＋送料（関東）1,166円"
+  }
 }

@@ -44,5 +44,11 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 1164,
+    "shippingYen": 1420,
+    "menuCount": 50,
+    "basis": "定期の1食1,035〜1,164円の上限×12＋送料（10・15食）1,420円"
+  }
 }

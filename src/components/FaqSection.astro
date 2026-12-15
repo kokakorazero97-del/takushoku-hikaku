@@ -1,0 +1,42 @@
+---
+/**
+ * よくある質問（開閉式）と、同じ内容の構造化データ（FAQPage）。
+ * 記事に FAQ が 2 件未満なら、記事の種類と登場サービスのマスターデータから組み立てる（article-parts.ts の fallbackFaqs）。
+ */
+import { fallbackFaqs, type ArticleKind } from "../lib/article-parts";
+import type { Service } from "../lib/data";
+import { faqLd, toJsonLd } from "../lib/jsonld";
+
+interface Props {
+  faqs?: { question: string; answer: string }[];
+  services: Service[];
+  kind: ArticleKind;
+}
+const { services, kind } = Astro.props;
+const own = (Astro.props.faqs ?? []).filter((f) => f.question.trim() && f.answer.trim());
+const faqs = own.length >= 2 ? own : fallbackFaqs(kind, services);
+---
+
+{
+  faqs.length > 0 && (
+    <section aria-labelledby="faq">
+      <h2 id="faq" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">よくある質問</h2>
+      <div class="space-y-2">
+        {faqs.map((f) => (
+          <details class="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <summary class="flex cursor-pointer list-none items-start gap-2 font-bold text-slate-900">
+              <span class="text-brand-700">Q.</span>
+              <span class="flex-1">{f.question}</span>
+              <span class="text-slate-400 transition group-open:rotate-180" aria-hidden="true">⌄</span>
+            </summary>
+            <p class="mt-3 flex gap-2 text-sm leading-relaxed text-slate-700">
+              <span class="font-bold text-cta-600">A.</span>
+              <span>{f.answer}</span>
+            </p>
+          </details>
+        ))}
+      </div>
+      <script type="application/ld+json" set:html={toJsonLd(faqLd(faqs))} />
+    </section>
+  )
+}

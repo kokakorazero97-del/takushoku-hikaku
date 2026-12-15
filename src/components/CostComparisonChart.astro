@@ -1,0 +1,53 @@
+---
+/**
+ * 料金比較グラフ（横棒）。ビルド時に計算し、クライアント JS は使わない。
+ * 計算式・対象外の判定はサイトごとの src/lib/article-parts.ts（estimateCost / COST_CHART）。
+ * リンク・ボタン・計測ピクセルは置かない（CTA は既存の CtaButton だけが出す）。
+ */
+import { COST_CHART, costTargets, estimateCost, formatYen } from "../lib/article-parts";
+import type { Service } from "../lib/data";
+
+interface Props {
+  services: Service[];
+}
+const targets = costTargets(Astro.props.services);
+const rows = targets
+  .map((s) => estimateCost(s))
+  .filter((x) => x !== undefined)
+  .sort((a, b) => a.amount - b.amount);
+const others = targets.filter((s) => !estimateCost(s));
+const max = Math.max(...rows.map((r) => r.amount), 1);
+---
+
+{
+  targets.length >= 2 && rows.length >= 1 && (
+    <figure class="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <figcaption class="mb-1 font-bold text-slate-900">{COST_CHART.title}</figcaption>
+      <p class="mb-4 text-xs leading-relaxed text-slate-500">{COST_CHART.formula}</p>
+      <ol class="space-y-3">
+        {rows.map((r) => (
+          <li>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+              <span class="font-semibold text-slate-900">{r.service.name}</span>
+              <span class="font-bold tabular-nums text-brand-700">
+                {formatYen(r.amount)}
+                {r.partial && <span class="ml-1 text-xs font-normal text-slate-500">＋{r.partial}</span>}
+              </span>
+            </div>
+            <div class="mt-1 h-3 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+              <div class="h-full rounded-full bg-brand-600" style={`width:${Math.max((r.amount / max) * 100, 1).toFixed(1)}%`} />
+            </div>
+            <p class="mt-1 text-[11px] leading-snug text-slate-500">{r.basis}</p>
+          </li>
+        ))}
+      </ol>
+      {others.length > 0 && (
+        <div class="mt-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+          <p class="font-semibold text-slate-700">{others.map((s) => s.name).join("・")}</p>
+          <p class="mt-1">料金目安：要見積もり・条件により変動（公式サイト・相談窓口で確認）</p>
+        </div>
+      )}
+      <p class="mt-3 text-[11px] leading-relaxed text-slate-500">{COST_CHART.footnote}</p>
+    </figure>
+  )
+}

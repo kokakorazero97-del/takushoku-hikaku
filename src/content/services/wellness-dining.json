@@ -44,5 +44,11 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 790,
+    "shippingYen": 440,
+    "menuCount": 100,
+    "basis": "7食5,529円（栄養バランス）の1食あたり約790円×12＋定期の送料（7食）440円"
+  }
 }

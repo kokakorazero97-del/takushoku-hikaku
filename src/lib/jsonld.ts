@@ -1,5 +1,5 @@
 /** 構造化データ（「<」をエスケープして script の外に出ないようにする） */
-export const toJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\u003c");
+export const toJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 export function faqLd(faqs: { question: string; answer: string }[]) {
   return {

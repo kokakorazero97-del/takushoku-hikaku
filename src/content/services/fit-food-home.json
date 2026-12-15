@@ -42,5 +42,10 @@
   ],
   "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+22F862+57YO+BXYE9",
   "trackingPixelUrl": "https://www15.a8.net/0.gif?a8mat=4BIQID+22F862+57YO+BXYE9",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 1188,
+    "shippingYen": 0,
+    "basis": "1品1,188円×12品（定期購入は送料無料。定期の5%引きは含めず）"
+  }
 }

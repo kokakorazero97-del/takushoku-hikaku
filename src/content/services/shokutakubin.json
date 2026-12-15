@@ -44,5 +44,10 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 690,
+    "shippingYen": 940,
+    "basis": "おまかせコース7食4,830円の1食約690円×12＋らくらく定期便の送料940円"
+  }
 }

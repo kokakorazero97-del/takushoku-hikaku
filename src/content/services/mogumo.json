@@ -45,5 +45,10 @@
   ],
   "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1I6HLM+5CLW+5YZ75",
   "trackingPixelUrl": "https://www19.a8.net/0.gif?a8mat=4BIQID+1I6HLM+5CLW+5YZ75",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 605,
+    "shippingYen": 1100,
+    "basis": "定期12食7,260円（1食約605円）＋送料（関東）1,100円"
+  }
 }

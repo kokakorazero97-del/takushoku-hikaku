@@ -164,7 +164,7 @@ ${recommendRule(services, "3〜4")}
 - title はキーワードを自然に含め 32〜45 文字程度。metaDescription は 90〜120 文字。タイトルや説明に「おすすめN選」と書くときは、N を recommendedServiceIds の件数と必ず一致させる（数が合わない記事は不採用）。
 - introText は 200〜300 文字。読者の悩みに共感し、記事で分かることを示す。
 - customComparisonPoints は「${item.industry}が${item.condition}の観点で宅食サービスを選ぶポイント」を 3〜4 件（title は 30 文字以内、description は 100〜160 文字）。
-- faqs は検索ユーザーが実際に疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
+- faqs は検索ユーザーが実際に疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
 - conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。`;
 }
 
@@ -226,7 +226,7 @@ ${bothConsult ? "- 2社とも宅食サービス本体ではなく、導入先を
 - verdicts は2社それぞれ1件ずつ、計2件（serviceId は "${a.id}" と "${b.id}"）。focus は「〇〇を重視する」「〇〇したい」のような短い言い方（30 文字以内。後ろに「なら」が付いて表示される）、reason は 2〜3 文。
 - differences は項目別の違いを 3〜5 件（title は 20 文字以内、description は 100〜180 文字）。上の情報で比べられる項目（1食あたりの価格の考え方・セットの食数・送料・メニューの選び方・栄養の基準・定期便のスキップや解約のルール・温め方など）だけを使う。
 - suitableFor は2社それぞれ1件ずつ（serviceId は "${a.id}" と "${b.id}"）。points は向いている人の特徴を 2〜4 個（各 40 文字以内）。
-- faqs は2社を比べる人が疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
+- faqs は2社を比べる人が疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
 - conclusionText は 150〜250 文字。「〇〇重視なら${a.name}、△△重視なら${b.name}」とまとめ、${bothConsult ? "迷ったら条件を伝えて相談してみるのがおすすめ" : closingRule(services)}、という流れで締める。`;
 }
 
@@ -265,7 +265,7 @@ ${item.healthTopic ? "- 栄養の基準（糖質・塩分・たんぱく質・�
 - pitfalls はよくある失敗と注意点を 3〜4 件（title は 30 文字以内、description は 80〜160 文字）。
 ${recommendRule(services, "2〜3")} 相性の理由が上の情報で説明できないサービスは入れない。
 - serviceReasons は recommendedServiceIds のすべての id について、このテーマとの相性を上の情報の範囲で 2〜3 文で書く。
-- faqs は読者が実際に疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
+- faqs は読者が実際に疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
 - conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。`;
 }
 

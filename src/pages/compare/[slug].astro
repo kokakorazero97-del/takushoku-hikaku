@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CostComparisonChart from "../../components/CostComparisonChart.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import QuickPickCards from "../../components/QuickPickCards.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import FoodNotice from "../../components/FoodNotice.astro";
@@ -42,15 +45,6 @@ const related = (await getComparisons())
 
 // Google 検索向けの構造化データ（「<」をエスケープして script の外に出ないようにする）
 const toJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: c.faqs.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: { "@type": "Answer", text: f.answer },
-  })),
-};
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -64,7 +58,6 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
 
 <BaseLayout title={c.title} description={c.metaDescription} ogType="article">
   <Fragment slot="head">
-    {c.faqs.length > 0 && <script type="application/ld+json" set:html={toJsonLd(faqLd)} />}
     <script type="application/ld+json" set:html={toJsonLd(breadcrumbLd)} />
   </Fragment>
 
@@ -85,6 +78,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       </p>
       <p class="mt-4 leading-relaxed text-slate-700">{c.introText}</p>
     </header>
+
+    <QuickPickCards services={services} />
 
     <FoodNotice />
 
@@ -112,7 +107,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
       <SpecTable services={services} highlightFirst={false} />
-      <p class="mt-2 text-xs text-slate-500">※ 料金は税込の目安です。周辺機器・決済端末などの費用は別途かかる場合があります。</p>
+      <p class="mt-2 text-xs text-slate-500">※ 料金は各社の公式サイトの表記に基づく目安です。送料・初回割引・定期の条件は各社で異なります。</p>
+      <CostComparisonChart services={services} />
       <p class="mt-1 text-xs text-slate-500">※ 掲載順は、公式サイトへの広告リンク（PR）の有無も含めて当サイトが決めています。順番はサービスの優劣を示すものではなく、料金・機能は各社の公式情報にもとづいて同じ基準で掲載しています。</p>
     </section>
 
@@ -123,7 +119,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       <div class="space-y-4">
         {
           services.map((s, i) => (
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div id={`service-${s.id}`} class="scroll-mt-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div class="flex flex-wrap items-baseline gap-2">
                 <h3 class="text-lg font-bold text-slate-900">{s.name}</h3>
                 {s.badgeText && (
@@ -156,28 +152,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
 
     <RelatedServices services={relatedServices} />
 
-    {
-      c.faqs.length > 0 && (
-        <section>
-          <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">よくある質問</h2>
-          <div class="space-y-2">
-            {c.faqs.map((f) => (
-              <details class="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <summary class="flex cursor-pointer list-none items-start gap-2 font-bold text-slate-900">
-                  <span class="text-brand-700">Q.</span>
-                  <span class="flex-1">{f.question}</span>
-                  <span class="text-slate-400 transition group-open:rotate-180" aria-hidden="true">⌄</span>
-                </summary>
-                <p class="mt-3 flex gap-2 text-sm leading-relaxed text-slate-700">
-                  <span class="font-bold text-cta-600">A.</span>
-                  <span>{f.answer}</span>
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )
-    }
+    <FaqSection faqs={c.faqs} services={services} kind="comparison" />
 
     <section class="rounded-xl bg-white p-5 shadow-sm">
       <h2 class="mb-3 text-xl font-bold text-slate-900">まとめ</h2>

@@ -41,5 +41,10 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 886,
+    "shippingYen": 1089,
+    "basis": "M BOX（12食）2回目以降の1食あたり最大886円×12＋定期の送料1,089円"
+  }
 }

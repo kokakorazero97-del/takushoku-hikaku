@@ -44,5 +44,10 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 546,
+    "shippingYen": 990,
+    "basis": "三菜おまかせ定期の1食465〜546円の上限×12＋送料990円"
+  }
 }

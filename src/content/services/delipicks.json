@@ -43,5 +43,9 @@
   ],
   "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1NJE1M+4WD6+61RI9",
   "trackingPixelUrl": "https://www18.a8.net/0.gif?a8mat=4BIQID+1NJE1M+4WD6+61RI9",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 994,
+    "basis": "弁当1食994円×12（カート金額に応じた10〜20%引きは含めず）"
+  }
 }

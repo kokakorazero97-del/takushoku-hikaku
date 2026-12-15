@@ -46,5 +46,11 @@
   ],
   "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1IRX7E+4ICQ+5ZMCH",
   "trackingPixelUrl": "https://www14.a8.net/0.gif?a8mat=4BIQID+1IRX7E+4ICQ+5ZMCH",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 693,
+    "shippingYen": 0,
+    "menuCount": 150,
+    "basis": "14食9,698円の1食約693円×12（定期便は送料無料）"
+  }
 }

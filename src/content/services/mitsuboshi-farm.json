@@ -44,5 +44,10 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 818,
+    "shippingYen": 990,
+    "basis": "14食セット（定期 11,458円）の1食あたり約818円×12＋送料990円"
+  }
 }

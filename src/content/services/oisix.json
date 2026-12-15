@@ -41,5 +41,8 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "basis": "Kit Oisixは人前単位の販売のため1食単価で比べられない"
+  }
 }

@@ -47,6 +47,15 @@ const services = defineCollection({
     priceCheckedAt: z.string().optional(),
     /** 公式サイトの URL（アフィリエイトリンクが無いあいだ、ボタンはここを案内する。PR 表記・計測なし） */
     officialUrl: z.url(),
+    /** 任意: 料金比較グラフ・診断カード用の数値（円・税込）。unitYen が無いサービスは「要見積もり・条件により変動」の注釈枠に出す */
+    costInputs: z
+      .object({
+        unitYen: z.number().optional(),
+        shippingYen: z.number().optional(),
+        menuCount: z.number().optional(),
+        basis: z.string(),
+      })
+      .optional(),
     /** 事実を確認した公式ページ */
     sourceUrls: z.array(z.url()).default([]),
     /** 任意: アフィリエイトリンクが無いサービスのボタンで代わりに案内する一括比較・相談サービスの id */
@@ -87,7 +96,7 @@ const comparisons = defineCollection({
       .array(z.object({ serviceId: z.string(), reason: z.string() }))
       .optional()
       .default([]),
-    faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
+    faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     conclusionText: z.string(),
     /** 任意: 生成元キーワード（自動生成記事） */
     keyword: z.string().optional(),
@@ -118,7 +127,7 @@ const versus = defineCollection({
     differences: z.array(textItem),
     /** それぞれに向いている人 */
     suitableFor: z.array(z.object({ serviceId: z.string(), points: z.array(z.string()) })),
-    faqs: z.array(faqItem),
+    faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
   }),
@@ -152,7 +161,7 @@ const guides = defineCollection({
       .array(z.object({ serviceId: z.string(), reason: z.string() }))
       .optional()
       .default([]),
-    faqs: z.array(faqItem),
+    faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
   }),

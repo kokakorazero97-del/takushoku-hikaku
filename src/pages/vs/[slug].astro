@@ -5,11 +5,13 @@
  * ボタンは CtaButton の共通ルール（仮枠のサービスは一括比較・相談サービスへ誘導、計測ピクセルは 1 ページ 1 回）。
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CostComparisonChart from "../../components/CostComparisonChart.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import QuickPickCards from "../../components/QuickPickCards.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import FoodNotice from "../../components/FoodNotice.astro";
-import FaqList from "../../components/FaqList.astro";
 import SpecTable from "../../components/SpecTable.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
 import { relatedForVersus } from "../../lib/monetization";
@@ -28,7 +30,7 @@ import {
   type Versus,
   pageHasAffiliate,
 } from "../../lib/data";
-import { breadcrumbLd, faqLd, toJsonLd } from "../../lib/jsonld";
+import { breadcrumbLd, toJsonLd } from "../../lib/jsonld";
 
 export async function getStaticPaths() {
   const list = await getVersus();
@@ -70,7 +72,6 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
 
 <BaseLayout title={v.title} description={v.metaDescription} ogType="article">
   <Fragment slot="head">
-    {v.faqs.length > 0 && <script type="application/ld+json" set:html={toJsonLd(faqLd(v.faqs))} />}
     <script
       type="application/ld+json"
       set:html={toJsonLd(
@@ -100,6 +101,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       <p class="mt-4 leading-relaxed text-slate-700">{v.introText}</p>
     </header>
 
+    <QuickPickCards services={services} />
+
     <FoodNotice />
 
     <section aria-labelledby="vs-verdict">
@@ -120,7 +123,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
       <SpecTable services={services} highlightFirst={false} />
-      <p class="mt-2 text-xs text-slate-500">※ 料金は税込の目安です。周辺機器・決済端末などの費用は別途かかる場合があります。</p>
+      <p class="mt-2 text-xs text-slate-500">※ 料金は各社の公式サイトの表記に基づく目安です。送料・初回割引・定期の条件は各社で異なります。</p>
+      <CostComparisonChart services={services} />
     </section>
 
     <section>
@@ -147,7 +151,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
           services.map((s) => {
             const points = suitable.find((x) => x.serviceId === s.id)?.points ?? s.pros;
             return (
-              <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div id={`service-${s.id}`} class="flex scroll-mt-4 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <h3 class="text-lg font-bold text-slate-900">{s.name}が向いている人</h3>
                 <ul class="mt-3 flex-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
                   {points.map((p) => <li>{p}</li>)}
@@ -171,7 +175,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     {consult && <ConsultBanner service={consult} heading="2社で決めきれないときは、ほかの宅食サービスもまとめて無料で比較" />}
     <RelatedServices services={relatedServices} />
 
-    <FaqList faqs={v.faqs} />
+    <FaqSection faqs={v.faqs} services={services} kind="versus" />
 
     <section class="rounded-xl bg-white p-5 shadow-sm">
       <h2 class="mb-3 text-xl font-bold text-slate-900">まとめ</h2>

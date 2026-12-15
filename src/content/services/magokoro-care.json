@@ -44,5 +44,11 @@
   ],
   "affiliateUrl": "#",
   "trackingPixelUrl": "",
-  "priceCheckedAt": "2026-12-15"
+  "priceCheckedAt": "2026-12-15",
+  "costInputs": {
+    "unitYen": 426,
+    "shippingYen": 980,
+    "menuCount": 40,
+    "basis": "まごころお得便の1食約394〜426円の上限×12＋送料980円"
+  }
 }
