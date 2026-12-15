@@ -26,6 +26,7 @@ import {
   rankByServices,
   resolveServices,
   type Versus,
+  siteHasAffiliate,
 } from "../../lib/data";
 import { breadcrumbLd, faqLd, toJsonLd } from "../../lib/jsonld";
 
@@ -64,6 +65,7 @@ const relatedGuides = (await getGuides())
   .map((g) => ({ href: ARTICLE_TYPES.guide.path(g.slug), title: g.title, label: g.topic }));
 
 const site = (p: string) => new URL(p, Astro.site).toString();
+const showPr = await siteHasAffiliate();
 ---
 
 <BaseLayout title={v.title} description={v.metaDescription} ogType="article">
@@ -93,7 +95,7 @@ const site = (p: string) => new URL(p, Astro.site).toString();
       <h1 class="text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">{v.title}</h1>
       <p class="mt-2 text-xs text-slate-500">
         <time datetime={v.updatedAt}>更新日 {formatDate(v.updatedAt)}</time>
-        <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>
+        {showPr && <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>}
       </p>
       <p class="mt-4 leading-relaxed text-slate-700">{v.introText}</p>
     </header>

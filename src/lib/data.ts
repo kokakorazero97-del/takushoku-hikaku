@@ -75,6 +75,11 @@ export function hasAffiliateLink(s: Service): boolean {
  * アフィリエイトリンクが無いサービスのボタンで代わりに案内する一括比較・相談サービス。
  * サービスの fallbackServiceId → CONSULT_SERVICE_ID の順に、実リンクのあるものを返す（無ければ undefined）
  */
+/** 実アフィリエイトリンクを持つサービスが 1 社でもあるか（無い間は［PR］表記・広告の注記を出さない） */
+export async function siteHasAffiliate(): Promise<boolean> {
+  return (await getServices()).some(hasAffiliateLink);
+}
+
 export function consultFallbackFor(s: Service, map: Map<string, Service>): Service | undefined {
   if (hasAffiliateLink(s)) return undefined;
   for (const id of [s.fallbackServiceId, CONSULT_SERVICE_ID]) {

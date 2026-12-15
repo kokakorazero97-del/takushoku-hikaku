@@ -15,6 +15,7 @@ import {
   getServiceMap,
   resolveServices,
   type Comparison,
+  siteHasAffiliate,
 } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -58,6 +59,7 @@ const breadcrumbLd = {
     { "@type": "ListItem", position: 2, name: c.title, item: new URL(Astro.url.pathname, Astro.site).toString() },
   ],
 };
+const showPr = await siteHasAffiliate();
 ---
 
 <BaseLayout title={c.title} description={c.metaDescription} ogType="article">
@@ -79,7 +81,7 @@ const breadcrumbLd = {
       <h1 class="text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">{c.title}</h1>
       <p class="mt-2 text-xs text-slate-500">
         <time datetime={c.updatedAt}>更新日 {formatDate(c.updatedAt)}</time>
-        <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>
+        {showPr && <span class="ml-2">［PR］本記事にはアフィリエイト広告が含まれます</span>}
       </p>
       <p class="mt-4 leading-relaxed text-slate-700">{c.introText}</p>
     </header>

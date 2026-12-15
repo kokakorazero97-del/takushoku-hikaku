@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
-import { SITE_NAME, SITE_SHORT_NAME } from "../lib/data";
+import { SITE_NAME, SITE_SHORT_NAME, siteHasAffiliate } from "../lib/data";
+const showPrBanner = await siteHasAffiliate();
 
 interface Props {
   title: string;
@@ -40,9 +41,11 @@ const year = new Date().getFullYear();
     <slot name="head" />
   </head>
   <body class="bg-slate-50 font-sans text-slate-800 antialiased">
-    <div class="bg-slate-100 py-1 text-center text-[11px] text-slate-500">
-      本サイトはアフィリエイト広告（PR）を利用しています
-    </div>
+    {showPrBanner && (
+      <div class="bg-slate-100 py-1 text-center text-[11px] text-slate-500">
+        本サイトはアフィリエイト広告（PR）を利用しています
+      </div>
+    )}
     <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" class="flex items-center gap-2 font-bold text-brand-700">
