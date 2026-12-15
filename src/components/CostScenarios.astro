@@ -2,7 +2,8 @@
 /**
  * 記事の 3 段目「利用規模・シーン別の料金シミュレーション」。マスターデータの costInputs から
  * サイト別の計算式（article-parts.ts の SCENARIOS / scenarioCost）で客観的に計算する（AI に数字は書かせない）。
- * 計算できないサービスは「公式サイトで要確認」。3 サイト共通の部品。
+ * 規模・シーンごとの横棒グラフ（ビルド時に計算・クライアント JS なし）＋数値の表（折りたたみ）。
+ * 計算できないサービスは「公式サイトで要確認」。リンク・計測ピクセルは置かない。3 サイト共通の部品。
  */
 import { SCENARIOS, SCENARIO_TEXT, formatYen, scenarioCost } from "../lib/article-parts";
 import type { Service } from "../lib/data";
@@ -13,8 +14,22 @@ interface Props {
   note?: string;
 }
 const { services, note } = Astro.props;
+// サービスごとの色（どのグラフでも同じサービスは同じ色）
+const PALETTE = ["#1d4ed8", "#f97316", "#059669", "#7c3aed", "#d97706", "#0891b2", "#db2777", "#475569"];
+const color = new Map(services.map((s, i) => [s.id, PALETTE[i % PALETTE.length]]));
 const rows = services.map((s) => ({ s, cells: SCENARIOS.map((sc) => scenarioCost(s, sc.id)) }));
 const show = rows.some((r) => r.cells.some((c) => c !== undefined));
+const panels = SCENARIOS.map((sc, i) => {
+  const bars = rows
+    .map(({ s, cells }) => ({ s, c: cells[i] }))
+    .filter((x): x is { s: Service; c: NonNullable<typeof x.c> } => x.c !== undefined)
+    .sort((a, b) => a.c.amount - b.c.amount);
+  const max = Math.max(...bars.map((b) => b.c.amount), 1);
+  const unknown = rows.filter((r) => r.cells[i] === undefined).map((r) => r.s.name);
+  return { sc, bars, max, unknown };
+});
+// 計算できた金額がすべて 0 円（無料プランだけ）のときは、棒グラフに意味が無いので注記だけにする
+const allZero = panels.every((p) => p.bars.every((b) => b.c.amount === 0 && !b.c.partial));
 ---
 
 {
@@ -22,44 +37,91 @@ const show = rows.some((r) => r.cells.some((c) => c !== undefined));
     <section aria-labelledby="cost-scenarios">
       <h2 id="cost-scenarios" class="mb-2 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{SCENARIO_TEXT.title}</h2>
       {note && <p class="mb-2 text-sm leading-relaxed text-slate-700">{note}</p>}
-      <p class="mb-3 text-xs leading-relaxed text-slate-500">{SCENARIO_TEXT.formula}</p>
-      <p class="mb-2 text-xs text-slate-500 sm:hidden">← 表は横にスクロールできます →</p>
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table class="w-full border-collapse text-sm" style={`min-width: ${140 + SCENARIOS.length * 130}px`}>
-          <thead>
-            <tr class="bg-slate-50">
-              <th scope="col" class="sticky left-0 z-10 bg-slate-100 p-3 text-left text-xs font-semibold text-slate-600">サービス</th>
-              {SCENARIOS.map((sc) => (
-                <th scope="col" class="p-3 text-center align-top text-xs font-semibold text-slate-700">
-                  {sc.label}
-                  <span class="mt-0.5 block font-normal text-slate-500">{sc.note}</span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ s, cells }) => (
-              <tr class="border-t border-slate-200">
-                <th scope="row" class="sticky left-0 z-10 bg-white p-3 text-left text-xs font-semibold">
-                  <a href={`/service/${s.id}/`} class="text-brand-700 hover:underline">{s.name}</a>
-                </th>
-                {cells.map((c) => (
-                  <td class="p-3 text-center align-top">
-                    {c ? (
-                      <>
-                        <span class="font-bold text-slate-900">{formatYen(c.amount)}</span>
-                        {c.partial && <span class="block text-[11px] text-slate-500">＋{c.partial}</span>}
-                      </>
-                    ) : (
-                      <span class="text-xs text-slate-500">公式サイトで要確認</span>
-                    )}
-                  </td>
+      <p class="mb-4 text-xs leading-relaxed text-slate-500">{SCENARIO_TEXT.formula}</p>
+      {allZero ? (
+        <p class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-slate-800">
+          料金を計算できた{[...new Set(panels.flatMap((p) => p.bars.map((b) => b.s.name)))].join("・")}は、どの条件でも0円（無料プランの場合）です。
+          有料プラン・オプションなどを含めた費用は、下の表と各社公式サイトでご確認ください。
+        </p>
+      ) : (
+      <div class={`grid gap-4 ${SCENARIOS.length >= 3 ? "lg:grid-cols-3" : "sm:grid-cols-2"}`}>
+        {panels.map(({ sc, bars, max, unknown }) => (
+          <figure class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <figcaption class="mb-3">
+              <span class="block font-bold text-slate-900">{sc.label}</span>
+              <span class="block text-[11px] text-slate-500">{sc.note}</span>
+            </figcaption>
+            {bars.length > 0 ? (
+              <ol class="space-y-2.5">
+                {bars.map(({ s, c }) => (
+                  <li>
+                    <div class="flex items-baseline justify-between gap-2 text-xs">
+                      <span class="truncate font-semibold text-slate-800">{s.name}</span>
+                      <span class="shrink-0 font-bold tabular-nums text-slate-900">{formatYen(c.amount)}</span>
+                    </div>
+                    <div class="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+                      {c.amount > 0 && (
+                        <div
+                          class="h-full rounded-full"
+                          style={`width:${Math.max((c.amount / max) * 100, 2).toFixed(1)}%;background:${color.get(s.id)}`}
+                        />
+                      )}
+                    </div>
+                    {c.partial && <p class="mt-0.5 text-[10px] text-slate-500">＋{c.partial}</p>}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p class="text-xs text-slate-500">計算できるサービスがありません（公式サイトで要確認）</p>
+            )}
+            {unknown.length > 0 && bars.length > 0 && (
+              <p class="mt-3 border-t border-dashed border-slate-200 pt-2 text-[10px] leading-snug text-slate-500">
+                {unknown.join("・")}：公式サイトで要確認
+              </p>
+            )}
+          </figure>
+        ))}
+      </div>
+      )}
+      <details class="mt-3 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <summary class="cursor-pointer select-none p-3 text-sm font-semibold text-brand-700">数値の表を見る</summary>
+        <div class="overflow-x-auto border-t border-slate-200">
+          <table class="w-full border-collapse text-sm" style={`min-width: ${140 + SCENARIOS.length * 130}px`}>
+            <thead>
+              <tr class="bg-slate-50">
+                <th scope="col" class="sticky left-0 z-10 bg-slate-100 p-3 text-left text-xs font-semibold text-slate-600">サービス</th>
+                {SCENARIOS.map((sc) => (
+                  <th scope="col" class="p-3 text-center align-top text-xs font-semibold text-slate-700">
+                    {sc.label}
+                    <span class="mt-0.5 block font-normal text-slate-500">{sc.note}</span>
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map(({ s, cells }) => (
+                <tr class="border-t border-slate-200">
+                  <th scope="row" class="sticky left-0 z-10 bg-white p-3 text-left text-xs font-semibold">
+                    <a href={`/service/${s.id}/`} class="text-brand-700 hover:underline">{s.name}</a>
+                  </th>
+                  {cells.map((c) => (
+                    <td class="p-3 text-center align-top">
+                      {c ? (
+                        <>
+                          <span class="font-bold text-slate-900">{formatYen(c.amount)}</span>
+                          {c.partial && <span class="block text-[11px] text-slate-500">＋{c.partial}</span>}
+                        </>
+                      ) : (
+                        <span class="text-xs text-slate-500">公式サイトで要確認</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
       <p class="mt-2 text-xs leading-relaxed text-slate-500">{SCENARIO_TEXT.footnote}</p>
     </section>
   )

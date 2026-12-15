@@ -2,9 +2,9 @@
 /**
  * 記事の 4 段目「導入・契約前に確認すべき注意点」。マスターデータ（契約期間・解約・無料プラン・サポート・連携 など。
  * 項目はサイト別に article-parts.ts の checkpoints で決める）と、サイト共通の確認事項（GENERAL_CHECKS）、
- * 記事ごとの注意点（自動生成記事の precautions）を並べる。マスターに無い項目は「公式サイトで要確認」。3 サイト共通の部品。
+ * 記事ごとの注意点（自動生成記事の precautions）を並べる。記事では先頭に「申し込みから利用開始までの流れ」（FLOW）のステップ図を出す。マスターに無い項目は「公式サイトで要確認」。3 サイト共通の部品。
  */
-import { GENERAL_CHECKS, checkpoints } from "../lib/article-parts";
+import { FLOW, GENERAL_CHECKS, checkpoints } from "../lib/article-parts";
 import type { Service } from "../lib/data";
 
 interface Props {
@@ -23,6 +23,26 @@ const cards = services.map((s) => ({ s, items: checkpoints(s) })).filter((c) => 
   (cards.length > 0 || precautions.length > 0) && (
     <section aria-labelledby="checklist">
       <h2 id="checklist" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{heading}</h2>
+      {showGeneral && (
+        <figure class="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <figcaption class="mb-3 text-sm font-bold text-slate-900">{FLOW.title}</figcaption>
+          <ol class="grid grid-cols-1 gap-3 sm:grid-cols-5">
+            {FLOW.steps.map((st, i) => (
+              <li class="relative flex gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-col sm:gap-2">
+                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">{i + 1}</span>
+                <span>
+                  <span class="block text-sm font-bold leading-snug text-slate-900">{st.title}</span>
+                  <span class="mt-0.5 block text-[11px] leading-snug text-slate-600">{st.detail}</span>
+                </span>
+                {i < FLOW.steps.length - 1 && (
+                  <span class="absolute -bottom-2.5 left-6 text-slate-400 sm:hidden" aria-hidden="true">▼</span>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p class="mt-2 text-[11px] leading-snug text-slate-500">{FLOW.note}</p>
+        </figure>
+      )}
       {precautions.length > 0 && (
         <ul class="mb-4 space-y-2">
           {precautions.map((p) => (
