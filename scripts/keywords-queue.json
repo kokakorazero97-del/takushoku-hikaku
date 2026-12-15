@@ -4,7 +4,9 @@
     "keyword": "一人暮らし 冷凍弁当 宅配 おすすめ",
     "industry": "一人暮らしの社会人",
     "condition": "自炊の手間を減らしたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "single-frozen-bento",
+    "completedAt": "2026-12-15T01:48:48.423Z"
   },
   {
     "id": "001",
@@ -14,21 +16,27 @@
       "nosh",
       "mitsuboshi-farm"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "nosh-vs-mitsuboshi-farm",
+    "completedAt": "2026-12-15T01:48:52.342Z"
   },
   {
     "id": "002",
     "articleType": "guide",
     "keyword": "冷凍弁当 冷凍庫 スペース 入らない",
     "topic": "冷凍庫のスペース",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-freezer-space",
+    "completedAt": "2026-12-15T01:48:59.787Z"
   },
   {
     "id": "003",
     "keyword": "冷凍弁当 安い 宅配 比較",
     "industry": "食費を抑えたい人",
     "condition": "1食あたりの価格を抑えたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "cheap-frozen-bento-comparison",
+    "completedAt": "2026-12-15T01:49:10.823Z"
   },
   {
     "id": "004",
@@ -38,14 +46,18 @@
       "nosh",
       "green-spoon"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "nosh-vs-green-spoon",
+    "completedAt": "2026-12-15T01:49:14.488Z"
   },
   {
     "id": "005",
     "articleType": "guide",
     "keyword": "宅食 初めて 選び方 ポイント",
     "topic": "選び方",
-    "status": "pending"
+    "status": "completed",
+    "slug": "how-to-choose-frozen-bento-first-time",
+    "completedAt": "2026-12-15T01:49:22.015Z"
   },
   {
     "id": "006",
