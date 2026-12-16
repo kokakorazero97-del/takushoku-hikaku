@@ -39,8 +39,11 @@
     "https://www.oisix.com/shop.kounyuu--oic_intro_shinki_ryoukin__html.htm",
     "https://www.oisix.co.jp/rule/law.html"
   ],
-  "affiliateUrl": "#",
-  "trackingPixelUrl": "",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIRAM+AC406I+3RK+4MSL4I",
+  "trackingPixelUrl": "https://www17.a8.net/0.gif?a8mat=4BIRAM+AC406I+3RK+4MSL4I",
+  "ctaLabel": "Kit Oisix（ミールキット）の公式サイトを見る",
+  "ctaLabelShort": "Kit Oisixを見る",
+  "ctaNote": "Kit Oisixの料金・メニューを公式サイトで確認する",
   "priceCheckedAt": "2026-12-15",
   "costInputs": {
     "basis": "Kit Oisixは人前単位の販売のため1食単価で比べられない"

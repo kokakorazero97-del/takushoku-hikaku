@@ -61,7 +61,7 @@ const cellBg = (i: number) => (isTop(i) ? "bg-orange-50" : "");
           {
             services.map((s, i) => (
               <td class={`p-3 text-center ${cellBg(i)}`}>
-                <CtaButton service={s} label="公式サイトを見る" size="sm" officialOnly />
+                <CtaButton service={s} label={s.ctaLabelShort ?? "公式サイトを見る"} size="sm" officialOnly />
               </td>
             ))
           }

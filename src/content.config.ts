@@ -68,6 +68,8 @@ const services = defineCollection({
     relatedKeywords: z.array(z.string()).default([]),
     /** 任意: 実リンクのボタン文言 */
     ctaLabel: z.string().optional(),
+    /** 任意: 比較表など狭い枠の実リンクのボタン文言（無ければ「公式サイトを見る」）。リンク先が一部の商品（例: Kit Oisix）のときに商品名を明記する */
+    ctaLabelShort: z.string().optional(),
     /** 実リンクのボタンの直上に出す短い説明。マスターの事実と一致する内容だけ。末尾に［PR］を自動で付ける */
     ctaNote: z.string().optional(),
   }),
