@@ -16,6 +16,7 @@ import RelatedServices from "../../components/RelatedServices.astro";
 import { relatedForComparison } from "../../lib/monetization";
 import {
   getRelatedServices,
+  hasAffiliateLink,
   monetizedFirst,
   CONSULT_SERVICE_ID,
   formatDate,
@@ -59,6 +60,8 @@ const breadcrumbLd = {
   ],
 };
 const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serviceMap);
+// 掲載順の「広告リンク（PR）の有無も含めて」は、比較表の中に実リンクがあり、ページに［PR］表記が出るときだけ書く
+const tableHasAd = showPr && services.some(hasAffiliateLink);
 ---
 
 <BaseLayout title={c.title} description={c.metaDescription} ogType="article">
@@ -102,9 +105,15 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
       <SpecTable services={services} highlightFirst={false} />
-      <p class="mt-2 text-xs text-slate-500">※ 料金は各社の公式サイトの表記に基づく目安です。送料・初回割引・定期の条件は各社で異なります。</p>
+      <p class="mt-2 text-xs text-slate-500">※ 価格は各社公式サイトの表示にもとづく目安です。送料は別途かかる場合があり、コース・食数・定期便か単品かで変わります。冷凍庫の空き容量や、定期便のスキップ・解約の締切もあわせて確認し、最新の価格・条件は公式サイトで確認してください。</p>
       <CostComparisonChart services={services} />
-      <p class="mt-1 text-xs text-slate-500">※ 掲載順は、公式サイトへの広告リンク（PR）の有無も含めて当サイトが決めています。順番はサービスの優劣を示すものではなく、料金・機能は各社の公式情報にもとづいて同じ基準で掲載しています。</p>
+      {
+        tableHasAd ? (
+          <p class="mt-1 text-xs text-slate-500">※ 掲載順は、公式サイトへの広告リンク（PR）の有無も含めて当サイトが決めています。順番はサービスの優劣を示すものではなく、料金・機能は各社の公式情報にもとづいて同じ基準で掲載しています。</p>
+        ) : (
+          <p class="mt-1 text-xs text-slate-500">※ 掲載順はサービスの優劣を示すものではありません。価格・内容は各社の公式情報にもとづいて同じ基準で掲載しています。</p>
+        )
+      }
     </section>
 
     <CostScenarios services={services} note={c.scenarioNote} />

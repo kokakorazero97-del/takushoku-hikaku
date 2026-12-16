@@ -121,6 +121,10 @@ for (const file of pages) {
 
   errors.push(...checkParts(rel, html));
 
+  // 他サイト（POS・勤怠）から移植したときの文言の残りを検出する（「クレジット」に当たるため「レジ」単独は見ない）
+  for (const m of new Set(visibleText(html).match(/周辺機器|決済端末|POS|勤怠/g) ?? []))
+    errors.push(`${rel}: 宅食サイトに無関係な語「${m}」があります（他サイトの文言の残り）`);
+
   if (banned.length) {
     const text = visibleText(html);
     for (const { label, re } of banned)
@@ -132,6 +136,8 @@ for (const file of pages) {
     if (pageLinks > 0 && !html.includes("［PR］")) errors.push(`${rel}: 実リンクがあるのに［PR］表記がありません`);
     if (pageLinks === 0 && html.includes("［PR］")) errors.push(`${rel}: 実リンクが無いのに［PR］表記があります`);
     if (pageLinks === 0 && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
+    if (pageLinks === 0 && html.includes("広告リンク（PR）"))
+      errors.push(`${rel}: 実リンクが無いのに掲載順の注記が広告リンク（PR）に触れています`);
     for (const m of html.matchAll(/<a\b[^>]*>/g)) {
       const tag = m[0];
       const href = decode(tag.match(/href="([^"]*)"/)?.[1] ?? "");
