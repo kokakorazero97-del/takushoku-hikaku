@@ -67,7 +67,9 @@
       "delipicks",
       "nosh"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "delipicks-vs-nosh",
+    "completedAt": "2026-12-16T23:01:59.540Z"
   },
   {
     "id": "091",
@@ -124,7 +126,9 @@
     "keyword": "幼児食 宅配 冷凍 比較",
     "industry": "1歳半〜6歳ごろの子どもがいる家庭",
     "condition": "幼児食の準備の手間を減らしたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "yoji-shoku-takuhai-hikaku",
+    "completedAt": "2026-12-16T23:01:06.537Z"
   },
   {
     "id": "101",
@@ -153,7 +157,9 @@
     "keyword": "離乳食 幼児食 宅配 選び方 アレルギー 確認",
     "topic": "子ども向け",
     "healthTopic": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "baby-toddler-frozen-food-allergy-check",
+    "completedAt": "2026-12-16T23:03:01.017Z"
   },
   {
     "id": "105",
