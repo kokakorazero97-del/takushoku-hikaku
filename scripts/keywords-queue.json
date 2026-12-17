@@ -79,7 +79,9 @@
       "fit-food-home",
       "tsukurioki"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "fit-food-home-vs-tsukurioki",
+    "completedAt": "2026-12-17T23:00:40.333Z"
   },
   {
     "id": "094",
@@ -135,7 +137,9 @@
     "keyword": "離乳食 宅配 冷凍 比較",
     "industry": "離乳食期の赤ちゃんがいる家庭",
     "condition": "離乳食の準備の手間を減らしたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "baby-food-frozen-delivery-comparison",
+    "completedAt": "2026-12-17T23:00:33.800Z"
   },
   {
     "id": "102",
@@ -166,7 +170,9 @@
     "articleType": "guide",
     "keyword": "冷凍弁当 都度購入 定期 どっち 選び方",
     "topic": "お試し・解約",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-subscription-vs-onetime-guide",
+    "completedAt": "2026-12-17T23:00:48.152Z"
   },
   {
     "id": "009",
