@@ -91,7 +91,9 @@
       "delipicks",
       "mitsuboshi-farm"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "delipicks-vs-mitsuboshi-farm",
+    "completedAt": "2026-12-18T23:02:21.673Z"
   },
   {
     "id": "096",
@@ -146,7 +148,9 @@
     "keyword": "シェフ 監修 冷凍弁当 比較",
     "industry": "食事の時間を楽しみたい人",
     "condition": "シェフが監修した冷凍弁当を選びたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "chef-supervised-frozen-bento-comparison",
+    "completedAt": "2026-12-18T23:01:57.590Z"
   },
   {
     "id": "103",
@@ -194,7 +198,9 @@
     "keyword": "宅食 アレルギー 確認 方法",
     "topic": "アレルギー",
     "healthTopic": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-allergy-check-method",
+    "completedAt": "2026-12-18T23:03:01.265Z"
   },
   {
     "id": "047",
