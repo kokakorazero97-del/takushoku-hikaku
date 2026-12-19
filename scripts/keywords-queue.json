@@ -103,7 +103,9 @@
       "fit-food-100",
       "green-spoon"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "fit-food-100-vs-green-spoon",
+    "completedAt": "2026-12-19T22:57:37.158Z"
   },
   {
     "id": "097",
@@ -157,7 +159,9 @@
     "keyword": "無添加 方針 冷凍 おかず 宅配",
     "industry": "食材・調味料の方針で選びたい家庭",
     "condition": "添加物の方針が示されたおかずを選びたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "additive-free-frozen-bento-comparison",
+    "completedAt": "2026-12-19T22:57:31.217Z"
   },
   {
     "id": "104",
@@ -207,7 +211,9 @@
     "articleType": "guide",
     "keyword": "高齢者 宅配弁当 選び方 家族",
     "topic": "家族に届ける",
-    "status": "pending"
+    "status": "completed",
+    "slug": "elderly-delivery-bento-family-guide",
+    "completedAt": "2026-12-19T22:57:44.110Z"
   },
   {
     "id": "050",
