@@ -115,7 +115,9 @@
       "fit-food-home",
       "nosh"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "fit-food-home-vs-nosh",
+    "completedAt": "2026-12-20T23:12:56.424Z"
   },
   {
     "id": "098",
@@ -187,7 +189,9 @@
     "keyword": "高齢の親 宅配弁当 冷凍",
     "industry": "離れて暮らす高齢の親がいる人",
     "condition": "親の食事を届けたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "parents-frozen-bento-comparison",
+    "completedAt": "2026-12-20T23:12:51.135Z"
   },
   {
     "id": "033",
@@ -220,7 +224,9 @@
     "articleType": "guide",
     "keyword": "宅食 冷蔵 冷凍 どっち",
     "topic": "選び方",
-    "status": "pending"
+    "status": "completed",
+    "slug": "how-to-choose-frozen-and-refrigerated-meal-delivery",
+    "completedAt": "2026-12-20T23:13:01.583Z"
   },
   {
     "id": "058",
