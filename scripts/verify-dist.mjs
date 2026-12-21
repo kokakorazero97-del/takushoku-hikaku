@@ -229,6 +229,33 @@ for (const file of pages) {
   }
 }
 console.log(`図解の検査: og:image ${ogPages} ページ・サイト内の画像 ${localImages} 件・バナーを出すページ ${bannerPages} 件`);
+// ---- イラスト（public/images/illustrations/*.webp）の検査。3 サイト共通 ----
+// 記事（compare / vs / guide）: 本文の挿絵（<figure data-scene>）が 3 枚以上で、同じ絵が 2 回出ない。サービス詳細: 1 枚以上。
+// トップ: メインビジュアル（*-hero.webp）が loading="eager"・fetchpriority="high"。イラストの <img> は webp・alt と width / height あり。
+let sceneCount = 0;
+for (const file of pages) {
+  const rel = path.relative(DIST, file).replace(/\\/g, "/");
+  const html = readFileSync(file, "utf8");
+  const scenes = [...html.matchAll(/data-scene="([^"]+)"/g)].map((m) => m[1]);
+  sceneCount += scenes.length;
+  if (/^(compare|vs|guide)\/[^/]+\/index\.html$/.test(rel) && scenes.length < 3)
+    errors.push(`${rel}: 本文の挿絵が ${scenes.length} 枚です（3 枚以上にすること）`);
+  if (/^service\/[^/]+\/index\.html$/.test(rel) && scenes.length < 1) errors.push(`${rel}: 挿絵がありません`);
+  if (new Set(scenes).size !== scenes.length) errors.push(`${rel}: 同じ挿絵が 2 回以上出ています（${scenes.join(", ")}）`);
+  for (const m of html.matchAll(/<img\b[^>]*\ssrc="\/images\/illustrations\/[^"]*"[^>]*>/g)) {
+    const tag = m[0];
+    if (!/\.webp"/.test(tag)) errors.push(`${rel}: イラストが webp ではありません（${tag.slice(0, 90)}…）`);
+    if (!/\salt="[^"]+"/.test(tag)) errors.push(`${rel}: イラストの alt が空です（${tag.slice(0, 90)}…）`);
+    if (!/\swidth="\d+"/.test(tag) || !/\sheight="\d+"/.test(tag)) errors.push(`${rel}: イラストに width / height がありません`);
+  }
+  if (rel === "index.html") {
+    const hero = html.match(/<img\b[^>]*\ssrc="\/images\/illustrations\/[^"]*-hero\.webp"[^>]*>/)?.[0];
+    if (!hero) errors.push("index.html: メインビジュアル（*-hero.webp）がありません");
+    else if (!/loading="eager"/.test(hero) || !/fetchpriority="high"/.test(hero))
+      errors.push('index.html: メインビジュアルは loading="eager"・fetchpriority="high" にすること');
+  }
+}
+console.log(`イラストの検査: 挿絵 ${sceneCount} 枚`);
 
 // ---- 広告の検査（300×250 バナー・テキスト広告・計測ピクセル・［PR］）。3 サイト共通 ----
 // 全ページで:

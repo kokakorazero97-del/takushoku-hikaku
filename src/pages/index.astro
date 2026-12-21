@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ConsultBanner from "../components/ConsultBanner.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import ArticleCards from "../components/ArticleCards.astro";
+import { HERO_ILLUSTRATION, ILLUSTRATIONS } from "../lib/article-parts";
+import { hasIllustration, illustrationSrc } from "../lib/illustration-files";
 import RelatedServices from "../components/RelatedServices.astro";
 import {
   ARTICLE_TYPES,
@@ -20,6 +22,8 @@ const related = await getRelatedServices();
 const comparisons = await getComparisons();
 const consult = services.find((s) => s.id === CONSULT_SERVICE_ID);
 const serviceName = new Map(services.map((s) => [s.id, s.name]));
+// メインビジュアル（無ければ同じサイトのほかのイラスト）
+const hero = [HERO_ILLUSTRATION, ...ILLUSTRATIONS].find((it) => hasIllustration(it.file));
 
 // 3 つの記事カテゴリ（タイプ別比較 / 2社比較 / ガイド）の新着
 const categories = [
@@ -78,15 +82,33 @@ const industries = [...byIndustry.entries()].sort((a, b) => b[1].length - a[1].l
   title={SITE_NAME}
   description="nosh・三ツ星ファーム・ワタミの宅食ダイレクトなど主な宅食・冷凍弁当サービスを、1食あたりの価格・送料・セットの食数・栄養の基準・定期便のルールで比較。各社の公式情報をもとに、一人暮らし・共働きなど暮らし方別に選び方を解説します。"
 >
-  <section class="mb-8 rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 px-5 py-8 text-white sm:px-10 sm:py-12">
-    <p class="text-xs font-semibold tracking-wider text-brand-100 sm:text-sm">宅食・冷凍弁当サービスの比較メディア</p>
-    <h1 class="mt-2 text-2xl font-bold leading-snug sm:text-4xl">
+  <section
+    class="mb-8 grid items-center rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 px-5 py-8 text-white sm:px-10 sm:py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:grid-rows-[1fr_auto_auto_auto_auto_1fr] md:gap-x-8"
+  >
+    <p class="text-xs font-semibold tracking-wider text-brand-100 sm:text-sm md:col-start-1 md:row-start-2">宅食・冷凍弁当サービスの比較メディア</p>
+    <h1 class="mt-2 text-2xl font-bold leading-snug sm:text-4xl md:col-start-1 [word-break:auto-phrase] md:text-3xl md:row-start-3">
       自分に合う宅食・冷凍弁当が、<br class="hidden sm:inline" />価格と送料・プランで比べて分かる
     </h1>
-    <p class="mt-3 text-sm leading-relaxed text-brand-100 sm:text-base">
+    {
+      hero && (
+        <div class="mx-auto mt-5 w-full max-w-md rounded-2xl bg-white p-2 shadow-lg md:col-start-2 md:row-span-6 md:row-start-1 md:mt-0 md:max-w-none">
+          <img
+            src={illustrationSrc(hero.file)}
+            alt={hero.alt}
+            width="960"
+            height="640"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="h-auto w-full rounded-xl"
+          />
+        </div>
+      )
+    }
+    <p class="mt-3 text-sm leading-relaxed text-brand-100 sm:text-base md:col-start-1 md:row-start-4">
       1食あたりの価格・送料・セットの食数・栄養の基準・定期便のスキップ可否まで、主なサービスを各社の公式情報をもとに比較しています。
     </p>
-    <div class="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm">
+    <div class="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm md:col-start-1 md:row-start-5">
       <a href="#comparisons" class="rounded-full bg-white px-4 py-2 font-semibold text-brand-700">タイプ別の比較を見る</a>
       <a href="/vs/" class="rounded-full border border-white/60 px-4 py-2 font-semibold">2社比較</a>
       <a href="/guide/" class="rounded-full border border-white/60 px-4 py-2 font-semibold">選び方ガイド</a>

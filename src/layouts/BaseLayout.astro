@@ -59,7 +59,7 @@ const ogImage = ogPath ? new URL(ogPath, Astro.site).toString() : undefined;
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" class="flex items-center gap-2 font-bold text-brand-700">
           <span class="grid size-8 place-items-center rounded-lg bg-brand-700 text-xs text-white">宅食</span>
-          <span class="whitespace-nowrap text-sm sm:text-lg">{SITE_SHORT_NAME}</span>
+          <span class="whitespace-nowrap text-sm max-[379px]:sr-only sm:text-lg">{SITE_SHORT_NAME}</span>
         </a>
         <nav class="flex gap-3 whitespace-nowrap text-xs text-slate-600 sm:gap-4 sm:text-sm">
           <a href="/#comparisons" class="hover:text-brand-700">タイプ別<span class="hidden sm:inline">比較</span></a>

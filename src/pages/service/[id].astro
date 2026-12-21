@@ -6,6 +6,7 @@ import FoodNotice from "../../components/FoodNotice.astro";
 import { SPEC_ROWS } from "../../lib/specs";
 import CtaButton from "../../components/CtaButton.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
+import SceneIllustration from "../../components/SceneIllustration.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
 import { pickRelatedFor } from "../../lib/monetization";
 import {
@@ -122,6 +123,8 @@ const specs: [string, string][] = [
       </div>
     </section>
 
+    <SceneIllustration slot="body" text={[s.summary, ...s.pros, ...s.cons].join(" ")} />
+
     <section class="rounded-xl bg-white p-5 shadow-sm">
       <h2 class="mb-3 text-xl font-bold text-slate-900">{s.name}はこんな人に向いています</h2>
       <p class="text-sm leading-relaxed text-slate-700">
@@ -132,6 +135,8 @@ const specs: [string, string][] = [
         <CtaButton service={s} label={isConsult ? `${s.name}で無料相談する` : undefined} />
       </div>
     </section>
+
+    <SceneIllustration slot="checklist" text={s.cons.join(" ")} />
 
     {!isConsult && <ConsultBanner service={consult} heading={`${s.name}とほかの宅食サービスを、まとめて無料で比較相談`} />}
     <RelatedServices services={relatedServices} />

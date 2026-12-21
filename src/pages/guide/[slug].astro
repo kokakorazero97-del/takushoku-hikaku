@@ -48,6 +48,7 @@ interface Props {
 }
 
 const { article: g } = Astro.props;
+Astro.locals.illustrationTopic = g.title;
 const serviceMap = await getServiceMap();
 const services = monetizedFirst(resolveServices(g.recommendedServiceIds, serviceMap));
 const consult = serviceMap.get(CONSULT_SERVICE_ID);
@@ -193,6 +194,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
           ))
         }
       </div>
+      <SceneIllustration slot="body" text={[g.title, ...services.map((s) => `${reasonOf(s.id) ?? s.summary} ${s.pros.join(" ")}`)].join(" ")} />
     </section>
 
     <CostScenarios services={services} note={g.scenarioNote} />

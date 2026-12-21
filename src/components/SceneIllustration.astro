@@ -1,10 +1,11 @@
 ---
 /**
- * 文章が続くセクションの下に差し込むフラットイラスト＋1 行のキャプション。絵は article-parts.ts の ILLUSTRATIONS から、
- * 差し込む場所（slot）と周りの文章（text）のキーワードで選ぶ。1 ページで同じ絵は 1 回まで（Astro.locals.usedIllustrations）。
- * 画像は public/images/illustrations/（文字・リンクを含まない SVG）。3 サイト共通。
+ * 文章が続くセクションの下に差し込むイラスト＋1 行のキャプション（白いカード）。絵は article-parts.ts の ILLUSTRATIONS から、
+ * 差し込む場所（slot）と記事のタイトル・周りの文章（text）のキーワードで選ぶ。1 ページで同じ絵は 1 回まで（Astro.locals.usedIllustrations）。
+ * 画像は public/images/illustrations/<file>.webp（ファイルが無い絵は選ばない）。3 サイト共通。
  */
 import { ILLUSTRATIONS } from "../lib/article-parts";
+import { hasIllustration, illustrationSrc } from "../lib/illustration-files";
 
 interface Props {
   slot: "criteria" | "checklist" | "body";
@@ -12,9 +13,14 @@ interface Props {
 }
 const { slot, text = "" } = Astro.props;
 const used = (Astro.locals.usedIllustrations ??= new Set<string>());
-const score = (it: (typeof ILLUSTRATIONS)[number]) =>
-  (text.match(new RegExp(it.keywords.source, "g"))?.length ?? 0) * 2 + (it.slots.includes(slot) ? 3 : 0);
-const pick = ILLUSTRATIONS.filter((it) => !used.has(it.file) && it.slots.includes(slot))
+// 記事のタイトル（ページが Astro.locals.illustrationTopic に入れる）に合う絵を優先し、次に周りの文章で選ぶ
+const topic = Astro.locals.illustrationTopic ?? "";
+const count = (src: string, it: (typeof ILLUSTRATIONS)[number]) => src.match(new RegExp(it.keywords.source, "g"))?.length ?? 0;
+const score = (it: (typeof ILLUSTRATIONS)[number]) => count(topic, it) * 3 + count(text, it) * 2 + (it.slots.includes(slot) ? 3 : 0);
+// その場所向けの絵が使い切り・未配置なら、同じサイトのほかの絵から選ぶ
+const available = ILLUSTRATIONS.filter((it) => !used.has(it.file) && hasIllustration(it.file));
+const forSlot = available.filter((it) => it.slots.includes(slot));
+const pick = (forSlot.length ? forSlot : available)
   .map((it, i) => ({ it, s: score(it), i }))
   .sort((a, b) => b.s - a.s || a.i - b.i)[0]?.it;
 if (pick) used.add(pick.file);
@@ -22,15 +28,15 @@ if (pick) used.add(pick.file);
 
 {
   pick && (
-    <figure class="mx-auto mt-6 max-w-md">
+    <figure class="mx-auto mt-6 max-w-[600px] rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:p-3" data-scene={pick.file}>
       <img
-        src={`/images/illustrations/${pick.file}.svg`}
+        src={illustrationSrc(pick.file)}
         alt={pick.alt}
-        width="640"
-        height="360"
+        width="960"
+        height="640"
         loading="lazy"
         decoding="async"
-        class="h-auto w-full"
+        class="h-auto w-full rounded-xl"
       />
       <figcaption class="mt-1.5 text-center text-xs leading-snug text-slate-500">{pick.caption}</figcaption>
     </figure>

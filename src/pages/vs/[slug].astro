@@ -48,6 +48,7 @@ interface Props {
 }
 
 const { article: v } = Astro.props;
+Astro.locals.illustrationTopic = v.title;
 const serviceMap = await getServiceMap();
 const services = monetizedFirst(resolveServices(v.serviceIds, serviceMap));
 // 2 社とも実リンクが無い記事だけ、比較対象とは別のサービスとして第3の選択肢を出す
@@ -184,6 +185,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
           })
         }
       </div>
+      <SceneIllustration slot="body" text={[v.title, ...services.map((s) => `${s.pros.join(" ")} ${s.cons.join(" ")}`)].join(" ")} />
     </section>
 
     <PreContractChecklist services={services} precautions={v.precautions} heading="注文・定期の申し込み前に確認したいポイント" />
