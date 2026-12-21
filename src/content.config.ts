@@ -42,6 +42,11 @@ const services = defineCollection({
     /** 任意: ASP が発行したバナー広告の HTML（改変せずにそのまま出す。計測ピクセルを含む）。affiliateUrl / trackingPixelUrl はこの中の値と同じにする */
     bannerHtml: z.string().optional(),
     bannerSize: z.string().optional(),
+    /**
+     * 任意: ASP が発行したテキスト広告の HTML（リンク＋1×1 計測ピクセル）。改変せずにそのまま出す（ボタン風の見た目は外側の CSS だけで付ける）。
+     * 固定文言の素材は発行どおりの文言、自由テキストの素材は文言だけを差し替える。affiliateUrl / trackingPixelUrl はこの中の値と同じにする
+     */
+    textAdHtml: z.string().optional(),
     badgeText: z.string().optional().default(""),
     /** 小さいほど上位に表示する */
     priority: z.number(),

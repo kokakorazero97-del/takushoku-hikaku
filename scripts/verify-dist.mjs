@@ -30,9 +30,10 @@ const services = readdirSync(SERVICES_DIR)
   .filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(path.join(SERVICES_DIR, f), "utf8")));
 const affiliateUrls = services.map((s) => s.affiliateUrl).filter((u) => /^https?:\/\//.test(u ?? ""));
+// ASP の発行コード（300×250 バナー bannerHtml・テキスト広告 textAdHtml）。どちらも改変せず、発行どおりの rel のまま 1 ページ 1 回だけ出す
 const banners = services
-  .filter((s) => s.bannerHtml && /^https?:\/\//.test(s.affiliateUrl ?? ""))
-  .map((s) => ({ id: s.id, href: s.affiliateUrl, html: s.bannerHtml }));
+  .filter((s) => (s.bannerHtml || s.textAdHtml) && /^https?:\/\//.test(s.affiliateUrl ?? ""))
+  .map((s) => ({ id: s.id, href: s.affiliateUrl, html: s.bannerHtml || s.textAdHtml }));
 const pixelUrls = services.map((s) => s.trackingPixelUrl).filter((u) => /^https?:\/\//.test(u ?? ""));
 const decode = (s) => s.replace(/&amp;/g, "&");
 const noAffiliate = affiliateUrls.length === 0;
@@ -110,7 +111,8 @@ for (const file of pages) {
   const rel = path.relative(DIST, file).replace(/\\/g, "/");
   const html = readFileSync(file, "utf8");
   // プロトコル省略のリンク（//af.moshimo.com/…。もしものバナーの発行コード）は https として数える
-  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => decode(m[1])).map((h) => (h.startsWith("//") ? `https:${h}` : h));
+  // 発行コードには大文字のタグ（<A HREF=…>）もあるので、属性名・タグ名は大文字小文字を区別しない
+  const hrefs = [...html.matchAll(/href="([^"]*)"/gi)].map((m) => decode(m[1])).map((h) => (h.startsWith("//") ? `https:${h}` : h));
   if (hrefs.includes("#")) errors.push(`${rel}: href="#" が ${hrefs.filter((h) => h === "#").length} 件`);
 
   const srcs = [...html.matchAll(/src="([^"]*)"/g)].map((m) => decode(m[1]));
@@ -138,15 +140,15 @@ for (const file of pages) {
     if (pageLinks === 0 && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
     if (pageLinks === 0 && html.includes("広告リンク（PR）"))
       errors.push(`${rel}: 実リンクが無いのに掲載順の注記が広告リンク（PR）に触れています`);
-    for (const m of html.matchAll(/<a\b[^>]*>/g)) {
+    for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
       const tag = m[0];
-      const href = decode(tag.match(/href="([^"]*)"/)?.[1] ?? "");
+      const href = decode(tag.match(/href="([^"]*)"/i)?.[1] ?? "");
       if (!affiliateUrls.includes(href)) continue;
-      // ASP のバナー（改変禁止）は発行どおりの rel="nofollow" のまま。自作のリンクは rel="nofollow sponsored noopener"
+      // ASP の発行コード（バナー・テキスト広告。改変禁止）は発行どおりの rel="nofollow" のまま。自作のリンクは rel="nofollow sponsored noopener"
       const isBanner = banners.some((b) => b.href === href);
       if (isBanner) {
-        if (!/rel="[^"]*\b(?:nofollow|sponsored)\b[^"]*"/.test(tag)) errors.push(`${rel}: バナー広告に rel="nofollow" がありません`);
-        if (/target="_blank"/.test(tag) && !/\bnoopener\b/.test(tag)) errors.push(`${rel}: バナー広告が別タブで開くのに noopener がありません`);
+        if (!/rel="[^"]*\b(?:nofollow|sponsored)\b[^"]*"/.test(tag)) errors.push(`${rel}: 発行コード（バナー・テキスト広告）のリンクに rel="nofollow" がありません`);
+        if (/target="_blank"/.test(tag) && !/\bnoopener\b/.test(tag)) errors.push(`${rel}: 発行コードのリンクが別タブで開くのに noopener がありません`);
         continue;
       }
       if (!/rel="[^"]*\bsponsored\b[^"]*"/.test(tag)) errors.push(`${rel}: 実リンクに rel="sponsored" がありません`);
@@ -157,8 +159,8 @@ for (const file of pages) {
       const n = hrefs.filter((h) => h === b.href).length;
       if (!n) continue;
       const copies = html.split(b.html).length - 1;
-      if (copies !== 1) errors.push(`${rel}: ${b.id} のバナー広告の HTML が発行どおりに 1 回出ていません（${copies} 回）`);
-      if (n !== 1) errors.push(`${rel}: ${b.id} の広告 URL が ${n} 回使われています（バナー 1 回だけにする）`);
+      if (copies !== 1) errors.push(`${rel}: ${b.id} の発行コード（バナー・テキスト広告）が発行どおりに 1 回出ていません（${copies} 回）`);
+      if (n !== 1) errors.push(`${rel}: ${b.id} の広告 URL が ${n} 回使われています（発行コード 1 回だけにする）`);
     }
   } else if (noAffiliate && /rel="[^"]*sponsored/.test(html)) errors.push(`${rel}: 実リンクが無いのに rel="sponsored" があります`);
 
@@ -259,12 +261,14 @@ console.log(`イラストの検査: 挿絵 ${sceneCount} 枚`);
 
 // ---- 広告の検査（300×250 バナー・テキスト広告・計測ピクセル・［PR］）。3 サイト共通 ----
 // 全ページで:
-//  a. 出ている ASP の 300×250 バナーは、マスターデータ（bannerHtml）の発行コードと 1 文字残らず同じ。同じバナーは 1 ページ 1 回まで
+//  a. 出ている ASP の 300×250 バナー・テキスト広告は、マスターデータ（bannerHtml / textAdHtml）の発行コードと 1 文字残らず同じ。同じバナーは 1 ページ 1 回まで
 //  b. 計測ピクセルは同じ URL・同じ a8mat・同じもしもの a_id で 1 ページ 1 回まで
 //  c. バナーを持つサービスの広告 URL・計測ピクセル・a8mat が、バナーの外（自作ボタンなど）に出ていない
 //  d. 実広告（マスターの affiliateUrl へのリンク。バナーのリンクを含む）があるページだけに［PR］表記がある
 const adUrls = new Set(services.map((s) => s.affiliateUrl).filter((u) => /^https?:\/\//.test(u ?? "")));
-const bannerMasters = services.filter((s) => typeof s.bannerHtml === "string" && s.bannerHtml.trim());
+// ASP の発行コード（300×250 バナー・テキスト広告 textAdHtml）。どちらも 1 文字も変えずに 1 ページ 1 回まで、広告 URL はその外で使わない
+const issuedHtml = (s) => [s.bannerHtml, s.textAdHtml].find((h) => typeof h === "string" && h.trim()) ?? "";
+const bannerMasters = services.filter((s) => issuedHtml(s)).map((s) => ({ ...s, bannerHtml: issuedHtml(s) }));
 const occurrences = (h, s) => (s ? h.split(s).length - 1 : 0);
 // プロトコル省略（//af.moshimo.com/…。もしもの発行コード）も同じ URL として扱う
 const withAmp = (u) => [u, u.replace(/&/g, "&amp;")];
@@ -280,7 +284,7 @@ for (const file of pages) {
   let outside = html;
   for (const s of bannerMasters) {
     const n = occurrences(html, s.bannerHtml);
-    if (n > 1) errors.push(`${rel}: ${s.id} のバナーが ${n} 回出ています（1 ページ 1 回まで）`);
+    if (n > 1) errors.push(`${rel}: ${s.id} の発行コード（バナー・テキスト広告）が ${n} 回出ています（1 ページ 1 回まで）`);
     if (n) bannerCount++;
     outside = outside.split(s.bannerHtml).join(" ");
   }
@@ -304,10 +308,10 @@ for (const file of pages) {
       .filter(Boolean)
       .map(noScheme)
       .flatMap(withAmp);
-    if (marks.some((u) => outside.includes(u))) errors.push(`${rel}: ${s.id} のバナーの広告 URL がバナーの外（自作ボタンなど）で使われています`);
+    if (marks.some((u) => outside.includes(u))) errors.push(`${rel}: ${s.id} の広告 URL が発行コード（バナー・テキスト広告）の外（自作ボタンなど）で使われています`);
   }
   // d. ［PR］表記と実広告の有無
-  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => fullHref(decode(m[1])));
+  const hrefs = [...html.matchAll(/href="([^"]*)"/gi)].map((m) => fullHref(decode(m[1])));
   const realAds = hrefs.filter((h) => adUrls.has(h)).length;
   const hasPr = html.includes("［PR］");
   // 運用画面と、［PR］表記の説明文があるだけのプライバシーポリシーは対象外
@@ -315,7 +319,7 @@ for (const file of pages) {
   if (realAds > 0 && !hasPr) errors.push(`${rel}: 実広告があるのに［PR］表記がありません`);
   if (realAds === 0 && hasPr) errors.push(`${rel}: 実広告が無いのに［PR］表記があります`);
 }
-console.log(`広告の検査: ${adCheckedPages} ページ・300×250 バナー ${bannerCount} 件（すべて発行コードのまま）`);
+console.log(`広告の検査: ${adCheckedPages} ページ・ASP の発行コード（300×250 バナー・テキスト広告）${bannerCount} 件（すべて発行どおり）`);
 
 // 404 ページ
 const notFound = path.join(DIST, "404.html");
@@ -352,5 +356,5 @@ if (noAffiliate) console.warn("⚠ 実アフィリエイトリンク（affiliate
 console.log(
   `✓ href="#" 0 件・計測ピクセルの重複 0 件・${rules ? "［PR］表記と実リンクの有無が全ページで一致" : noAffiliate ? "［PR］・sponsored なし" : "収益導線ゼロの記事 0 本"}・404 ページあり` +
     (banned.length ? "・禁止表現 0 件・注文前の注記あり" : "") +
-    `・FAQPage 有効（${faqPages} ページ）・og:image と画像のリンク切れ 0 件・バナー無改変・広告 URL の流用 0 件・［PR］と実広告が全ページで一致`,
+    `・FAQPage 有効（${faqPages} ページ）・og:image と画像のリンク切れ 0 件・発行コード（バナー・テキスト広告）無改変・広告 URL の流用 0 件・［PR］と実広告が全ページで一致`,
 );

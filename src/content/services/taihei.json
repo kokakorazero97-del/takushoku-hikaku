@@ -42,11 +42,10 @@
     "https://www.familyset.jp/Page/payment.aspx",
     "https://www.familyset.jp/Page/ProductTop.aspx"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIS2Q+83QHII+4OFW+5Z6WY",
-  "trackingPixelUrl": "https://www16.a8.net/0.gif?a8mat=4BIS2Q+83QHII+4OFW+5Z6WY",
-  "ctaLabel": "タイヘイ「ヘルシー御膳」の公式サイトを見る",
-  "ctaLabelShort": "ヘルシー御膳を見る",
-  "ctaNote": "ヘルシー御膳の料金・コースを公式サイトで確認する",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIS2Q+83QHII+4OFW+63H8H",
+  "trackingPixelUrl": "https://www12.a8.net/0.gif?a8mat=4BIS2Q+83QHII+4OFW+63H8H",
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIS2Q+83QHII+4OFW+63H8H\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261216674490&wid=004&eno=01&mid=s00000021830001024000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIS2Q+83QHII+4OFW+63H8H\" alt=\"\">",
+  "bannerSize": "300x250",
   "priceCheckedAt": "2026-12-16",
   "costInputs": {
     "unitYen": 775,
