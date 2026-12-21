@@ -1,0 +1,56 @@
+{
+  "id": "nichirei-kikubari",
+  "name": "ニチレイ 気くばり御膳",
+  "company": "株式会社ニチレイフーズ",
+  "category": "冷凍のおかずセット（主菜1品・副菜のセット。ニチレイフーズダイレクトの通販）",
+  "summary": "ニチレイフーズダイレクトの冷凍おかずセット。メニューごとにエネルギー・食塩相当量・糖質・たんぱく質が表示され、電子レンジで温めて食べます。月替わりの定期コースのほか、定期ではない初回向けのお試しセット（12食・4食）があります。",
+  "pricePerMeal": "おまかせ定期コース（月替わり8食）は3回の総額19,200円（税込・送料込）＝1食あたり800円の計算。初回向けのお試し12食セットは1食あたり625円（税込約675円・送料は当社負担）と公式サイトに表示",
+  "priceMinPerMeal": 800,
+  "setSizes": "定期コースは8食1セット。お試しセットは12食・4食（1世帯1回限り）",
+  "shippingFee": "定期購入は送料無料。お試し12食セットは送料当社負担。それ以外は注文金額とお届けエリアにより異なる（公式サイトの送料一覧で確認）",
+  "nutrition": "メニューごとにエネルギー・食塩相当量・糖質・たんぱく質を表示（お試し12食セットの各メニューは179〜285kcal・食塩相当量1.3〜2.0g）",
+  "menu": "定期コース・お試しセットは固定メニュー（和・洋・中）。会員向けサイトでは好きなメニューを1食から購入できる",
+  "trial": "初回向けのお試しセット（12食・4食）あり。定期購入ではない（1世帯1回限り）",
+  "subscription": "おまかせ定期コースは連絡するまで定期的に届く。お届け間隔の変更・休止・終了はコールセンター、または定期購入の変更・停止の手続きで連絡",
+  "targetUsers": [
+    "エネルギー・食塩相当量などの表示を見てメニューを選びたい人（持病がある場合は医師・管理栄養士に相談）",
+    "まずは定期ではないお試しセットで始めたい人",
+    "離れて暮らす家族に冷凍のおかずを届けたい人"
+  ],
+  "features": [
+    "冷凍食品メーカーのニチレイフーズが販売",
+    "メニューごとに栄養成分（エネルギー・食塩相当量・糖質・たんぱく質）を表示",
+    "電子レンジで温めるだけ（600Wの目安時間を表示）",
+    "賞味期限は製造日から9か月",
+    "自宅以外（家族の住まい・職場など）にも届けられる"
+  ],
+  "pros": [
+    "定期ではないお試しセットから始められる",
+    "定期購入は送料無料",
+    "賞味期限が長く、まとめてストックしやすい"
+  ],
+  "cons": [
+    "お試しセット・定期コースはメニューを選べない",
+    "冷凍便のため宅配ボックスでは受け取れない",
+    "定期の休止・終了はコールセンターなどへの連絡が必要"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BIQID+1OQASQ+4SIA+63WO1",
+  "trackingPixelUrl": "https://www12.a8.net/0.gif?a8mat=4BIQID+1OQASQ+4SIA+63WO1",
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIQID+1OQASQ+4SIA+63WO1\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261214645102&wid=004&eno=01&mid=s00000022357001026000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIQID+1OQASQ+4SIA+63WO1\" alt=\"\">",
+  "bannerSize": "300x250",
+  "badgeText": "定期ではないお試しセットあり",
+  "priority": 21,
+  "officialUrl": "https://wellness.nichirei.co.jp/shop/default.aspx",
+  "sourceUrls": [
+    "https://wellness.nichirei.co.jp/shop/lp/kikubarigozen_trial26.aspx",
+    "https://wellness.nichirei.co.jp/shop/pages/teiki.aspx",
+    "https://wellness.nichirei.co.jp/shop/pages/guide04.aspx",
+    "https://wellness.nichirei.co.jp/shop/pages/guide02.aspx"
+  ],
+  "priceCheckedAt": "2026-12-21",
+  "costInputs": {
+    "unitYen": 800,
+    "shippingYen": 0,
+    "basis": "おまかせ定期コース 8食×3回の総額19,200円（税込・送料込）から1食800円"
+  }
+}
