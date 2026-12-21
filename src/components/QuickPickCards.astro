@@ -15,7 +15,7 @@ const picks = quickPicks(Astro.props.services);
 {
   picks.length >= 2 && (
     <section aria-labelledby="quick-pick">
-      <h2 id="quick-pick" class="mb-3 text-lg font-bold text-slate-900">重視するポイント別の候補</h2>
+      <h2 id="quick-pick" class="ds-h2">重視するポイント別の候補</h2>
       <div class="grid gap-3 sm:grid-cols-3">
         {picks.map((p) => (
           <div class="flex flex-col rounded-xl border border-brand-100 bg-brand-50 p-4">

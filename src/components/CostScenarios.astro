@@ -35,7 +35,7 @@ const allZero = panels.every((p) => p.bars.every((b) => b.c.amount === 0 && !b.c
 {
   show && (
     <section aria-labelledby="cost-scenarios">
-      <h2 id="cost-scenarios" class="mb-2 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">{SCENARIO_TEXT.title}</h2>
+      <h2 id="cost-scenarios" class="ds-h2">{SCENARIO_TEXT.title}</h2>
       {note && <p class="mb-2 text-sm leading-relaxed text-slate-700">{note}</p>}
       <p class="mb-4 text-xs leading-relaxed text-slate-500">{SCENARIO_TEXT.formula}</p>
       {allZero ? (

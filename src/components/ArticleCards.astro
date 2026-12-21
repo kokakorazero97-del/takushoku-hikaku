@@ -1,5 +1,6 @@
 ---
-/** 記事カードの一覧（トップ・カテゴリ一覧で共通） */
+/** 記事カードの一覧（トップ・カテゴリ一覧で共通）。アイキャッチ（1200×630）・カテゴリバッジ・更新日・3 行までのタイトル。3 サイト共通 */
+import CalendarDays from "@lucide/astro/icons/calendar-days";
 import { formatDate } from "../lib/data";
 import { OG_SIZE, ogImagePath } from "../lib/og-path";
 
@@ -14,12 +15,12 @@ const { items, empty = "記事は準備中です。" } = Astro.props;
   items.length === 0 ? (
     <p class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-500">{empty}</p>
   ) : (
-    <ul class="grid gap-3 sm:grid-cols-2">
+    <ul class="grid gap-4 sm:grid-cols-2">
       {items.map((c) => (
-        <li>
+        <li class="min-w-0">
           <a
             href={c.href}
-            class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-brand-600 hover:shadow-md"
+            class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-md"
           >
             {ogImagePath(c.href) && (
               <img
@@ -29,16 +30,19 @@ const { items, empty = "記事は準備中です。" } = Astro.props;
                 height={OG_SIZE.height}
                 loading="lazy"
                 decoding="async"
-                class="h-auto w-full border-b border-slate-100 bg-brand-50"
+                class="aspect-[1200/630] h-auto w-full border-b border-slate-100 bg-brand-50 object-cover"
               />
             )}
             <span class="flex flex-1 flex-col p-4">
-            <span class="mb-1 self-start rounded bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{c.label}</span>
-            <span class="font-bold leading-snug text-slate-900">{c.title}</span>
-            <span class="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">{c.description}</span>
-            <time datetime={c.updatedAt} class="mt-auto pt-2 text-[11px] text-slate-400">
-              更新日 {formatDate(c.updatedAt)}
-            </time>
+              <span class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{c.label}</span>
+                <time datetime={c.updatedAt} class="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                  <CalendarDays class="size-3.5 shrink-0" />
+                  更新日 {formatDate(c.updatedAt)}
+                </time>
+              </span>
+              <span class="line-clamp-3 font-bold leading-snug text-slate-900 group-hover:text-brand-700">{c.title}</span>
+              <span class="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">{c.description}</span>
             </span>
           </a>
         </li>

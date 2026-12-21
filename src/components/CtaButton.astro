@@ -14,6 +14,8 @@
  * どの場合も href="#" は出さない。計測ピクセルは URL ごとにページ全体で 1 回だけ出す（Astro.locals で出力済みを記録）。
  */
 import type { Service } from "../lib/data";
+import ExternalLink from "@lucide/astro/icons/external-link";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
 import BannerAd from "./BannerAd.astro";
 import { consultFallbackFor, getServiceMap, hasAffiliateLink } from "../lib/data";
 
@@ -109,7 +111,7 @@ const moshimoAttrs: Record<string, string> = moshimo
             <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638l-3.96-3.96a.75.75 0 1 1 1.061-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.96-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
           </svg>
         ) : (
-          <span aria-hidden="true">›</span>
+          <ChevronRight class="size-4 shrink-0" />
         )}
       </a>
       {!isAffiliate && (
@@ -137,7 +139,7 @@ const moshimoAttrs: Record<string, string> = moshimo
       class={`inline-flex items-center justify-center gap-1 rounded-full border border-slate-300 bg-white font-medium text-slate-500 transition hover:border-slate-400 hover:text-slate-700 ${secondarySizeClass}`}
     >
       {text}
-      <span aria-hidden="true">↗</span>
+      <ExternalLink class="size-3.5 shrink-0" />
     </a>
   ) : (
     <a
@@ -145,7 +147,7 @@ const moshimoAttrs: Record<string, string> = moshimo
       class={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-700 bg-white font-bold text-brand-700 transition hover:bg-brand-50 ${sizeClass}`}
     >
       {text}
-      <span aria-hidden="true">›</span>
+      <ChevronRight class="size-4 shrink-0" />
     </a>
   )
 }

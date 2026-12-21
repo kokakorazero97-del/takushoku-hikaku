@@ -1,0 +1,15 @@
+---
+/**
+ * 記事冒頭の目次（番号付きのカード）。中身（<ol data-toc-list>）は src/middleware.ts がビルド時に、
+ * ページ内の章見出し（.ds-h2）から作って書き込む（3 個未満なら目次ごと消す）。ランタイム JS なし。3 サイト共通。
+ */
+import ListOrdered from "@lucide/astro/icons/list-ordered";
+---
+
+<nav data-toc class="ds-toc rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="toc-heading">
+  <p id="toc-heading" class="mb-3 flex items-center gap-2 border-b border-slate-100 pb-2 text-sm font-bold text-slate-900">
+    <ListOrdered class="size-[18px] text-brand-600" />
+    この記事の目次
+  </p>
+  <ol data-toc-list class="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2"></ol>
+</nav>

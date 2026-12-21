@@ -5,6 +5,8 @@
  * ボタンは CtaButton の共通ルール（仮枠のサービスは一括比較・相談サービスへ誘導、計測ピクセルは 1 ページ 1 回）。
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProsCons from "../../components/ProsCons.astro";
+import Toc from "../../components/Toc.astro";
 import EyeCatch from "../../components/EyeCatch.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
@@ -109,6 +111,8 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
       <p class="mt-4 leading-relaxed text-slate-700">{v.introText}</p>
     </header>
 
+    <Toc />
+
     <ReaderConcerns concerns={v.concerns} heading="この2社で迷いやすいポイント" />
 
     <QuickPickCards services={services} />
@@ -116,7 +120,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <FoodNotice />
 
     <section aria-labelledby="vs-verdict">
-      <h2 id="vs-verdict" class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">結論：どちらを選ぶべき？</h2>
+      <h2 id="vs-verdict" class="ds-h2">結論：どちらを選ぶべき？</h2>
       <div class="grid gap-3 sm:grid-cols-2">
         {
           verdicts.map((x) => (
@@ -133,7 +137,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <SelectionCriteria heading="選び方の3つの基準" summary={v.conclusionSummary} criteria={v.criteria} />
 
     <section>
-      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
+      <h2 class="ds-h2">料金・スペック比較表</h2>
       <SpecTable services={services} highlightFirst={false} />
       <p class="mt-2 text-xs text-slate-500">※ 価格は各社公式サイトの表示にもとづく目安です。送料は別途かかる場合があり、コース・食数・定期便か単品かで変わります。冷凍庫の空き容量や、定期便のスキップ・解約の締切もあわせて確認し、最新の価格・条件は公式サイトで確認してください。</p>
       <CostComparisonChart services={services} />
@@ -142,7 +146,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <CostScenarios services={services} note={v.scenarioNote} />
 
     <section>
-      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">項目別の違い</h2>
+      <h2 class="ds-h2">項目別の違い</h2>
       <ol class="space-y-3">
         {
           v.differences.map((d, i) => (
@@ -160,7 +164,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     </section>
 
     <section>
-      <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">それぞれに向いている人</h2>
+      <h2 class="ds-h2">それぞれに向いている人</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         {
           services.map((s) => {
@@ -168,15 +172,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
             return (
               <div id={`service-${s.id}`} class="flex scroll-mt-4 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <h3 class="text-lg font-bold text-slate-900">{s.name}が向いている人</h3>
-                <ul class="mt-3 flex-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
-                  {points.map((p) => <li>{p}</li>)}
-                </ul>
-                <div class="mt-3 rounded-lg bg-slate-100 p-3 text-sm">
-                  <p class="mb-1 text-xs font-bold text-slate-600">注意点</p>
-                  <ul class="list-disc space-y-1 pl-4 text-slate-700">
-                    {s.cons.map((x) => <li>{x}</li>)}
-                  </ul>
-                </div>
+                <ProsCons stack variant="fit" badVariant="info" good={{ title: "向いているポイント", items: points }} bad={{ title: "注意点", items: s.cons }} class="mt-3 flex-1" />
                 <div class="mt-4 text-center">
                   <CtaButton service={s} />
                 </div>
@@ -196,7 +192,7 @@ const showPr = pageHasAffiliate([...services, ...relatedServices, consult], serv
     <FaqSection faqs={v.faqs} services={services} kind="versus" />
 
     <section class="rounded-xl bg-white p-5 shadow-sm">
-      <h2 class="mb-3 text-xl font-bold text-slate-900">まとめ</h2>
+      <h2 class="ds-h2">まとめ</h2>
       <p class="leading-relaxed text-slate-700">{v.conclusionText}</p>
       {
         isConsultPair && (

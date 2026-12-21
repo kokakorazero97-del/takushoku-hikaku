@@ -1,0 +1,66 @@
+---
+/**
+ * 対比ボックス（メリット／注意点、向いている人／確認したい点など）。PC（sm 以上）は左右 2 列、スマホは縦積み。3 サイト共通。
+ * 見出しは p（目次の対象にしない）。アイコンは @lucide/astro（ビルド時のインライン SVG）。
+ */
+import CircleCheck from "@lucide/astro/icons/circle-check";
+import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
+import ThumbsUp from "@lucide/astro/icons/thumbs-up";
+import Info from "@lucide/astro/icons/info";
+
+interface Box {
+  title: string;
+  items: string[];
+}
+interface Props {
+  good: Box;
+  bad?: Box;
+  /** good 側のアイコン: check（メリット）／ fit（向いている人） */
+  variant?: "check" | "fit";
+  /** bad 側のアイコン: alert（注意点・デメリット）／ info（確認したい点） */
+  badVariant?: "alert" | "info";
+  /** true: 常に縦積み（狭いカードの中で使うとき） */
+  stack?: boolean;
+  class?: string;
+}
+const { good, bad, variant = "check", badVariant = "alert", stack = false, class: extra = "" } = Astro.props;
+const GoodIcon = variant === "fit" ? ThumbsUp : CircleCheck;
+const BadIcon = badVariant === "info" ? Info : TriangleAlert;
+---
+
+<div class={`grid content-start gap-3 text-sm ${!stack && bad && bad.items.length > 0 ? "sm:grid-cols-2" : ""} ${extra}`}>
+  <div class="min-w-0 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+    <p class="mb-2 flex items-center gap-1.5 text-sm font-bold text-emerald-800">
+      <GoodIcon class="size-[18px] shrink-0" />
+      {good.title}
+    </p>
+    <ul class="space-y-1.5 leading-relaxed text-slate-700">
+      {
+        good.items.map((x) => (
+          <li class="flex gap-2">
+            <span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden="true" />
+            <span class="min-w-0">{x}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {
+    bad && bad.items.length > 0 && (
+      <div class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <p class="mb-2 flex items-center gap-1.5 text-sm font-bold text-slate-700">
+          <BadIcon class="size-[18px] shrink-0 text-amber-700" />
+          {bad.title}
+        </p>
+        <ul class="space-y-1.5 leading-relaxed text-slate-700">
+          {bad.items.map((x) => (
+            <li class="flex gap-2">
+              <span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+              <span class="min-w-0">{x}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>

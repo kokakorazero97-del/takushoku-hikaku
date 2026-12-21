@@ -1,6 +1,7 @@
 ---
 import type { Service } from "../lib/data";
 import CtaButton from "./CtaButton.astro";
+import MoveHorizontal from "@lucide/astro/icons/move-horizontal";
 import { FOOD_NOTICE, SPEC_ROWS } from "../lib/specs";
 
 interface Props {
@@ -12,28 +13,31 @@ interface Props {
 const { services, highlightFirst = true } = Astro.props;
 const rows = SPEC_ROWS;
 const isTop = (i: number) => highlightFirst && i === 0;
-const cellBg = (i: number) => (isTop(i) ? "bg-orange-50" : "");
+const cellBg = (i: number) => (isTop(i) ? "bg-orange-50/70" : "");
 ---
 
 <div>
-  <p class="mb-2 text-xs text-slate-500 sm:hidden">← 表は横にスクロールできます →</p>
   <p class="mb-2 text-xs leading-relaxed text-slate-500">{FOOD_NOTICE}</p>
+  <p class="mb-2 flex items-center gap-1 text-xs font-medium text-slate-500 sm:hidden">
+    <MoveHorizontal class="size-4 shrink-0 text-brand-600" />
+    横にスクロールできます →
+  </p>
   <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-    <table class="w-full border-collapse text-sm" style={`min-width: ${96 + services.length * 150}px`}>
+    <table class="ds-table w-full text-sm" style={`min-width: ${96 + services.length * 150}px`}>
       <thead>
         <tr>
-          <th scope="col" class="sticky left-0 z-10 w-24 bg-slate-100 p-3 text-left text-xs font-semibold text-slate-600">
+          <th scope="col" class="ds-sticky w-24 p-3 text-left text-xs font-semibold">
             サービス
           </th>
           {
             services.map((s, i) => (
-              <th scope="col" class={`p-3 text-center align-top ${isTop(i) ? "bg-orange-50" : "bg-slate-50"}`}>
+              <th scope="col" class="p-3 text-center align-top">
                 {isTop(i) && (
-                  <span class="mb-1 inline-block rounded-full bg-cta-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                  <span class="mb-1 inline-block rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-cta-600">
                     おすすめ
                   </span>
                 )}
-                <a href={`/service/${s.id}/`} class="block font-bold text-brand-700 hover:underline">
+                <a href={`/service/${s.id}/`} class="block font-bold leading-snug underline-offset-2 hover:underline">
                   {s.name}
                 </a>
               </th>
@@ -44,8 +48,8 @@ const cellBg = (i: number) => (isTop(i) ? "bg-orange-50" : "");
       <tbody>
         {
           rows.map((row) => (
-            <tr class="border-t border-slate-200">
-              <th scope="row" class="sticky left-0 z-10 bg-slate-100 p-3 text-left text-xs font-semibold text-slate-600">
+            <tr>
+              <th scope="row" class="ds-sticky p-3 text-left align-top text-xs font-semibold leading-snug text-slate-700">
                 {row.label}
               </th>
               {services.map((s, i) => (
@@ -54,8 +58,8 @@ const cellBg = (i: number) => (isTop(i) ? "bg-orange-50" : "");
             </tr>
           ))
         }
-        <tr class="border-t border-slate-200">
-          <th scope="row" class="sticky left-0 z-10 bg-slate-100 p-3 text-left text-xs font-semibold text-slate-600">
+        <tr>
+          <th scope="row" class="ds-sticky p-3 text-left text-xs font-semibold text-slate-700">
             詳細
           </th>
           {

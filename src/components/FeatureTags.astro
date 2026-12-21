@@ -1,0 +1,29 @@
+---
+/**
+ * 特徴タグ（ピル型バッジ）。中身は src/lib/service-tags.ts がマスターデータの客観情報から機械的に作る（優位・評価の言葉は入れない）。3 サイト共通。
+ */
+import Tag from "@lucide/astro/icons/tag";
+import { serviceTags } from "../lib/service-tags";
+import type { Service } from "../lib/data";
+
+interface Props {
+  service: Service;
+  max?: number;
+  class?: string;
+}
+const { service, max = 4, class: extra = "" } = Astro.props;
+const tags = serviceTags(service).slice(0, max);
+---
+
+{
+  tags.length > 0 && (
+    <ul class={`flex flex-wrap gap-1.5 ${extra}`} aria-label={`${service.name}の特徴`}>
+      {tags.map((t) => (
+        <li class="inline-flex items-center gap-1 rounded-full border border-brand-100 bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold leading-5 text-brand-700">
+          <Tag class="size-3 shrink-0 text-brand-600" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  )
+}

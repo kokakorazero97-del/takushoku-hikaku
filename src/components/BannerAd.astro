@@ -6,6 +6,7 @@
  * 狭い画面（290〜375px）では CSS で幅に合わせて縮める（HTML の width/height 属性は変えない）。
  * 出すかどうか（1 ページ 1 サービス 1 回）は CtaButton が決める。このカードを直接使わないこと。
  */
+import ExternalLink from "@lucide/astro/icons/external-link";
 interface Props {
   /** ページ内リンク（2 回目以降のボタン）の飛び先 */
   id?: string;
@@ -27,7 +28,7 @@ const { id, name, bannerHtml, officialUrl } = Astro.props;
         rel="nofollow noopener"
         class="mt-2 inline-flex items-center gap-1 text-[11px] text-slate-500 underline-offset-2 hover:underline sm:text-xs"
       >
-        {name}の公式サイト（通常リンク）<span aria-hidden="true">↗</span>
+        {name}の公式サイト（通常リンク）<ExternalLink class="inline size-3.5 align-[-2px]" />
       </a>
     )
   }

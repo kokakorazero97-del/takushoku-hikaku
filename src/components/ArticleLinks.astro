@@ -10,7 +10,7 @@ const { heading, items } = Astro.props;
 {
   items.length > 0 && (
     <section>
-      <h2 class="mb-3 text-lg font-bold text-slate-900">{heading}</h2>
+      <h2 class="ds-h2" data-toc-skip>{heading}</h2>
       <ul class="grid gap-2 sm:grid-cols-2">
         {items.map((r) => (
           <li>
