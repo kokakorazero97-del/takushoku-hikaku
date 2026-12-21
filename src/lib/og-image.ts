@@ -26,8 +26,12 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, ex
   type,
   props: { style, children, ...extra },
 });
-/** 大きく出すサービス名は読みがなの括弧（例:「（ナッシュ）」）を外す。英字と括弧が続くと satori が途中で折り返せず、はみ出しやすいため */
-const displayName = (name: string) => name.replace(/（[^）]*）/g, "").trim() || name;
+/**
+ * 大きく出すサービス名は読みがな・英字表記の括弧（例:「（ナッシュ）」「（first spoon）」）だけを外す。英字と括弧が続くと satori が途中で折り返せず、はみ出しやすいため。
+ * 漢字を含む括弧（例:「（ヘルシー御膳）」のような商品名・プラン名）は読みがなではないので残す
+ */
+const READING_PAREN = /（[\p{Script=Katakana}\p{Script=Hiragana}ー・ A-Za-z0-9!&.'-]+）/gu;
+const displayName = (name: string) => name.replace(READING_PAREN, " ").replace(/\s+/g, " ").trim() || name;
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
 /** 文字の幅の目安（全角 = 1）。英大文字は約 0.7、ほかの英数字・記号は約 0.55、空白は約 0.3 */
