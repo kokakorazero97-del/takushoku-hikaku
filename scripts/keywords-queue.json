@@ -127,7 +127,9 @@
       "mogumo",
       "tsukurioki"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "mogumo-vs-tsukurioki",
+    "completedAt": "2026-12-21T23:09:18.458Z"
   },
   {
     "id": "100",
@@ -198,7 +200,9 @@
     "keyword": "子育て 宅食 作り置き 冷蔵",
     "industry": "小さな子どもがいる家庭",
     "condition": "家族分のおかずをまとめて用意したい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "kododate-taku-tsukurioki",
+    "completedAt": "2026-12-21T23:09:10.900Z"
   },
   {
     "id": "035",
@@ -308,7 +312,9 @@
     "articleType": "guide",
     "keyword": "宅食 お試し 縛りなし 確認すること",
     "topic": "お試し・解約",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-no-binding-check-points",
+    "completedAt": "2026-12-21T23:09:37.125Z"
   },
   {
     "id": "010",
