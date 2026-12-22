@@ -240,14 +240,18 @@
       "tsukurioki",
       "oisix"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "tsukurioki-vs-oisix",
+    "completedAt": "2026-12-22T23:05:05.719Z"
   },
   {
     "id": "060",
     "keyword": "やわらかい 宅配食 冷凍",
     "industry": "かむ力が気になる家族がいる人",
     "condition": "やわらかい食事のコースを探したい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "soft-frozen-bento-for-family",
+    "completedAt": "2026-12-22T23:04:59.834Z"
   },
   {
     "id": "064",
@@ -331,7 +335,9 @@
     "articleType": "guide",
     "keyword": "一人暮らし 宅食 選び方",
     "topic": "一人暮らし",
-    "status": "pending"
+    "status": "completed",
+    "slug": "hitorigurashi-taku-shoku-erabikata",
+    "completedAt": "2026-12-22T23:05:11.869Z"
   },
   {
     "id": "017",
