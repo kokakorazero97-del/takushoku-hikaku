@@ -261,14 +261,18 @@
       "nosh",
       "tsukurioki"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "nosh-vs-tsukurioki",
+    "completedAt": "2026-12-23T23:10:26.979Z"
   },
   {
     "id": "066",
     "keyword": "冷凍弁当 まとめ買い 大容量",
     "industry": "食数をまとめて注文したい人",
     "condition": "大きいセットで注文したい",
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "lastError": "時期で変わる数値・日付: 上限額「最大21」"
   },
   {
     "id": "076",
@@ -344,7 +348,9 @@
     "articleType": "guide",
     "keyword": "宅食 定期便 スキップ やり方",
     "topic": "お試し・解約",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-skip-how-to",
+    "completedAt": "2026-12-23T23:10:34.843Z"
   },
   {
     "id": "019",
