@@ -271,8 +271,8 @@
     "industry": "食数をまとめて注文したい人",
     "condition": "大きいセットで注文したい",
     "status": "pending",
-    "attempts": 1,
-    "lastError": "時期で変わる数値・日付: 上限額「最大21」"
+    "attempts": 2,
+    "lastError": "時期で変わる数値・日付: 上限額「最大28」"
   },
   {
     "id": "076",
@@ -282,7 +282,9 @@
       "tsukurioki",
       "watami-direct"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "tsukurioki-vs-watami-direct",
+    "completedAt": "2026-12-24T23:13:58.903Z"
   },
   {
     "id": "078",
@@ -367,7 +369,9 @@
     "articleType": "guide",
     "keyword": "宅食 解約 注意点 定期",
     "topic": "お試し・解約",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-subscription-cancellation-guide",
+    "completedAt": "2026-12-24T23:14:04.870Z"
   },
   {
     "id": "021",
