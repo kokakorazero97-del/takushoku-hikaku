@@ -270,9 +270,10 @@
     "keyword": "冷凍弁当 まとめ買い 大容量",
     "industry": "食数をまとめて注文したい人",
     "condition": "大きいセットで注文したい",
-    "status": "pending",
+    "status": "completed",
     "attempts": 2,
-    "lastError": "時期で変わる数値・日付: 上限額「最大28」"
+    "slug": "bulk-frozen-bento-comparison",
+    "completedAt": "2026-12-25T23:03:51.359Z"
   },
   {
     "id": "076",
@@ -315,7 +316,9 @@
       "nosh",
       "watami-direct"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "nosh-vs-watami-direct",
+    "completedAt": "2026-12-25T23:03:57.539Z"
   },
   {
     "id": "008",
@@ -395,7 +398,9 @@
     "articleType": "guide",
     "keyword": "冷凍弁当 送料 計算 1食あたり",
     "topic": "価格の比べ方",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-cost-shipping-calculation",
+    "completedAt": "2026-12-25T23:04:03.148Z"
   },
   {
     "id": "024",
