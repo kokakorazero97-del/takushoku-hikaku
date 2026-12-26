@@ -292,7 +292,9 @@
     "keyword": "冷凍弁当 都度購入 定期なし",
     "industry": "定期購入をしたくない人",
     "condition": "1回ずつ注文したい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-without-subscription",
+    "completedAt": "2026-12-26T22:59:47.808Z"
   },
   {
     "id": "087",
@@ -337,7 +339,9 @@
       "nosh",
       "muscle-deli"
     ],
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "lastError": "マスターデータに無い表現: 人気の"
   },
   {
     "id": "014",
@@ -424,7 +428,9 @@
     "articleType": "guide",
     "keyword": "宅食 受け取り 不在 冷凍",
     "topic": "受け取り",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-delivery-not-at-home",
+    "completedAt": "2026-12-26T23:00:15.223Z"
   },
   {
     "id": "027",
