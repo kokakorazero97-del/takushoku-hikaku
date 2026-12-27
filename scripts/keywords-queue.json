@@ -301,7 +301,9 @@
     "keyword": "宅食 冷蔵 冷凍 違い",
     "industry": "冷凍と冷蔵で迷っている人",
     "condition": "保存方法の違いで選びたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "freezer-vs-refrigerator-bento-comparison",
+    "completedAt": "2026-12-27T23:02:09.516Z"
   },
   {
     "id": "006",
@@ -339,9 +341,10 @@
       "nosh",
       "muscle-deli"
     ],
-    "status": "pending",
+    "status": "completed",
     "attempts": 1,
-    "lastError": "マスターデータに無い表現: 人気の"
+    "slug": "nosh-vs-muscle-deli",
+    "completedAt": "2026-12-27T23:02:21.616Z"
   },
   {
     "id": "014",
@@ -454,7 +457,9 @@
     "articleType": "guide",
     "keyword": "冷凍弁当 保存期間 賞味期限",
     "topic": "保存と温め",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-expiration-date-storage",
+    "completedAt": "2026-12-27T23:02:29.798Z"
   },
   {
     "id": "030",
