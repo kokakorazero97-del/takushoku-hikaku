@@ -310,7 +310,9 @@
     "keyword": "共働き 宅食 冷凍 比較",
     "industry": "共働きの家庭",
     "condition": "平日の夕食の準備を減らしたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "kyobandoki-frozen-bento-comparison",
+    "completedAt": "2026-12-28T23:10:54.856Z"
   },
   {
     "id": "007",
@@ -372,7 +374,9 @@
       "nosh",
       "shokutakubin"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "nosh-vs-shokutakubin",
+    "completedAt": "2026-12-28T23:11:06.587Z"
   },
   {
     "id": "020",
@@ -473,7 +477,9 @@
     "articleType": "guide",
     "keyword": "冷凍弁当 温め方 レンジ ワット",
     "topic": "保存と温め",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-refrigerator-and-heating",
+    "completedAt": "2026-12-28T23:11:12.368Z"
   },
   {
     "id": "034",
