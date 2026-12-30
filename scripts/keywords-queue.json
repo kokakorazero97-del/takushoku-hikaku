@@ -392,7 +392,9 @@
     "keyword": "冷凍弁当 お試し 単品 縛りなし",
     "industry": "初めて宅食を使う人",
     "condition": "定期の縛りなく試したい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-no-commitment-trial",
+    "completedAt": "2026-12-30T23:07:41.566Z"
   },
   {
     "id": "022",
@@ -402,7 +404,9 @@
       "mitsuboshi-farm",
       "green-spoon"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "mitsuboshi-farm-vs-green-spoon",
+    "completedAt": "2026-12-30T23:07:58.046Z"
   },
   {
     "id": "023",
@@ -541,7 +545,9 @@
     "articleType": "guide",
     "keyword": "ミールキット 宅食 どっち",
     "topic": "選び方",
-    "status": "pending"
+    "status": "completed",
+    "slug": "meal-kit-vs-frozen-bento-choice",
+    "completedAt": "2026-12-30T23:08:09.522Z"
   },
   {
     "id": "054",
