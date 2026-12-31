@@ -422,7 +422,9 @@
     "keyword": "冷凍弁当 メニュー 選べる 宅配",
     "industry": "好き嫌いがある人",
     "condition": "メニューを自分で選びたい",
-    "status": "pending"
+    "status": "completed",
+    "slug": "freezer-bento-menu-selection",
+    "completedAt": "2026-12-31T23:06:30.374Z"
   },
   {
     "id": "025",
@@ -432,7 +434,9 @@
       "mitsuboshi-farm",
       "watami-direct"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "mitsuboshi-farm-vs-watami-direct",
+    "completedAt": "2026-12-31T23:06:45.159Z"
   },
   {
     "id": "026",
@@ -571,7 +575,9 @@
     "articleType": "guide",
     "keyword": "冷凍弁当 容器 ゴミ 分別",
     "topic": "保存と温め",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-container-disposal",
+    "completedAt": "2026-12-31T23:06:52.867Z"
   },
   {
     "id": "057",
