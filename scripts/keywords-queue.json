@@ -452,7 +452,9 @@
     "keyword": "冷凍庫 小さい 宅食 少量",
     "industry": "冷凍庫が小さい一人暮らし",
     "condition": "少ない食数から注文したい",
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "lastError": "マスターデータに無い表現: 美味しい"
   },
   {
     "id": "028",
@@ -462,7 +464,9 @@
       "mitsuboshi-farm",
       "muscle-deli"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "mitsuboshi-farm-vs-muscle-deli",
+    "completedAt": "2027-01-01T23:05:04.578Z"
   },
   {
     "id": "029",
@@ -591,7 +595,9 @@
     "articleType": "guide",
     "keyword": "宅食 食費 比較 自炊 外食",
     "topic": "価格の比べ方",
-    "status": "pending"
+    "status": "completed",
+    "slug": "frozen-bento-cost-comparison",
+    "completedAt": "2027-01-01T23:05:12.233Z"
   },
   {
     "id": "061",
